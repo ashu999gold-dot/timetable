@@ -4,17 +4,22 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // --- Initialize Lenis Smooth Scrolling (Desktop only) ---
+    // --- Initialize Lenis Buttery-Smooth Inertial Scrolling ---
     let lenis = null;
-    if (typeof Lenis !== 'undefined' && window.innerWidth > 850) {
+    if (typeof Lenis !== 'undefined') {
         try {
             lenis = new Lenis({
-                duration: 1.0,
+                duration: 1.25,
                 easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                smooth: true,
-                mouseMultiplier: 1,
-                touchMultiplier: 2
+                orientation: 'vertical',
+                gestureOrientation: 'vertical',
+                smoothWheel: true,
+                wheelMultiplier: 1.1,
+                touchMultiplier: 1.5,
+                infinite: false
             });
+            window.lenis = lenis;
+
             function raf(time) {
                 lenis.raf(time);
                 requestAnimationFrame(raf);
@@ -1020,7 +1025,11 @@ document.addEventListener('DOMContentLoaded', () => {
             renderAcademicInsights();
             aiInsightsPanel.classList.toggle('hidden');
             if (!aiInsightsPanel.classList.contains('hidden')) {
-                aiInsightsPanel.scrollIntoView({ behavior: 'smooth' });
+                if (window.lenis) {
+                    window.lenis.scrollTo(aiInsightsPanel, { offset: -24, duration: 1.2 });
+                } else {
+                    aiInsightsPanel.scrollIntoView({ behavior: 'smooth' });
+                }
             }
         });
     }
@@ -1598,7 +1607,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (generateBtn) {
         generateBtn.addEventListener('click', () => {
             renderTimetable();
-            document.querySelector('.timetable-section').scrollIntoView({ behavior: 'smooth' });
+            const target = document.querySelector('.timetable-section');
+            if (target) {
+                if (window.lenis) {
+                    window.lenis.scrollTo(target, { offset: -20, duration: 1.2 });
+                } else {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
         });
     }
 
