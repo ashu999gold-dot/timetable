@@ -1,142 +1,257 @@
 import pandas as pd
 import re
 import json
+import os
 
-EXCEL_PATH = "d:/calculator-website/timetable.xlsx"
-OUTPUT_PATH = "d:/calculator-website/courses.js"
+SEMESTER_CONFIG = [
+    {
+        "id": "sem1",
+        "label": "Semester I (2026–27)",
+        "version": "2026-27-SEM1",
+        "excel_path": "D:/Downloads/Timetable, Sem-I, 2026-27 (1).xlsx",
+        "fallback_path": "D:/timetable generator website/timetable.xlsx"
+    },
+    {
+        "id": "sem2",
+        "label": "Semester II (2026–27)",
+        "version": "2026-27-SEM2",
+        "excel_path": "D:/Downloads/Timetable, Sem-II, 2026-27 (2).xlsx",
+        "fallback_path": "D:/Downloads/Timetable, Sem-II, 2026-27.xlsx"
+    }
+]
+
+OUTPUT_JS = "D:/timetable generator website/courses.js"
+
+STANDARD_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+
+def clean_str(val):
+    if pd.isna(val) or val is None:
+        return ""
+    return str(val).strip()
 
 def parse_time_range(time_str):
-    # Format: "8:30 – 9:50" or "10:00 - 11:20"
-    # Normalize dash
-    time_str = time_str.replace('–', '-').strip()
+    time_str = clean_str(time_str).replace('–', '-').replace('—', '-')
     parts = time_str.split('-')
     if len(parts) != 2:
         return None, None
-    
-    start = parts[0].strip()
-    end = parts[1].strip()
-    
-    # Normalize to HH:MM format (add leading zero if needed)
-    def normalize(t):
-        if ':' not in t: return t
+    def normalize_time(t):
+        t = t.strip()
+        if ':' not in t:
+            return None
         h, m = t.split(':')
-        return f"{int(h):02d}:{m}"
-    
-    return normalize(start), normalize(end)
+        return f"{int(h):02d}:{m.strip()}"
+    try:
+        start = normalize_time(parts[0])
+        end = normalize_time(parts[1])
+        return start, end
+    except Exception:
+        return None, None
+
+def parse_slot_table(df_slots):
+    slot_db = {}
+    for idx, row in df_slots.iterrows():
+        t_raw = clean_str(row.iloc[0]).replace('–', '-').replace('—', '-').strip()
+        if not t_raw or 'Lunch' in t_raw or '-' not in t_raw:
+            continue
+        start, end = parse_time_range(t_raw)
+        if not start or not end:
+            continue
+        for i, day in enumerate(STANDARD_DAYS):
+            if i + 1 < len(row):
+                val = clean_str(row.iloc[i + 1])
+                if val and val.lower() != 'nan':
+                    for code in re.split(r'[/,\s]+', val):
+                        code = code.strip()
+                        if code:
+                            slot_db[code] = {
+                                "day": day,
+                                "start": start,
+                                "end": end,
+                                "slot_code": code
+                            }
+    return slot_db
+
+def parse_courses_sheet(df_courses, slot_db):
+    courses = []
+    current_category = "General Courses"
+
+    for idx, row in df_courses.iterrows():
+        c_code = clean_str(row.get('Course Number'))
+        c_name = clean_str(row.get('Course Name'))
+
+        if not c_code and not c_name:
+            continue
+
+        # Check for category header rows (e.g. "First Year (2026)", "Preparatory Course", "Additional Courses")
+        if any(h in c_code for h in ['Year', 'Programme', 'Course Number', 'Preparatory', 'Additional Courses', 'Viva Voce']):
+            current_category = c_code
+            continue
+
+        # Skip invalid or empty course names
+        if not c_name or c_name.lower() == 'nan':
+            continue
+
+        # Credit & LTP numbers
+        def num_val(v):
+            try:
+                val = float(v)
+                return int(val) if val.is_integer() else val
+            except Exception:
+                return 0
+
+        L = num_val(row.get('L', 0))
+        T = num_val(row.get('T', 0))
+        P = num_val(row.get('P', 0))
+        C = num_val(row.get('C', 0))
+
+        # Instructor info
+        instructor = clean_str(row.get('Name of the Instructors and Tutors', 'TBA'))
+        if not instructor or instructor.lower() == 'nan':
+            instructor = 'TBA'
+
+        # Extract slots and venues
+        slots = []
+        for col_name, slot_type in [('Lecture', 'lecture'), ('Tutorial', 'tutorial'), ('Lab', 'lab')]:
+            col_text = clean_str(row.get(col_name))
+            if not col_text or col_text.lower() == 'nan':
+                continue
+
+            # Extract venue enclosed in parentheses
+            venues = re.findall(r'\((.*?)\)', col_text)
+            venue_text = ', '.join(v.strip() for v in venues if v.strip()).replace('\n', ' ') if venues else 'TBA'
+
+            # Find matching slot codes
+            tokens = re.split(r'[\s,\n\(\)]+', col_text)
+            for tok in tokens:
+                tok = tok.strip()
+                if tok in slot_db:
+                    s_info = slot_db[tok].copy()
+                    s_info['slot_code'] = tok
+                    s_info['type'] = slot_type
+                    s_info['venue'] = venue_text
+                    slots.append(s_info)
+
+        # Check for non-standard evening slot (e.g. Monday & Wednesday 6:30 PM to 7:50 PM)
+        lec_raw = clean_str(row.get('Lecture'))
+        if not slots and ('PM' in lec_raw or 'pm' in lec_raw):
+            venues = re.findall(r'\((.*?)\)', lec_raw)
+            venue_text = venues[-1].strip() if venues else 'TBA'
+            if 'Monday' in lec_raw:
+                slots.append({'day': 'Monday', 'start': '18:30', 'end': '19:50', 'slot_code': 'EV1', 'type': 'lecture', 'venue': venue_text})
+            if 'Wednesday' in lec_raw:
+                slots.append({'day': 'Wednesday', 'start': '18:30', 'end': '19:50', 'slot_code': 'EV2', 'type': 'lecture', 'venue': venue_text})
+
+        # Deduplicate slots for this course
+        unique_slots = []
+        seen_slot_keys = set()
+        for s in slots:
+            k = f"{s['day']}-{s['start']}-{s['slot_code']}-{s['type']}"
+            if k not in seen_slot_keys:
+                seen_slot_keys.add(k)
+                unique_slots.append(s)
+
+        # Department detection
+        dept_match = re.match(r'^([A-Za-z]+)', c_code)
+        dept = dept_match.group(1).upper() if dept_match else 'OTHER'
+
+        # Academic Level
+        num_match = re.search(r'(\d+)', c_code)
+        course_num = int(num_match.group(1)) if num_match else 0
+        if course_num < 200:
+            level = '1st Year'
+        elif course_num < 300:
+            level = '2nd Year'
+        elif course_num < 500:
+            level = '3rd/4th Year'
+        else:
+            level = 'Postgraduate'
+
+        courses.append({
+            'code': c_code,
+            'name': c_name,
+            'dept': dept,
+            'level': level,
+            'category': current_category,
+            'ltpc': f"{L}-{T}-{P}-{C}",
+            'credits': C,
+            'lecture_hrs': L,
+            'tutorial_hrs': T,
+            'lab_hrs': P,
+            'instructor': instructor,
+            'slots': unique_slots,
+            'prereq': clean_str(row.get('Preferred Knowledge Equivalent to')),
+            'remarks': clean_str(row.get('Remarks')),
+            'minor': clean_str(row.get('Minor in')),
+            'hss_bs': clean_str(row.get('HSS/BS elective')),
+            'course_plan': clean_str(row.get('Link To Course Plan'))
+        })
+
+    # Deduplicate courses by code, prioritizing entries that have slots
+    course_map = {}
+    for c in courses:
+        code = c['code']
+        if code not in course_map:
+            course_map[code] = c
+        else:
+            # If current has more slots or more details, replace
+            if len(c['slots']) > len(course_map[code]['slots']):
+                course_map[code] = c
+
+    deduped = list(course_map.values())
+    # Sort courses by code naturally
+    deduped.sort(key=lambda x: x['code'])
+    return deduped
 
 def main():
-    try:
-        xl = pd.ExcelFile(EXCEL_PATH)
-        
-        # 1. Parse Slots
-        slot_sheet_name = [s for s in xl.sheet_names if 'Time Slots' in s][0]
-        df_slots = xl.parse(slot_sheet_name)
-        
-        slot_db = {}
-        days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
-        
-        # Iterate rows (assuming standard structure based on dump)
-        for idx, row in df_slots.iterrows():
-            time_range = str(row.iloc[0])
-            if pd.isna(time_range) or 'Lunch' in time_range:
-                continue
-                
-            start, end = parse_time_range(time_range)
-            if not start:
-                continue
-                
-            # Columns 1 to 5 correspond to Mon-Fri
-            for i, day in enumerate(days):
-                code = row.iloc[i+1] # +1 because col 0 is time
-                if pd.notna(code):
-                    code = str(code).strip()
-                    # Handle cases where multiple codes might exist or bad formatting?
-                    # Assuming single code like "A1"
-                    slot_db[code] = {'day': day, 'start': start, 'end': end}
-        
-        print(f"Loaded {len(slot_db)} slot codes.")
+    semester_data = {}
 
-        # 2. Parse Courses
-        course_sheet_name = xl.sheet_names[0] # Assuming first sheet is main
+    for cfg in SEMESTER_CONFIG:
+        path = cfg['excel_path'] if os.path.exists(cfg['excel_path']) else cfg.get('fallback_path')
+        if not path or not os.path.exists(path):
+            print(f"Warning: File not found for {cfg['label']}: {path}")
+            continue
+
+        print(f"Processing {cfg['label']} from {path}...")
+        xl = pd.ExcelFile(path)
+
+        # 1. Parse slots
+        slot_sheets = [s for s in xl.sheet_names if 'Time Slots' in s or 'Time slots' in s]
+        if not slot_sheets:
+            print(f"Error: No Time Slots sheet found in {path}")
+            continue
+        df_slots = xl.parse(slot_sheets[0])
+        slot_db = parse_slot_table(df_slots)
+        print(f"  Loaded {len(slot_db)} slot codes.")
+
+        # 2. Parse courses
+        course_sheets = [s for s in xl.sheet_names if any(k in s for k in ['Time table', 'Timetable', 'Courses'])]
+        course_sheet_name = course_sheets[0] if course_sheets else xl.sheet_names[0]
         df_courses = xl.parse(course_sheet_name)
-        
-        all_courses = []
-        
-        # Identify interesting columns
-        # Based on dump: 'Course Number', 'Course Name', 'Name of the Instructors and Tutors'
-        # 'Lecture', 'Tutorial', 'Lab'
-        
-        for idx, row in df_courses.iterrows():
-            c_num = row.get('Course Number')
-            c_name = row.get('Course Name')
-            
-            if pd.isna(c_num) or pd.isna(c_name):
-                continue
-                
-            instructor = row.get('Name of the Instructors and Tutors', '')
-            if pd.isna(instructor): instructor = "TBA"
-            
-            # Extract slots and venues
-            slots = []
-            
-            # Helper to process column content
-            def process_column(col_text, slot_db):
-                found_slots = []
-                if pd.isna(col_text): return found_slots
-                col_text = str(col_text)
-                
-                # Extract venue: text within parentheses
-                # Regex heuristic: look for (...) blocks
-                venues = re.findall(r'\((.*?)\)', col_text)
-                venue_text = ", ".join(venues) if venues else "TBA"
-                
-                # Clean up venue text (remove newlines)
-                venue_text = venue_text.replace('\n', ' ').strip()
-                
-                # Find codes
-                tokens = re.split(r'[,\s\n\(\)]+', col_text)
-                for token in tokens:
-                    token = token.strip()
-                    if token in slot_db:
-                        s = slot_db[token].copy() # Copy to avoid mutating shared dict
-                        s['venue'] = venue_text
-                        found_slots.append(s)
-                return found_slots
 
-            for col in ['Lecture', 'Tutorial', 'Lab']:
-                slots.extend(process_column(row.get(col), slot_db))
-            
-            # Deduplicate slots (same day/time might appear multiple times if formats are weird)
-            unique_slots = []
-            seen_keys = set()
-            for s in slots:
-                key = f"{s['day']}-{s['start']}"
-                if key not in seen_keys:
-                    unique_slots.append(s)
-                    seen_keys.add(key)
-            
-            if len(unique_slots) > 0:
-                all_courses.append({
-                    'code': str(c_num).strip(),
-                    'name': str(c_name).strip(),
-                    'instructor': str(instructor).strip(), # Kept in data but won't show in card
-                    'slots': unique_slots
-                })
+        courses = parse_courses_sheet(df_courses, slot_db)
+        scheduled_count = len([c for c in courses if c['slots']])
+        print(f"  Extracted {len(courses)} courses ({scheduled_count} with scheduled slots).")
 
-        print(f"Extracted {len(all_courses)} courses.")
-        
-        # 3. Write JS file
-        js_content = f"const SEMESTER_COURSES = {json.dumps(all_courses, indent=2)};"
-        
-        with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-            f.write(js_content)
-            
-        print(f"Successfully wrote to {OUTPUT_PATH}")
+        semester_data[cfg['id']] = {
+            "id": cfg['id'],
+            "label": cfg['label'],
+            "version": cfg['version'],
+            "courses": courses
+        }
 
-    except Exception as e:
-        print(f"Error: {e}")
-        import traceback
-        traceback.print_exc()
+    # Generate JavaScript file
+    js_content = "/**\n * Official IIT Gandhinagar Semester Course Timetable Data\n * Extracted automatically with complete LTPC, venues, and slot mappings\n */\n\n"
+    js_content += f"const SEMESTER_DATA = {json.dumps(semester_data, indent=2)};\n\n"
+    # Default to current semester (Sem-II 2026-27 or Sem-I)
+    default_sem = "sem2" if "sem2" in semester_data else list(semester_data.keys())[0]
+    js_content += f"const DEFAULT_SEMESTER_ID = '{default_sem}';\n"
+    js_content += "const SEMESTER_VERSION = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.version || '2026-27';\n"
+    js_content += "let SEMESTER_COURSES = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.courses || [];\n"
+
+    with open(OUTPUT_JS, "w", encoding="utf-8") as f:
+        f.write(js_content)
+
+    print(f"\nSuccessfully generated {OUTPUT_JS} ({len(js_content)} characters)!")
 
 if __name__ == "__main__":
     main()
