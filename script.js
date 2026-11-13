@@ -168,6 +168,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const slotSearchInput = document.getElementById('slot-search-input');
     const slotCoursesList = document.getElementById('slot-courses-list');
 
+    // Drafts Manager
+    const draftsModal = document.getElementById('drafts-modal');
+    const closeDraftsModalBtn = document.getElementById('close-drafts-modal');
+    const closeDraftsBtn = document.getElementById('close-drafts-btn');
+    const draftsList = document.getElementById('drafts-list');
+    const draftNameInput = document.getElementById('draft-name-input');
+    const saveCurrentDraftBtn = document.getElementById('save-current-draft-btn');
+    const openDraftsBtn = document.getElementById('open-drafts-btn');
+
     let activeModalCourse = null;
     let activeSlotExplorerData = null;
 
@@ -216,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (typeof SEMESTER_DATA !== 'undefined' && SEMESTER_DATA[semId]) {
             const semInfo = SEMESTER_DATA[semId];
-            availableCourses = semInfo.courses || [];
+            availableCourses = (semInfo.courses || []).filter(c => c.code && c.code.trim().length > 0);
             activeSemDisplay.textContent = semInfo.label;
             if (exportSemLabel) exportSemLabel.textContent = semInfo.label;
 
@@ -449,14 +458,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         customEvents.forEach((evt, idx) => {
             const item = document.createElement('div');
-            item.className = 'selected-item';
-            item.style.borderLeft = `3px solid #818cf8`;
+            item.className = 'selected-item custom-event-item';
+            const borderCol = evt.color ? evt.color.replace('0.85', '0.9') : '#818cf8';
+            item.style.borderLeft = `3px solid ${borderCol}`;
 
             item.innerHTML = `
                 <div class="sel-info">
                     <div class="sel-code-line">
                         <span class="sel-code">${evt.title}</span>
-                        <span class="sel-cred">Activity</span>
+                        <span class="sel-cred" style="color:${borderCol};">Activity</span>
                     </div>
                     <span class="sel-name">${evt.days.join(', ')} (${evt.start} – ${evt.end})</span>
                 </div>
@@ -605,9 +615,12 @@ document.addEventListener('DOMContentLoaded', () => {
             c.slots.some(s => s.start >= '18:00')
         ) || customEvents.some(e => e.start >= '18:00');
 
-        const activeTimeSlots = hasEvening 
-            ? [...STANDARD_TIME_SLOTS, EVENING_SLOT]
-            : STANDARD_TIME_SLOTS;
+        const hasEarly = customEvents.some(e => e.start < '08:30');
+        const EARLY_SLOT = { label: '07:00 – 08:15', start: '07:00', end: '08:15', isEarly: true };
+
+        let activeTimeSlots = [...STANDARD_TIME_SLOTS];
+        if (hasEarly) activeTimeSlots = [EARLY_SLOT, ...activeTimeSlots];
+        if (hasEvening) activeTimeSlots = [...activeTimeSlots, EVENING_SLOT];
 
         // Header Corner
         const corner = document.createElement('div');
@@ -767,9 +780,13 @@ document.addEventListener('DOMContentLoaded', () => {
         card.className = `course-card ${isCustom ? 'custom-event' : ''} ${hasClash ? 'has-clash' : ''}`;
 
         if (isCustom) {
-            card.style.background = 'linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(67, 56, 202, 0.28))';
-            card.style.borderColor = 'rgba(129, 140, 248, 0.4)';
-            card.style.color = '#eef2ff';
+            const baseColor = item.color || 'rgba(99, 102, 241, 0.85)';
+            const bgGrad = baseColor.includes('rgba') 
+                ? `linear-gradient(135deg, ${baseColor.replace('0.85', '0.24')}, ${baseColor.replace('0.85', '0.34')})`
+                : 'linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(67, 56, 202, 0.28))';
+            card.style.background = bgGrad;
+            card.style.borderColor = baseColor.replace('0.85', '0.55');
+            card.style.color = '#ffffff';
         } else {
             const p = item.palette || getNextPalette();
             card.style.background = p.bg;
@@ -833,9 +850,10 @@ document.addEventListener('DOMContentLoaded', () => {
             tab.classList.toggle('active', tab.dataset.day === day);
         });
 
+        document.querySelectorAll('.grid-header, .grid-cell').forEach(el => el.classList.remove('active-day-col'));
+
         if (day === 'all') {
             timetableGrid.classList.remove('single-day-mode');
-            document.querySelectorAll('.grid-header, .grid-cell').forEach(el => el.classList.remove('active-day-col'));
         } else {
             timetableGrid.classList.add('single-day-mode');
             document.querySelectorAll(`.grid-header[data-day="${day}"], .grid-cell[data-day="${day}"]`).forEach(el => {
@@ -972,6 +990,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const daysChecked = Array.from(document.querySelectorAll('input[name="event-day"]:checked')).map(cb => cb.value);
             const start = document.getElementById('event-start').value;
             const end = document.getElementById('event-end').value;
+            const colorEl = document.getElementById('event-color');
+            const color = colorEl ? colorEl.value : 'rgba(162, 155, 254, 0.85)';
 
             if (daysChecked.length === 0) {
                 showToast('Please select at least one day.', 'warning');
@@ -983,7 +1003,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            customEvents.push({ title, days: daysChecked, start, end });
+            customEvents.push({ title, days: daysChecked, start, end, color });
             persistCurrentState();
             renderSelectedCourses();
             renderTimetable();
@@ -1104,7 +1124,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (action === 'calendar') exportCalendar();
             if (action === 'share') handleShareLink();
             if (action === 'qr') handleQRCode();
-            if (action === 'save-draft') handleSaveDraft();
+            if (action === 'save-draft') openDraftsModal();
+            if (action === 'view-drafts') openDraftsModal();
         });
     });
 
@@ -1126,7 +1147,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const brandingBar = document.getElementById('export-branding-bar');
         if (brandingBar) brandingBar.classList.remove('hidden');
 
-        showToast('Rendering high-resolution wallpaper...', 'info', 2000);
+        showToast('Rendering high-resolution schedule...', 'info', 2000);
 
         const origBg = captureArea.style.background;
         const origWidth = captureArea.style.width;
@@ -1140,6 +1161,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (format === 'paper') {
             captureArea.style.width = '1200px';
             captureArea.style.background = '#ffffff';
+            captureArea.classList.add('export-paper-mode');
         }
 
         setTimeout(() => {
@@ -1155,12 +1177,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 captureArea.style.background = origBg;
                 captureArea.style.width = origWidth;
+                captureArea.classList.remove('export-paper-mode');
                 if (brandingBar) brandingBar.classList.add('hidden');
                 showToast('Image exported successfully!', 'success');
             }).catch(err => {
                 console.error('Export error', err);
                 captureArea.style.background = origBg;
                 captureArea.style.width = origWidth;
+                captureArea.classList.remove('export-paper-mode');
                 if (brandingBar) brandingBar.classList.add('hidden');
                 showToast('Export failed. Try Ctrl+P print.', 'error');
             });
@@ -1326,10 +1350,89 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
     }
 
-    function handleSaveDraft() {
-        const name = prompt('Name this schedule draft:', `Draft ${new Date().toLocaleDateString()}`);
-        if (!name) return;
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
+    // --- Drafts Manager ---
+    function openDraftsModal() {
+        if (!draftsModal) return;
+        renderDraftsList();
+        draftsModal.classList.remove('hidden');
+    }
+
+    function closeDraftsModal() {
+        if (!draftsModal) return;
+        draftsModal.classList.add('hidden');
+    }
+
+    function renderDraftsList() {
+        if (!draftsList) return;
+        const drafts = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
+        draftsList.innerHTML = '';
+
+        if (drafts.length === 0) {
+            draftsList.innerHTML = '<div class="empty-drafts-notice">No saved schedule drafts yet. Save your current plan below to preserve multiple versions.</div>';
+            return;
+        }
+
+        drafts.slice().reverse().forEach((d, revIdx) => {
+            const actualIdx = drafts.length - 1 - revIdx;
+            const card = document.createElement('div');
+            card.className = 'draft-card';
+
+            const courseCount = d.courses ? d.courses.length : 0;
+            const eventCount = d.events ? d.events.length : 0;
+            const dateStr = d.date ? new Date(d.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Saved';
+            const semLabel = d.sem === 'sem2' ? 'Semester 2' : 'Semester 1';
+
+            card.innerHTML = `
+                <div class="draft-info">
+                    <div class="draft-title-row">
+                        <span class="draft-name">${escapeHtml(d.name || 'Untitled Draft')}</span>
+                        <span class="draft-sem-badge ${d.sem}">${semLabel}</span>
+                    </div>
+                    <div class="draft-meta">
+                        <span>📚 ${courseCount} courses</span>
+                        <span>⚡ ${eventCount} activities</span>
+                        <span>📅 ${dateStr}</span>
+                    </div>
+                </div>
+                <div class="draft-actions">
+                    <button class="glass-button primary btn-sm load-draft-btn" data-index="${actualIdx}">Load Plan</button>
+                    <button class="glass-button secondary btn-sm delete-draft-btn" data-index="${actualIdx}" title="Delete draft">🗑️</button>
+                </div>
+            `;
+            draftsList.appendChild(card);
+        });
+
+        draftsList.querySelectorAll('.load-draft-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.dataset.index, 10);
+                loadDraftByIndex(idx);
+            });
+        });
+
+        draftsList.querySelectorAll('.delete-draft-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = parseInt(btn.dataset.index, 10);
+                deleteDraftByIndex(idx);
+            });
+        });
+    }
+
+    function saveDraftWithName(customName) {
+        if (selectedCourses.size === 0 && customEvents.length === 0) {
+            showToast('Current schedule is empty. Add courses first.', 'warning');
+            return;
+        }
+
+        const name = (customName || '').trim() || `Schedule Draft ${new Date().toLocaleDateString()}`;
         const draftData = {
             name,
             sem: currentSemId,
@@ -1341,7 +1444,45 @@ document.addEventListener('DOMContentLoaded', () => {
         const existingDrafts = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
         existingDrafts.push(draftData);
         localStorage.setItem('saved_drafts', JSON.stringify(existingDrafts));
+
+        if (draftNameInput) draftNameInput.value = '';
+        renderDraftsList();
         showToast(`Draft "${name}" saved!`, 'success');
+    }
+
+    function loadDraftByIndex(idx) {
+        const drafts = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
+        const d = drafts[idx];
+        if (!d) return;
+
+        if (d.sem && d.sem !== currentSemId) {
+            switchSemester(d.sem);
+        }
+
+        selectedCourses.clear();
+        if (Array.isArray(d.courses)) {
+            d.courses.forEach(c => {
+                const fullCourse = availableCourses.find(ac => ac.code.toLowerCase() === c.code.toLowerCase()) || c;
+                selectedCourses.set(c.code, { ...fullCourse, palette: c.palette || getNextPalette() });
+            });
+        }
+
+        customEvents = Array.isArray(d.events) ? d.events : [];
+        persistCurrentState();
+        renderSelectedCourses();
+        renderTimetable();
+        closeDraftsModal();
+        showToast(`Loaded draft "${d.name}"!`, 'success');
+    }
+
+    function deleteDraftByIndex(idx) {
+        const drafts = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
+        if (idx >= 0 && idx < drafts.length) {
+            const removed = drafts.splice(idx, 1);
+            localStorage.setItem('saved_drafts', JSON.stringify(drafts));
+            renderDraftsList();
+            showToast(`Deleted draft "${removed[0]?.name || ''}"`, 'info');
+        }
     }
 
     function loadFromUrlParams() {
@@ -1379,6 +1520,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (customEventModal) customEventModal.classList.add('hidden');
             if (resolverModal) resolverModal.classList.add('hidden');
             if (slotDrawer) slotDrawer.classList.add('hidden');
+            if (draftsModal) draftsModal.classList.add('hidden');
         }
     });
 
@@ -1494,6 +1636,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (closeDrawerBtn) closeDrawerBtn.onclick = () => slotDrawer.classList.add('hidden');
     if (drawerOverlay) drawerOverlay.onclick = () => slotDrawer.classList.add('hidden');
+
+    if (openDraftsBtn) openDraftsBtn.addEventListener('click', openDraftsModal);
+    if (closeDraftsModalBtn) closeDraftsModalBtn.onclick = closeDraftsModal;
+    if (closeDraftsBtn) closeDraftsBtn.onclick = closeDraftsModal;
+    if (draftsModal) draftsModal.onclick = (e) => { if (e.target === draftsModal) closeDraftsModal(); };
+    if (saveCurrentDraftBtn) {
+        saveCurrentDraftBtn.addEventListener('click', () => {
+            const name = draftNameInput ? draftNameInput.value : '';
+            saveDraftWithName(name);
+        });
+    }
 
     // Startup
     initTheme();

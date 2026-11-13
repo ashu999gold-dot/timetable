@@ -1516,6 +1516,15 @@ body[data-theme="light"] .timetable-grid-container {
     color: var(--text-primary);
 }
 
+.event-form label,
+.form-group-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
 .modal-body {
     display: flex;
     flex-direction: column;
@@ -1883,6 +1892,144 @@ body[data-theme="light"] .timetable-grid-container {
 }
 
 /* ==========================================================================
+   PAPER EXPORT & DRAFTS STYLES
+   ========================================================================== */
+
+.export-paper-mode {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 24px !important;
+    border: none !important;
+}
+
+.export-paper-mode .export-branding-bar {
+    display: flex !important;
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+.export-paper-mode .exp-title {
+    color: #0f172a !important;
+}
+
+.export-paper-mode .exp-sem {
+    color: #2563eb !important;
+}
+
+.export-paper-mode .grid-header {
+    background: #f1f5f9 !important;
+    border: 1px solid #94a3b8 !important;
+    color: #0f172a !important;
+    text-shadow: none !important;
+}
+
+.export-paper-mode .time-label {
+    background: #f8fafc !important;
+    border: 1px solid #94a3b8 !important;
+}
+
+.export-paper-mode .time-start,
+.export-paper-mode .time-end {
+    color: #0f172a !important;
+    text-shadow: none !important;
+}
+
+.export-paper-mode .grid-cell {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+.export-paper-mode .grid-cell::before {
+    color: #94a3b8 !important;
+}
+
+.export-paper-mode .break-cell {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #475569 !important;
+    text-shadow: none !important;
+}
+
+.export-paper-mode .course-card {
+    background: #f8fafc !important;
+    border: 1.5px solid #475569 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+}
+
+.export-paper-mode .card-code,
+.export-paper-mode .card-title,
+.export-paper-mode .card-venue {
+    color: #0f172a !important;
+    text-shadow: none !important;
+}
+
+.export-paper-mode .card-venue {
+    background: #e2e8f0 !important;
+}
+
+.export-paper-mode .card-badge {
+    background: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+/* Draft Cards */
+.draft-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+}
+
+.draft-card:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: var(--border-glass);
+}
+
+.draft-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.draft-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.draft-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.draft-sem-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.draft-meta {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+}
+
+.draft-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ==========================================================================
    PRINT STYLESHEET
    ========================================================================== */
 
@@ -1892,6 +2039,7 @@ body[data-theme="light"] .timetable-grid-container {
         color: #000000 !important;
     }
     body::before,
+    .video-background-container,
     .background-blobs,
     .controls-section,
     .app-header .header-actions,

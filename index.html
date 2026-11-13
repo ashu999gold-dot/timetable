@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2.1">
 </head>
 
 <body data-theme="dark">
@@ -72,6 +72,7 @@
                     <span class="search-icon" aria-hidden="true">🔍</span>
                     <input type="text" id="course-search"
                         placeholder="Search course code, title, instructor, or slot... (Press / to focus)"
+                        aria-label="Search courses by code, title, instructor, or slot"
                         class="glass-input search-input" autocomplete="off" spellcheck="false">
                     <button id="clear-search-btn" class="clear-input-btn hidden" title="Clear search">×</button>
                     <button id="voice-search-btn" class="voice-btn" title="Voice Search">
@@ -158,6 +159,9 @@
                 </button>
                 <button id="add-custom-event-btn" class="glass-button secondary">
                     <span>➕</span> Add Custom Event
+                </button>
+                <button id="open-drafts-btn" class="glass-button secondary" title="View, load, or delete saved schedule drafts">
+                    <span>📂</span> Saved Drafts
                 </button>
                 <button id="clear-all-btn" class="glass-button danger">
                     <span>🗑️</span> Clear All
@@ -255,6 +259,13 @@
                                 <small>Save named schedule to browser</small>
                             </div>
                         </button>
+                        <button class="export-option" data-action="view-drafts">
+                            <span class="opt-icon">📂</span>
+                            <div class="opt-text">
+                                <strong>Manage Saved Drafts</strong>
+                                <small>View, switch, or delete saved schedules</small>
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -292,7 +303,7 @@
                 <button class="close-btn" id="close-drawer">×</button>
             </div>
             <div class="explorer-filter-bar">
-                <input type="text" id="slot-search-input" placeholder="Search courses in this slot..." class="glass-input">
+                <input type="text" id="slot-search-input" placeholder="Search courses in this slot..." aria-label="Filter courses in this slot" class="glass-input">
             </div>
             <div id="slot-courses-list" class="slot-courses-list"></div>
         </div>
@@ -331,14 +342,14 @@
                     <label for="event-title">Event Title</label>
                     <input type="text" id="event-title" class="glass-input" placeholder="e.g. Gym & Workout, Project Meeting, Mess Dinner" required>
                 </div>
-                <div class="form-group">
-                    <label>Days</label>
+                <div class="form-group" role="group" aria-labelledby="days-group-label">
+                    <span id="days-group-label" class="form-group-label">Days</span>
                     <div class="day-checkboxes">
-                        <label class="day-chip"><input type="checkbox" name="event-day" value="Monday"> Mon</label>
-                        <label class="day-chip"><input type="checkbox" name="event-day" value="Tuesday"> Tue</label>
-                        <label class="day-chip"><input type="checkbox" name="event-day" value="Wednesday"> Wed</label>
-                        <label class="day-chip"><input type="checkbox" name="event-day" value="Thursday"> Thu</label>
-                        <label class="day-chip"><input type="checkbox" name="event-day" value="Friday"> Fri</label>
+                        <label class="day-chip" for="evt-day-mon"><input type="checkbox" id="evt-day-mon" name="event-day" value="Monday" aria-label="Monday"> Mon</label>
+                        <label class="day-chip" for="evt-day-tue"><input type="checkbox" id="evt-day-tue" name="event-day" value="Tuesday" aria-label="Tuesday"> Tue</label>
+                        <label class="day-chip" for="evt-day-wed"><input type="checkbox" id="evt-day-wed" name="event-day" value="Wednesday" aria-label="Wednesday"> Wed</label>
+                        <label class="day-chip" for="evt-day-thu"><input type="checkbox" id="evt-day-thu" name="event-day" value="Thursday" aria-label="Thursday"> Thu</label>
+                        <label class="day-chip" for="evt-day-fri"><input type="checkbox" id="evt-day-fri" name="event-day" value="Friday" aria-label="Friday"> Fri</label>
                     </div>
                 </div>
                 <div class="form-row">
@@ -353,7 +364,7 @@
                 </div>
                 <div class="form-group">
                     <label for="event-color">Card Color</label>
-                    <select id="event-color" class="glass-input">
+                    <select id="event-color" class="glass-input" aria-label="Select custom activity color category">
                         <option value="rgba(162, 155, 254, 0.85)">Lavender (Study / Project)</option>
                         <option value="rgba(255, 107, 107, 0.85)">Coral Red (Sports / Fitness)</option>
                         <option value="rgba(6, 214, 160, 0.85)">Emerald (Club / Activity)</option>
@@ -380,6 +391,32 @@
         </div>
     </div>
 
+    <!-- 5. Drafts Manager Modal -->
+    <div id="drafts-modal" class="modal-backdrop hidden" role="dialog" aria-labelledby="drafts-modal-title">
+        <div class="modal-card glass-panel liquid-glass" style="max-width: 580px;">
+            <div class="modal-header">
+                <div>
+                    <h2 id="drafts-modal-title">Saved Schedule Drafts</h2>
+                    <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Save, compare, and restore alternate course combinations</p>
+                </div>
+                <button class="close-btn" id="close-drafts-modal">×</button>
+            </div>
+            
+            <!-- Quick Save Current Schedule -->
+            <div class="save-draft-bar" style="display:flex;gap:8px;margin-bottom:16px;">
+                <input type="text" id="draft-name-input" class="glass-input" placeholder="e.g. Dream Schedule, Option B, Light Load" aria-label="Save schedule draft under a custom name" style="flex:1;">
+                <button id="save-current-draft-btn" class="glass-button primary">💾 Save Current</button>
+            </div>
+
+            <!-- List of saved drafts -->
+            <div id="drafts-list" class="drafts-list" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+            
+            <div class="modal-footer" style="margin-top:16px;justify-content:flex-end;">
+                <button class="glass-button secondary" id="close-drafts-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification Container -->
     <div id="toast-container" class="toast-container"></div>
 
@@ -393,7 +430,7 @@
     <script defer src="ai-utils.js"></script>
     <script defer src="ai-optimizer.js"></script>
     <script defer src="analytics.js"></script>
-    <script defer src="script.js"></script>
+    <script defer src="script.js?v=2.1"></script>
 </body>
 
 </html>
