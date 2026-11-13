@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
         customEvents.forEach((evt, idx) => {
             const item = document.createElement('div');
             item.className = 'selected-item';
-            item.style.borderLeft = `3px dashed #818cf8`;
+            item.style.borderLeft = `3px solid #818cf8`;
 
             item.innerHTML = `
                 <div class="sel-info">
@@ -698,11 +698,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!cell) return;
                 const key = `${cell.dataset.day}-${cell.dataset.start}`;
                 if (!gridItemsByCell[key]) gridItemsByCell[key] = [];
+
+                // Check if this specific session has an active overlap
+                const slotHasConflict = conflicts.some(conf =>
+                    (conf.course1 === c.code && conf.day === s.day && conf.slot1?.start === s.start) ||
+                    (conf.course2 === c.code && conf.day === s.day && conf.slot2?.start === s.start)
+                );
+
                 gridItemsByCell[key].push({
                     item: c,
                     slot: s,
                     isCustom: false,
-                    hasClash: clashingCodes.has(c.code)
+                    hasClash: slotHasConflict
                 });
             });
         });
@@ -713,11 +720,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!cell) return;
                 const key = `${cell.dataset.day}-${cell.dataset.start}`;
                 if (!gridItemsByCell[key]) gridItemsByCell[key] = [];
+
+                const evtHasConflict = conflicts.some(conf =>
+                    (conf.course1 === evt.title && conf.day === day) ||
+                    (conf.course2 === evt.title && conf.day === day)
+                );
+
                 gridItemsByCell[key].push({
                     item: evt,
                     slot: { start: evt.start, end: evt.end, venue: 'Personal' },
                     isCustom: true,
-                    hasClash: clashingCodes.has(evt.title)
+                    hasClash: evtHasConflict
                 });
             });
         });
@@ -777,10 +790,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Micro-delay stagger animation
         card.style.animationDelay = `${(index * 0.04)}s`;
 
-        const typeBadge = isCustom 
-            ? '<span class="card-badge" style="background:rgba(99,102,241,0.4);">EVENT</span>' 
-            : (slot.type === 'lab' ? '<span class="card-badge" style="background:rgba(217,119,6,0.4);color:#fef3c7;">LAB</span>' 
-               : slot.type === 'tutorial' ? '<span class="card-badge" style="background:rgba(5,150,105,0.4);color:#d1fae5;">TUT</span>' : '');
+        const typeBadge = isCustom
+            ? '<span class="card-badge" style="background:rgba(99,102,241,0.4);">EVENT</span>'
+            : (hasClash ? '<span class="clash-badge">⚠️ CLASH</span>'
+               : (slot.type === 'lab' ? '<span class="card-badge" style="background:rgba(217,119,6,0.4);color:#fef3c7;">LAB</span>'
+               : slot.type === 'tutorial' ? '<span class="card-badge" style="background:rgba(5,150,105,0.4);color:#d1fae5;">TUT</span>' : ''));
 
         card.innerHTML = `
             <div class="card-top">

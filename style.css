@@ -1167,7 +1167,7 @@ body[data-theme="light"] .timetable-grid-container {
         rgba(255, 255, 255, 0.04) 8px,
         rgba(255, 255, 255, 0.04) 16px
     );
-    border: 1px dashed var(--border-subtle);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     display: flex;
     align-items: center;
@@ -1182,7 +1182,7 @@ body[data-theme="light"] .timetable-grid-container {
 .grid-cell {
     position: relative;
     background: rgba(255, 255, 255, 0.015);
-    border: 1px dashed rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.04);
     border-radius: var(--radius-md);
     min-height: var(--slot-height);
     transition: background 0.2s ease, border-color 0.2s ease;
@@ -1298,20 +1298,25 @@ body[data-theme="light"] .timetable-grid-container {
     max-width: 75%;
 }
 
-/* Conflict Pulse */
+/* Conflict Notification on specific card - Clean specular accent instead of dashed border */
 .course-card.has-clash {
-    border: 2px dashed #ef4444 !important;
-    animation: pulseClash 1.8s infinite ease-in-out;
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.6), 0 4px 16px rgba(239, 68, 68, 0.25);
 }
 
-@keyframes pulseClash {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-    50% { box-shadow: 0 0 12px 2px rgba(239, 68, 68, 0.8); }
+.clash-badge {
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: rgba(239, 68, 68, 0.4);
+    color: #fecaca;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.03em;
 }
 
 /* Custom Commitment Card */
 .course-card.custom-event {
-    border-style: dashed;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
 }
 
 /* ==========================================================================
