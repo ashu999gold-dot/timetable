@@ -2,25 +2,36 @@ import pandas as pd
 import re
 import json
 import os
+import sys
+import argparse
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_JS = os.path.join(BASE_DIR, "courses.js")
 
 SEMESTER_CONFIG = [
     {
         "id": "sem1",
         "label": "Semester I (2026–27)",
         "version": "2026-27-SEM1",
-        "excel_path": "D:/Downloads/Timetable, Sem-I, 2026-27 (1).xlsx",
-        "fallback_path": "D:/timetable generator website/timetable.xlsx"
+        "candidates": [
+            os.environ.get("SEM1_XLSX_PATH", ""),
+            os.path.join(BASE_DIR, "timetable_sem1.xlsx"),
+            os.path.join(BASE_DIR, "timetable.xlsx"),
+            "D:/Downloads/Timetable, Sem-I, 2026-27 (1).xlsx"
+        ]
     },
     {
         "id": "sem2",
         "label": "Semester II (2026–27)",
         "version": "2026-27-SEM2",
-        "excel_path": "D:/Downloads/Timetable, Sem-II, 2026-27 (2).xlsx",
-        "fallback_path": "D:/Downloads/Timetable, Sem-II, 2026-27.xlsx"
+        "candidates": [
+            os.environ.get("SEM2_XLSX_PATH", ""),
+            os.path.join(BASE_DIR, "timetable_sem2.xlsx"),
+            "D:/Downloads/Timetable, Sem-II, 2026-27 (2).xlsx",
+            "D:/Downloads/Timetable, Sem-II, 2026-27.xlsx"
+        ]
     }
 ]
-
-OUTPUT_JS = "D:/timetable generator website/courses.js"
 
 STANDARD_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
 
@@ -202,13 +213,32 @@ def parse_courses_sheet(df_courses, slot_db):
     deduped.sort(key=lambda x: x['code'])
     return deduped
 
+def find_excel_file(candidates):
+    for p in candidates:
+        if p and os.path.exists(p):
+            return p
+    return None
+
 def main():
+    parser = argparse.ArgumentParser(description="IITGN Timetable Generator Excel Parser")
+    parser.add_argument("--sem1", help="Path to Semester 1 Excel file", default=None)
+    parser.add_argument("--sem2", help="Path to Semester 2 Excel file", default=None)
+    parser.add_argument("--output", help="Path to output courses.js", default=OUTPUT_JS)
+    args = parser.parse_args()
+
     semester_data = {}
 
     for cfg in SEMESTER_CONFIG:
-        path = cfg['excel_path'] if os.path.exists(cfg['excel_path']) else cfg.get('fallback_path')
+        path = None
+        if cfg['id'] == 'sem1' and args.sem1:
+            path = args.sem1
+        elif cfg['id'] == 'sem2' and args.sem2:
+            path = args.sem2
+        else:
+            path = find_excel_file(cfg['candidates'])
+
         if not path or not os.path.exists(path):
-            print(f"Warning: File not found for {cfg['label']}: {path}")
+            print(f"Warning: File not found for {cfg['label']}. Checked candidates.")
             continue
 
         print(f"Processing {cfg['label']} from {path}...")
@@ -248,10 +278,10 @@ def main():
     js_content += "const SEMESTER_VERSION = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.version || '2026-27';\n"
     js_content += "let SEMESTER_COURSES = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.courses || [];\n"
 
-    with open(OUTPUT_JS, "w", encoding="utf-8") as f:
+    with open(args.output, "w", encoding="utf-8") as f:
         f.write(js_content)
 
-    print(f"\nSuccessfully generated {OUTPUT_JS} ({len(js_content)} characters)!")
+    print(f"\nSuccessfully generated {args.output} ({len(js_content)} characters)!")
 
 if __name__ == "__main__":
     main()

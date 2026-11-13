@@ -47,7 +47,7 @@ const SEMESTER_DATA = {
             "end": "12:50",
             "slot_code": "F1",
             "type": "lecture",
-            "venue": "7/101"
+            "venue": "11/204"
           },
           {
             "day": "Thursday",
@@ -55,50 +55,14 @@ const SEMESTER_DATA = {
             "end": "12:50",
             "slot_code": "F2",
             "type": "lecture",
-            "venue": "7/101"
+            "venue": "11/204"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "BE303- Bionanotechnology - 2026.docx"
-      },
-      {
-        "code": "BE 305",
-        "name": "Origins of Species",
-        "dept": "BE",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses: Biological Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Umashankar Singh(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A1",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
-            "type": "lecture",
-            "venue": "7/202"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "BE305"
+        "course_plan": "https://docs.google.com/document/d/1rEEnbmdsBKl24_7tMtjQCaVUo768a9Sm/edit?usp=sharing&ouid=107984983868149659120&rtpof=true&sd=true"
       },
       {
         "code": "BE 404",
@@ -115,19 +79,19 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "B1",
             "type": "lecture",
-            "venue": "7/103"
+            "venue": "13/125"
           },
           {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
+            "day": "Friday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "B2",
             "type": "lecture",
-            "venue": "7/103"
+            "venue": "13/125"
           }
         ],
         "prereq": "",
@@ -150,28 +114,28 @@ const SEMESTER_DATA = {
         "instructor": "Ashutosh Srivastava(I+L)",
         "slots": [
           {
-            "day": "Wednesday",
+            "day": "Tuesday",
             "start": "11:30",
             "end": "12:50",
-            "slot_code": "H2",
+            "slot_code": "G1",
             "type": "lecture",
             "venue": "7/201"
           },
           {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
+            "day": "Monday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "I1",
             "type": "lab",
-            "venue": "10/105"
+            "venue": "TBA"
           },
           {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
+            "day": "Monday",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "K1",
             "type": "lab",
-            "venue": "10/105"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -243,7 +207,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "J1",
             "type": "lab",
-            "venue": "BE Lab"
+            "venue": "TBA"
           },
           {
             "day": "Tuesday",
@@ -251,7 +215,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "L1",
             "type": "lab",
-            "venue": "BE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -287,7 +251,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "I2",
             "type": "lab",
-            "venue": "BE Lab"
+            "venue": "TBA"
           },
           {
             "day": "Wednesday",
@@ -295,7 +259,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "M1",
             "type": "lab",
-            "venue": "BE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -338,7 +302,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "https://docs.google.com/document/d/1KdClKDUCfOw-lyAqLro2DI1JBJnyJZJy/edit?usp=sharing&ouid=114828150794801814953&rtpof=true&sd=true"
+        "course_plan": ""
       },
       {
         "code": "BE 623",
@@ -359,7 +323,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "K2",
             "type": "lab",
-            "venue": "10/104"
+            "venue": "TBA"
           },
           {
             "day": "Thursday",
@@ -367,7 +331,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "L2",
             "type": "lab",
-            "venue": "10/104"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -387,15 +351,15 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Sharad Gupta(I),Krishna Prasad Miyapuram(I),Ashutosh Srivastava(I)",
+        "instructor": "Sharad Gupta(I)",
         "slots": [
           {
             "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
             "type": "lecture",
-            "venue": "7/101, 7/110"
+            "venue": "7/103"
           },
           {
             "day": "Thursday",
@@ -403,43 +367,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "D2",
             "type": "lecture",
-            "venue": "7/101, 7/110"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "BE 691-V",
-        "name": "Special Topics in Biological Engineering: Organ Transplantations",
-        "dept": "BE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Biological Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Rohil Jain(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "7/202"
+            "venue": "7/103"
           }
         ],
         "prereq": "",
@@ -459,21 +387,37 @@ const SEMESTER_DATA = {
         "lecture_hrs": 0,
         "tutorial_hrs": 0,
         "lab_hrs": 3,
-        "instructor": "Partha Pratim Roy(I+L),Priya Tiwari(T),Chandan Kumar(T),Naveen Sisodia(L),Priyabrata Ghana(L)",
+        "instructor": "Partha Pratim Roy(I+L),Chandan Kumar(T),Naveen Sisodia(L),Priyabrata Ghana(L)",
         "slots": [
           {
             "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
+            "type": "lab",
+            "venue": "PH Lab"
+          },
+          {
+            "day": "Wednesday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A2",
             "type": "lab",
             "venue": "PH Lab"
           },
           {
             "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "H1",
+            "type": "lab",
+            "venue": "PH Lab"
+          },
+          {
+            "day": "Wednesday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "H2",
             "type": "lab",
             "venue": "PH Lab"
           },
@@ -486,22 +430,6 @@ const SEMESTER_DATA = {
             "venue": "PH Lab"
           },
           {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lab",
-            "venue": "PH Lab"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lab",
-            "venue": "PH Lab"
-          },
-          {
             "day": "Thursday",
             "start": "15:30",
             "end": "16:50",
@@ -510,10 +438,26 @@ const SEMESTER_DATA = {
             "venue": "PH Lab"
           },
           {
-            "day": "Friday",
+            "day": "Wednesday",
             "start": "15:30",
             "end": "16:50",
-            "slot_code": "M2",
+            "slot_code": "M1",
+            "type": "lab",
+            "venue": "PH Lab"
+          },
+          {
+            "day": "Wednesday",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "P1",
+            "type": "lab",
+            "venue": "PH Lab"
+          },
+          {
+            "day": "Thursday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "K2",
             "type": "lab",
             "venue": "PH Lab"
           },
@@ -530,7 +474,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course_Policy_Chemistry_Physics.pdf"
+        "course_plan": ""
       },
       {
         "code": "BS 401",
@@ -544,24 +488,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Kabeer Jasuja(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/203"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/203"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -579,7 +506,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 1.5,
         "tutorial_hrs": 0,
         "lab_hrs": 3,
-        "instructor": "Pankaj Khanna(I+L)",
+        "instructor": "Pankaj Khanna(I+L),Vikrant Jain(I+L)",
         "slots": [
           {
             "day": "Wednesday",
@@ -587,7 +514,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E1",
             "type": "lecture",
-            "venue": "13/124"
+            "venue": "13/124,13/125"
           },
           {
             "day": "Monday",
@@ -595,7 +522,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "I1",
             "type": "lab",
-            "venue": "CE Lab"
+            "venue": "TBA"
           },
           {
             "day": "Monday",
@@ -603,14 +530,14 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "K1",
             "type": "lab",
-            "venue": "CE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Content"
+        "course_plan": ""
       },
       {
         "code": "CE 203",
@@ -639,7 +566,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "J1",
             "type": "lab",
-            "venue": "10/102"
+            "venue": "TBA"
           },
           {
             "day": "Tuesday",
@@ -647,7 +574,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "L1",
             "type": "lab",
-            "venue": "10/102"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -694,27 +621,27 @@ const SEMESTER_DATA = {
             "venue": "7/101"
           },
           {
-            "day": "Thursday",
+            "day": "Monday",
             "start": "15:30",
             "end": "16:50",
-            "slot_code": "L2",
+            "slot_code": "K1",
             "type": "lab",
-            "venue": "CE Lab"
+            "venue": "TBA"
           },
           {
-            "day": "Thursday",
+            "day": "Monday",
             "start": "17:00",
             "end": "18:20",
-            "slot_code": "N2",
+            "slot_code": "H1",
             "type": "lab",
-            "venue": "CE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://1drv.ms/b/c/7601c78936386427/IQDUhDvHo6k_R5vZuHa5EHiKAeFE9X3U2gUCeJrpU_asg9U?e=isUyUj"
+        "course_plan": ""
       },
       {
         "code": "CE 310",
@@ -730,20 +657,20 @@ const SEMESTER_DATA = {
         "instructor": "Pranab Kumar Mohapatra(I+L)",
         "slots": [
           {
-            "day": "Monday",
+            "day": "Wednesday",
             "start": "10:00",
             "end": "11:20",
-            "slot_code": "C1",
+            "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/204"
+            "venue": "7/210"
           },
           {
-            "day": "Thursday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "C2",
+            "day": "Friday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E2",
             "type": "lecture",
-            "venue": "7/204"
+            "venue": "7/210"
           },
           {
             "day": "Tuesday",
@@ -751,14 +678,14 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "J1",
             "type": "lab",
-            "venue": "7/204"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Lesson Plan"
+        "course_plan": ""
       },
       {
         "code": "CE 312",
@@ -802,7 +729,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://gauravs.people.iitgn.ac.in/310.1_CE312_Fall2026.html"
+        "course_plan": ""
       },
       {
         "code": "CE 315",
@@ -818,20 +745,20 @@ const SEMESTER_DATA = {
         "instructor": "Krishna Siva Teja Chopperla(I)",
         "slots": [
           {
-            "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
-            "type": "lecture",
-            "venue": "7/209"
-          },
-          {
-            "day": "Thursday",
+            "day": "Tuesday",
             "start": "14:00",
             "end": "15:20",
-            "slot_code": "K2",
+            "slot_code": "J1",
             "type": "lecture",
-            "venue": "7/209"
+            "venue": "7/101"
+          },
+          {
+            "day": "Friday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "J2",
+            "type": "lecture",
+            "venue": "7/101"
           }
         ],
         "prereq": "",
@@ -839,42 +766,6 @@ const SEMESTER_DATA = {
         "minor": "",
         "hss_bs": "",
         "course_plan": "https://iitgnacin-my.sharepoint.com/:b:/g/personal/siva_chopperla_iitgn_ac_in/IQBg5Fv7TOB3RoqYHpULkmhHAaB-hEx0eqmwldaQOv5HHOA?e=aS00qS"
-      },
-      {
-        "code": "CE 316",
-        "name": "Integrated Waste Management and Circular Economy",
-        "dept": "CE",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses: Civil Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Abhishek Singhal(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
       },
       {
         "code": "CE 404",
@@ -890,20 +781,20 @@ const SEMESTER_DATA = {
         "instructor": "Sushobhan Sen(I)",
         "slots": [
           {
-            "day": "Monday",
+            "day": "Tuesday",
             "start": "11:30",
             "end": "12:50",
-            "slot_code": "F1",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "7/204"
+            "venue": "7/104"
           },
           {
-            "day": "Thursday",
+            "day": "Friday",
             "start": "11:30",
             "end": "12:50",
-            "slot_code": "F2",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "7/204"
+            "venue": "7/104"
           }
         ],
         "prereq": "",
@@ -926,43 +817,43 @@ const SEMESTER_DATA = {
         "instructor": "Ajanta Sachan(I+L)",
         "slots": [
           {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
+            "day": "Tuesday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
             "type": "lecture",
-            "venue": "7/209"
+            "venue": "13/125"
+          },
+          {
+            "day": "Thursday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
+            "type": "lecture",
+            "venue": "13/125"
+          },
+          {
+            "day": "Tuesday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "J1",
+            "type": "lab",
+            "venue": "TBA"
           },
           {
             "day": "Tuesday",
             "start": "15:30",
             "end": "16:50",
             "slot_code": "L1",
-            "type": "lecture",
-            "venue": "7/209"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
             "type": "lab",
-            "venue": "CE Lab"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lab",
-            "venue": "CE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "CE 601 Course plan"
+        "course_plan": ""
       },
       {
         "code": "CE 607",
@@ -1034,7 +925,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course plan CE 611"
+        "course_plan": ""
       },
       {
         "code": "CE 622",
@@ -1050,63 +941,27 @@ const SEMESTER_DATA = {
         "instructor": "Srinivasan Chandrasekaran(I)",
         "slots": [
           {
-            "day": "Monday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A1",
-            "type": "lecture",
-            "venue": "7/210"
-          },
-          {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
-            "type": "lecture",
-            "venue": "7/210"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "course plan"
-      },
-      {
-        "code": "CE 624",
-        "name": "River Engineering",
-        "dept": "CE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Civil Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Subhasish Dey(I)",
-        "slots": [
-          {
             "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
             "type": "lecture",
-            "venue": "7/204"
+            "venue": "11/204"
           },
           {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
+            "day": "Thursday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
             "type": "lecture",
-            "venue": "7/204"
+            "venue": "11/204"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://docs.google.com/document/d/1qTdZyUilgbww7hzate9tt6ZaH0--F9EU/edit?usp=share_link&ouid=108119040002855153213&rtpof=true&sd=true"
+        "course_plan": ""
       },
       {
         "code": "CE 625",
@@ -1142,7 +997,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CE 627",
@@ -1178,7 +1033,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan CE 627"
+        "course_plan": ""
       },
       {
         "code": "CE 634",
@@ -1192,29 +1047,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Sameer Patel(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/209"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/209"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CE 635",
@@ -1235,7 +1073,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "C1",
             "type": "lecture",
-            "venue": "7/205"
+            "venue": "11/206"
           },
           {
             "day": "Thursday",
@@ -1243,7 +1081,7 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "C2",
             "type": "lecture",
-            "venue": "7/205"
+            "venue": "11/206"
           }
         ],
         "prereq": "",
@@ -1264,29 +1102,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Udit Bhatia(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "lecture",
-            "venue": "7/209"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "lecture",
-            "venue": "7/209"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://infra2026.floodresq.com/"
+        "course_plan": ""
       },
       {
         "code": "CE 638",
@@ -1307,7 +1128,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "C1",
             "type": "lecture",
-            "venue": "7/202"
+            "venue": "11/205"
           },
           {
             "day": "Thursday",
@@ -1315,7 +1136,7 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "C2",
             "type": "lecture",
-            "venue": "7/202"
+            "venue": "11/205"
           }
         ],
         "prereq": "",
@@ -1336,65 +1157,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Subhasish Dey(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/109"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/109"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://docs.google.com/document/d/1qTdZyUilgbww7hzate9tt6ZaH0--F9EU/edit?usp=share_link&ouid=108119040002855153213&rtpof=true&sd=true"
-      },
-      {
-        "code": "CE 642",
-        "name": "Integrated Waste Management and Circular Economy",
-        "dept": "CE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Civil Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Abhishek Singhal(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CE 691-VI",
@@ -1415,7 +1183,7 @@ const SEMESTER_DATA = {
             "end": "12:50",
             "slot_code": "G1",
             "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
+            "venue": "7/203"
           },
           {
             "day": "Friday",
@@ -1423,7 +1191,7 @@ const SEMESTER_DATA = {
             "end": "12:50",
             "slot_code": "G2",
             "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
+            "venue": "7/203"
           }
         ],
         "prereq": "",
@@ -1469,42 +1237,6 @@ const SEMESTER_DATA = {
         "course_plan": ""
       },
       {
-        "code": "CE 692-II",
-        "name": "Special Topics in Civil Engineering: Water Resources Governance",
-        "dept": "CE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Civil Engineering",
-        "ltpc": "3-0-0-2",
-        "credits": 2,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "JP Gupta(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/202"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": ""
-      },
-      {
         "code": "CG 501",
         "name": "Computation and Cognition",
         "dept": "CG",
@@ -1515,7 +1247,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Vaibhav Tripathi(I)",
+        "instructor": "Krishna Prasad Miyapuram(I)",
         "slots": [
           {
             "day": "Monday",
@@ -1538,7 +1270,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CG 503",
@@ -1574,7 +1306,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "CG 504",
@@ -1587,30 +1319,30 @@ const SEMESTER_DATA = {
         "lecture_hrs": 1.5,
         "tutorial_hrs": 0,
         "lab_hrs": 1.5,
-        "instructor": "Mahalakshmi Ramamurthy(I+L)",
+        "instructor": "Krishna Prasad Miyapuram(I+L)",
         "slots": [
           {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
+            "day": "Wednesday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/109"
+            "venue": "7/101"
           },
           {
             "day": "Monday",
             "start": "14:00",
             "end": "15:20",
             "slot_code": "I1",
-            "type": "lecture",
-            "venue": "7/109"
+            "type": "lab",
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "CG 505",
@@ -1631,7 +1363,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "D1",
             "type": "lecture",
-            "venue": "7/208"
+            "venue": "11/101"
           },
           {
             "day": "Thursday",
@@ -1639,14 +1371,14 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "D2",
             "type": "lecture",
-            "venue": "7/208"
+            "venue": "11/101"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CG 606",
@@ -1682,7 +1414,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CG 607",
@@ -1699,19 +1431,19 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "B1",
             "type": "lecture",
-            "venue": "7/110"
+            "venue": "7/105"
           },
           {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
+            "day": "Friday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "B2",
             "type": "lecture",
-            "venue": "7/110"
+            "venue": "7/105"
           },
           {
             "day": "Monday",
@@ -1719,7 +1451,7 @@ const SEMESTER_DATA = {
             "end": "18:20",
             "slot_code": "H1",
             "type": "lab",
-            "venue": "7/110"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -1742,71 +1474,27 @@ const SEMESTER_DATA = {
         "instructor": "Leslee Lazar(I)",
         "slots": [
           {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
+            "day": "Monday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "lecture",
-            "venue": "7/201"
+            "venue": "11/206"
           },
           {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
+            "day": "Wednesday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A2",
             "type": "lecture",
-            "venue": "7/201"
+            "venue": "11/206"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "https://iitgnacin-my.sharepoint.com/:b:/g/personal/leslee_lazar_iitgn_ac_in/IQA8BAWD_qOqTJ2APbJmw4kyATTGGM11tUJa0f9-o7XuCjM?e=dyuuEe"
-      },
-      {
-        "code": "CG 615",
-        "name": "AI & Human Cognition",
-        "dept": "CG",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Cognitive Science",
-        "ltpc": "3-1.5-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 1.5,
-        "lab_hrs": 0,
-        "instructor": "Sabyasachi Shivkumar(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "7/109"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "7/109"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "tutorial",
-            "venue": "7/209"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "CG 691-V",
@@ -1842,7 +1530,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "CG691-V_The Multilingual Brain_2026-27_SEM1_Syllabus_Kim"
+        "course_plan": ""
       },
       {
         "code": "CG 691-VIII",
@@ -1871,7 +1559,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "I1",
             "type": "lab",
-            "venue": "7/201"
+            "venue": "TBA"
           },
           {
             "day": "Monday",
@@ -1879,43 +1567,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "K1",
             "type": "lab",
-            "venue": "7/201"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "https://iitgnacin-my.sharepoint.com/:b:/g/personal/leslee_lazar_iitgn_ac_in/IQBn8rw_FuGwSrdyBK18zvPMAe5OkrciqywpkZxGzugMRpQ?e=wNzZVR"
-      },
-      {
-        "code": "CH 001",
-        "name": "Preparatory Courses",
-        "dept": "CH",
-        "level": "1st Year",
-        "category": "Preparatory Courses",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Biswajit Mondal(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
-            "type": "lecture",
-            "venue": "5/202"
-          },
-          {
-            "day": "Thursday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "C2",
-            "type": "lecture",
-            "venue": "5/202"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -1943,30 +1595,30 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "I1",
             "type": "lecture",
-            "venue": "7/210"
+            "venue": "13/124"
           },
           {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lecture",
-            "venue": "7/210"
-          },
-          {
-            "day": "Thursday",
+            "day": "Wednesday",
             "start": "14:00",
             "end": "15:20",
-            "slot_code": "K2",
+            "slot_code": "I2",
+            "type": "lecture",
+            "venue": "13/124"
+          },
+          {
+            "day": "Tuesday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "J1",
             "type": "tutorial",
-            "venue": "7/210"
+            "venue": "13/124"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CH 506",
@@ -2002,7 +1654,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Updated Course Plan"
+        "course_plan": "Course Plan"
       },
       {
         "code": "CH 511",
@@ -2018,27 +1670,27 @@ const SEMESTER_DATA = {
         "instructor": "Anirban Mondal(I)",
         "slots": [
           {
-            "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
+            "day": "Tuesday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
             "type": "lecture",
-            "venue": "7/209"
+            "venue": "7/202"
           },
           {
             "day": "Thursday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F2",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
             "type": "lecture",
-            "venue": "7/209"
+            "venue": "7/202"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CH 513",
@@ -2088,29 +1740,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Priyabrata Ghana(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/107"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/107"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CH 529",
@@ -2165,7 +1800,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "https://drive.google.com/file/d/13aHcvY0HF-0uqXoD8DvgIO38Ocro_UMH/view?usp=sharing"
+        "course_plan": "https://drive.google.com/file/d/1OqwohVRh8yTzIjdk5C7XIcQUPtFk3UbA/view?usp=sharing"
       },
       {
         "code": "CH 622",
@@ -2181,27 +1816,27 @@ const SEMESTER_DATA = {
         "instructor": "Sriram V Gundimeda(I)",
         "slots": [
           {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
+            "day": "Wednesday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/108"
+            "venue": "11/101"
           },
           {
             "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E2",
             "type": "lecture",
-            "venue": "7/108"
+            "venue": "11/101"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "https://docs.google.com/document/d/1HRo7a5vf166d4I7NHb_u5lNFA9MdrRQZ/edit?usp=drive_link&ouid=100922624225150130455&rtpof=true&sd=true"
+        "course_plan": ""
       },
       {
         "code": "CH 624",
@@ -2250,30 +1885,22 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Chandrakumar Appayee(I), Vatsal Chande(GTF/T)",
+        "instructor": "Chandrakumar Appayee(I)",
         "slots": [
           {
-            "day": "Wednesday",
+            "day": "Tuesday",
             "start": "10:00",
             "end": "11:20",
-            "slot_code": "E1",
-            "type": "lecture",
-            "venue": "11/205"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
+            "slot_code": "D1",
             "type": "lecture",
             "venue": "11/205"
           },
           {
             "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "tutorial",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
+            "type": "lecture",
             "venue": "11/205"
           }
         ],
@@ -2281,7 +1908,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "https://drive.google.com/file/d/1K8q7ie60YTPp0yCOhZQy-4_riBhnTOvQ/view?usp=sharing"
+        "course_plan": ""
       },
       {
         "code": "CH 627",
@@ -2317,7 +1944,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Policy & Syllabus"
+        "course_plan": ""
       },
       {
         "code": "CH 634",
@@ -2331,37 +1958,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 3,
         "instructor": "Sairam Swaroop Mallajosyula(I+L)",
-        "slots": [
-          {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
-            "type": "lecture",
-            "venue": "7/104"
-          },
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lab",
-            "venue": "10/104"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lab",
-            "venue": "10/104"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CH 635",
@@ -2375,32 +1977,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 1,
         "instructor": "Vijay Thiruvenkatam(I+L)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/205"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/205"
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lab",
-            "venue": "CH Lab"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -2422,26 +1999,26 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "N1",
             "type": "lecture",
-            "venue": "7/104"
+            "venue": "13/124"
           },
           {
             "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "N2",
             "type": "lecture",
-            "venue": "7/104"
+            "venue": "13/124"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CH 637",
@@ -2455,24 +2032,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Partha Pratim Roy(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/108"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/108"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -2579,21 +2139,13 @@ const SEMESTER_DATA = {
             "slot_code": "G2",
             "type": "lecture",
             "venue": "10/102"
-          },
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "tutorial",
-            "venue": "11/101"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CL 202",
@@ -2609,36 +2161,20 @@ const SEMESTER_DATA = {
         "instructor": "Kaustubh S Rane(I+T)",
         "slots": [
           {
-            "day": "Monday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A1",
-            "type": "lecture",
-            "venue": "7/109"
-          },
-          {
             "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/109"
+            "venue": "7/208"
           },
           {
-            "day": "Monday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A1",
-            "type": "tutorial",
-            "venue": "7/109"
-          },
-          {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
-            "type": "tutorial",
-            "venue": "7/109"
+            "day": "Friday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E2",
+            "type": "lecture",
+            "venue": "7/208"
           }
         ],
         "prereq": "",
@@ -2659,45 +2195,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1,
         "lab_hrs": 0,
         "instructor": "Abinaya Sampath(I+T)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "lecture",
-            "venue": "7/208"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "lecture",
-            "venue": "7/208"
-          },
-          {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "tutorial",
-            "venue": "7/208"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "tutorial",
-            "venue": "7/208"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CL 204",
@@ -2726,22 +2229,6 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "D2",
             "type": "lecture",
-            "venue": "11/102"
-          },
-          {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
-            "type": "tutorial",
-            "venue": "11/102"
-          },
-          {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
-            "type": "tutorial",
             "venue": "11/102"
           }
         ],
@@ -2779,29 +2266,13 @@ const SEMESTER_DATA = {
             "slot_code": "G2",
             "type": "lecture",
             "venue": "7/108"
-          },
-          {
-            "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
-            "type": "tutorial",
-            "venue": "7/108"
-          },
-          {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
-            "type": "tutorial",
-            "venue": "7/108"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan                          Google classroom link"
+        "course_plan": ""
       },
       {
         "code": "CL 314",
@@ -2831,29 +2302,13 @@ const SEMESTER_DATA = {
             "slot_code": "E2",
             "type": "lecture",
             "venue": "10/102"
-          },
-          {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "tutorial",
-            "venue": "10/102"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "tutorial",
-            "venue": "10/102"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CL 315",
@@ -2883,29 +2338,13 @@ const SEMESTER_DATA = {
             "slot_code": "D2",
             "type": "lecture",
             "venue": "10/102"
-          },
-          {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
-            "type": "tutorial",
-            "venue": "10/102"
-          },
-          {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
-            "type": "tutorial",
-            "venue": "10/102"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CL 324",
@@ -2945,7 +2384,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "J1",
             "type": "lab",
-            "venue": "CL Lab"
+            "venue": "TBA"
           },
           {
             "day": "Tuesday",
@@ -2953,7 +2392,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "L1",
             "type": "lab",
-            "venue": "CL Lab"
+            "venue": "TBA"
           },
           {
             "day": "Tuesday",
@@ -2961,14 +2400,14 @@ const SEMESTER_DATA = {
             "end": "18:20",
             "slot_code": "N1",
             "type": "lab",
-            "venue": "CL Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://iitgnacin-my.sharepoint.com/:b:/g/personal/bsaha_iitgn_ac_in/IQB_Rgl0TgbkToHNbFSrEWxeAaWb4yVCjqBd423XZHJWJLU?e=9eNIBR"
+        "course_plan": ""
       },
       {
         "code": "CL 328",
@@ -2982,16 +2421,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Kaustubh S Rane(I),Nitin U. Padhiyar(I)",
-        "slots": [
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lecture",
-            "venue": "11/102"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -3003,13 +2433,13 @@ const SEMESTER_DATA = {
         "name": "Introduction to Process Safety",
         "dept": "CL",
         "level": "3rd/4th Year",
-        "category": "Additional Courses: Chemical Engineering",
+        "category": "Additional Courses: Civil Engineering",
         "ltpc": "1.5-0-0-2",
         "credits": 2,
         "lecture_hrs": 1.5,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Chinmay Ghoroi(I)",
+        "instructor": "Chinmay Ghorai(I)",
         "slots": [
           {
             "day": "Tuesday",
@@ -3017,14 +2447,14 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "B1",
             "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "10/202"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "CL 426",
@@ -3060,7 +2490,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CL 601",
@@ -3081,7 +2511,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/108"
+            "venue": "11/102"
           },
           {
             "day": "Friday",
@@ -3089,13 +2519,13 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E2",
             "type": "lecture",
-            "venue": "7/108"
+            "venue": "11/102"
           },
           {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
+            "day": "Tuesday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "B1",
             "type": "tutorial",
             "venue": "7/204"
           }
@@ -3120,28 +2550,28 @@ const SEMESTER_DATA = {
         "instructor": "Soumajit Dutta(I+T)",
         "slots": [
           {
+            "day": "Tuesday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
+            "type": "lecture",
+            "venue": "7/206"
+          },
+          {
+            "day": "Thursday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
+            "type": "lecture",
+            "venue": "7/206"
+          },
+          {
             "day": "Monday",
             "start": "08:30",
             "end": "09:50",
             "slot_code": "A1",
-            "type": "lecture",
-            "venue": "7/203"
-          },
-          {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
-            "type": "lecture",
-            "venue": "7/203"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
             "type": "tutorial",
-            "venue": "7/203"
+            "venue": "7/205"
           }
         ],
         "prereq": "",
@@ -3161,7 +2591,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 1,
         "lab_hrs": 0,
-        "instructor": "Chinmay Ghoroi(I+T)",
+        "instructor": "Chinmay Ghorai(I+T)",
         "slots": [
           {
             "day": "Monday",
@@ -3192,7 +2622,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CL 633",
@@ -3209,27 +2639,27 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "C1",
             "type": "lecture",
             "venue": "7/108"
           },
           {
             "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "C2",
             "type": "lecture",
             "venue": "7/108"
           },
           {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
+            "day": "Tuesday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "B1",
             "type": "tutorial",
-            "venue": "7/109"
+            "venue": "7/108"
           }
         ],
         "prereq": "",
@@ -3237,42 +2667,6 @@ const SEMESTER_DATA = {
         "minor": "",
         "hss_bs": "",
         "course_plan": "https://docs.google.com/spreadsheets/d/1Zx1kEtyE5g7EDXIoiRjVp6-v9PuVhmZDzdBRDxTgGwI/edit?gid=1235957912#gid=1235957912"
-      },
-      {
-        "code": "CL 635",
-        "name": "Integrated Principles of Chemical Engineering",
-        "dept": "CL",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Chemical Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Sameer Dalvi(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/208"
-          },
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lecture",
-            "venue": "7/208"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "CL 635-Course Plan"
       },
       {
         "code": "CL XXX",
@@ -3308,27 +2702,27 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
+            "venue": "7/208"
           },
           {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lab",
-            "venue": "Harsha Patel Learning Theatre,10/204"
-          },
-          {
-            "day": "Friday",
+            "day": "Monday",
             "start": "15:30",
             "end": "16:50",
-            "slot_code": "M2",
+            "slot_code": "K1",
             "type": "lab",
-            "venue": "Harsha Patel Learning Theatre,10/204"
+            "venue": "TBA"
+          },
+          {
+            "day": "Monday",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "H1",
+            "type": "lab",
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -3349,32 +2743,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 3,
         "instructor": "Yogesh Kumar Meena(I+L)",
-        "slots": [
-          {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
-            "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lab",
-            "venue": "10/203,10/204"
-          },
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lab",
-            "venue": "10/203,10/204"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -3393,32 +2762,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1,
         "lab_hrs": 0,
         "instructor": "Nirmal Kumar Sancheti(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "10/103"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "10/103"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "tutorial",
-            "venue": "10/103"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -3439,18 +2783,18 @@ const SEMESTER_DATA = {
         "instructor": "Manisha Padala(I)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
+            "day": "Monday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "C1",
             "type": "lecture",
             "venue": "10/103"
           },
           {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
+            "day": "Thursday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "C2",
             "type": "lecture",
             "venue": "10/103"
           }
@@ -3491,12 +2835,12 @@ const SEMESTER_DATA = {
             "venue": "Surendra C Sheth Learning Theatre"
           },
           {
-            "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
+            "day": "Tuesday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "J1",
             "type": "lab",
-            "venue": "10/203,10/204"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -3520,17 +2864,17 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
             "type": "lecture",
             "venue": "Surendra C Sheth Learning Theatre"
           },
           {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
+            "day": "Thursday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
             "type": "lecture",
             "venue": "Surendra C Sheth Learning Theatre"
           },
@@ -3563,12 +2907,12 @@ const SEMESTER_DATA = {
         "instructor": "Yogesh Kumar Meena(I)",
         "slots": [
           {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
+            "day": "Wednesday",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "P1",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "7/102"
           },
           {
             "day": "Friday",
@@ -3576,7 +2920,7 @@ const SEMESTER_DATA = {
             "end": "18:20",
             "slot_code": "P2",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "7/102"
           }
         ],
         "prereq": "",
@@ -3584,42 +2928,6 @@ const SEMESTER_DATA = {
         "minor": "",
         "hss_bs": "",
         "course_plan": "Course webpage"
-      },
-      {
-        "code": "CS 437",
-        "name": "AI-Assisted Software Development Lab",
-        "dept": "CS",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses: Computer Science and Engineering",
-        "ltpc": "0-0-3-2",
-        "credits": 2,
-        "lecture_hrs": 0,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Arjun Arul(L),Anup Kalbalia(L)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lab",
-            "venue": "10/203"
-          },
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lab",
-            "venue": "10/203"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "https://docs.google.com/document/d/15bylbWLm5ylzU4_RrZUUwUBbkBrQozCJfZginxrwfns/edit?usp=drivesdk"
       },
       {
         "code": "CS 610",
@@ -3655,7 +2963,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "CS 612",
@@ -3668,7 +2976,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Ajay Singh(I)",
+        "instructor": "Sameer G Kulkarni(I),Abhishek Bichhawat(I)",
         "slots": [
           {
             "day": "Monday",
@@ -3676,7 +2984,7 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "A1",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "13/124,13/125"
           },
           {
             "day": "Wednesday",
@@ -3684,7 +2992,7 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "A2",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "13/124,13/125"
           }
         ],
         "prereq": "",
@@ -3707,20 +3015,20 @@ const SEMESTER_DATA = {
         "instructor": "Mayank Singh(I)",
         "slots": [
           {
-            "day": "Monday",
+            "day": "Tuesday",
             "start": "11:30",
             "end": "12:50",
-            "slot_code": "F1",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
+            "venue": "Surendra C Sheth Learning Theatre"
           },
           {
-            "day": "Thursday",
+            "day": "Friday",
             "start": "11:30",
             "end": "12:50",
-            "slot_code": "F2",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
+            "venue": "Surendra C Sheth Learning Theatre"
           }
         ],
         "prereq": "",
@@ -3728,42 +3036,6 @@ const SEMESTER_DATA = {
         "minor": "",
         "hss_bs": "",
         "course_plan": "Course Webpage"
-      },
-      {
-        "code": "CS 614",
-        "name": "Advanced Algorithms",
-        "dept": "CS",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Computer Science and Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Arjun Arul(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "lecture",
-            "venue": "11/102"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "lecture",
-            "venue": "11/102"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": ""
       },
       {
         "code": "CS 619",
@@ -3799,7 +3071,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://docs.google.com/document/d/1DHyg6VoBb9hcpkJw1rTl6zxPpNmRReedm6YgFTSNZHA/edit?usp=drivesdk"
+        "course_plan": ""
       },
       {
         "code": "CS 620",
@@ -3838,78 +3110,6 @@ const SEMESTER_DATA = {
         "course_plan": "Course website"
       },
       {
-        "code": "CS 622",
-        "name": "Combinatorial Game Theory",
-        "dept": "CS",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Computer Science and Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Jyothi Krishnan(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "7/207"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "7/207"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Combinatorial Game Theory Course Plan"
-      },
-      {
-        "code": "CS 623",
-        "name": "Algebraic Complexity Theory",
-        "dept": "CS",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Computer Science and Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Balagopal Komarath(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/207"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/207"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course plan"
-      },
-      {
         "code": "CS 691-XVII",
         "name": "Special Topics in Computer Science: Combinatorial and Computational Aspects of Games",
         "dept": "CS",
@@ -3940,73 +3140,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Balagopal Komarath(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/207"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/207"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
         "course_plan": "ACT Course Plan (2026-27 sem 1)"
-      },
-      {
-        "code": "DES 601",
-        "name": "Visual Design for Academia",
-        "dept": "DES",
-        "level": "Postgraduate",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "1.5-0-3-4",
-        "credits": 4,
-        "lecture_hrs": 1.5,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Sameer Sahasrabudhe(I+L)",
-        "slots": [
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "13/125"
-          },
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lab",
-            "venue": "13/125"
-          },
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lab",
-            "venue": "13/125"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "Course details\n\nGoogle Classroom link"
       },
       {
         "code": "EE 223",
@@ -4022,20 +3161,20 @@ const SEMESTER_DATA = {
         "instructor": "Ragavan K.(I+T+L)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
+            "day": "Tuesday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre"
+            "venue": "7/209"
           },
           {
             "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre"
+            "venue": "7/209"
           },
           {
             "day": "Monday",
@@ -4043,38 +3182,14 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "I1",
             "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lab",
-            "venue": "EE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Electrical Machines"
+        "course_plan": ""
       },
       {
         "code": "EE 312",
@@ -4118,7 +3233,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://docs.google.com/document/d/1Mitg2tScGQkx5Uf_YOHr7_RVZp7UcnQsSYWoLQXkq0I/edit?usp=drivesdk"
+        "course_plan": ""
       },
       {
         "code": "EE 322",
@@ -4131,39 +3246,31 @@ const SEMESTER_DATA = {
         "lecture_hrs": 2,
         "tutorial_hrs": 1,
         "lab_hrs": 1.5,
-        "instructor": "Madhav Kiritkumar Pathak(I+T+L),Dinesh Kumar Sharma(T+L)",
+        "instructor": "Madhav Kiritkumar Pathak(I+T+L)",
         "slots": [
           {
-            "day": "Thursday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "C2",
+            "day": "Wednesday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E1",
             "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre,7/208"
+            "venue": "Jayshree S Sheth Learning Theatre"
+          },
+          {
+            "day": "Friday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E2",
+            "type": "lecture",
+            "venue": "Jayshree S Sheth Learning Theatre"
           },
           {
             "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
-            "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre,7/208"
-          },
-          {
-            "day": "Thursday",
             "start": "15:30",
             "end": "16:50",
-            "slot_code": "L2",
+            "slot_code": "K1",
             "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lab",
-            "venue": "EE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -4183,7 +3290,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 1.5,
         "lab_hrs": 0,
-        "instructor": "Nithin George(I+T),Kartik Patel(T)",
+        "instructor": "Nithin George(I+T)",
         "slots": [
           {
             "day": "Tuesday",
@@ -4191,7 +3298,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "D1",
             "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
+            "venue": "7/208"
           },
           {
             "day": "Thursday",
@@ -4199,15 +3306,15 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "D2",
             "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
+            "venue": "7/208"
           },
           {
             "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "H1",
             "type": "tutorial",
-            "venue": "Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre"
+            "venue": "7/208"
           }
         ],
         "prereq": "",
@@ -4230,104 +3337,28 @@ const SEMESTER_DATA = {
         "instructor": "Pallavi Bharadwaj(I+T+L)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
-          },
-          {
             "day": "Monday",
             "start": "10:00",
             "end": "11:20",
             "slot_code": "C1",
-            "type": "tutorial",
-            "venue": "Harsha Patel Learning Theatre"
+            "type": "lecture",
+            "venue": "7/208"
           },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lab",
-            "venue": "EE Lab"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "EE 434",
-        "name": "Wireless System Design and Implementation",
-        "dept": "EE",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses: Electrical Engineering",
-        "ltpc": "1.5-0-3-4",
-        "credits": 4,
-        "lecture_hrs": 1.5,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Kartik Patel(I+L)",
-        "slots": [
           {
             "day": "Thursday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "C2",
+            "type": "lecture",
+            "venue": "7/208"
+          },
+          {
+            "day": "Tuesday",
             "start": "14:00",
             "end": "15:20",
-            "slot_code": "K2",
-            "type": "lecture",
-            "venue": "7/102"
-          },
-          {
-            "day": "Monday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A1",
+            "slot_code": "J1",
             "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
-            "type": "lab",
-            "venue": "EE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -4351,19 +3382,19 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
             "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre"
+            "venue": "7/210"
           },
           {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
+            "day": "Thursday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
             "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre"
+            "venue": "7/210"
           }
         ],
         "prereq": "",
@@ -4371,42 +3402,6 @@ const SEMESTER_DATA = {
         "minor": "",
         "hss_bs": "",
         "course_plan": "Course plan"
-      },
-      {
-        "code": "EE 639",
-        "name": "Lasers",
-        "dept": "EE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Electrical Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Arup Lal Chakraborty(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/108"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/108"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "EE639 course plan\n\nGoogle Classroom e7nvknis"
       },
       {
         "code": "EE 644",
@@ -4422,20 +3417,20 @@ const SEMESTER_DATA = {
         "instructor": "Sandip Lashkare(I)",
         "slots": [
           {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
+            "day": "Monday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "7/103"
           },
           {
             "day": "Wednesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "H2",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A2",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "7/103"
           }
         ],
         "prereq": "",
@@ -4463,30 +3458,30 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "C1",
             "type": "lecture",
-            "venue": "11/102"
+            "venue": "13/124"
           },
           {
-            "day": "Wednesday",
+            "day": "Thursday",
             "start": "08:30",
             "end": "09:50",
-            "slot_code": "A2",
+            "slot_code": "C2",
             "type": "lecture",
-            "venue": "11/102"
+            "venue": "13/124"
           },
           {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
+            "day": "Monday",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "H1",
             "type": "lab",
-            "venue": "EE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "DBEM course plan"
+        "course_plan": ""
       },
       {
         "code": "EE 651",
@@ -4502,20 +3497,20 @@ const SEMESTER_DATA = {
         "instructor": "Tarun Kumar Agarwal(I)",
         "slots": [
           {
-            "day": "Tuesday",
+            "day": "Monday",
             "start": "11:30",
             "end": "12:50",
-            "slot_code": "G1",
+            "slot_code": "F1",
             "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "7/101"
           },
           {
-            "day": "Friday",
+            "day": "Thursday",
             "start": "11:30",
             "end": "12:50",
-            "slot_code": "G2",
+            "slot_code": "F2",
             "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "7/101"
           }
         ],
         "prereq": "",
@@ -4558,7 +3553,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "EE 662",
@@ -4571,30 +3566,13 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Dinesh Kumar Sharma(I),Madhav Kiritkumar Pathak(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "7/105"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "7/105"
-          }
-        ],
+        "instructor": "Dinesh Kumar Sharma(I)",
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "EE 662 course plan"
+        "course_plan": ""
       },
       {
         "code": "EE 663",
@@ -4630,7 +3608,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "EE663 Course Plan"
+        "course_plan": ""
       },
       {
         "code": "EE 664",
@@ -4669,50 +3647,6 @@ const SEMESTER_DATA = {
         "course_plan": "course Plan"
       },
       {
-        "code": "EE 671",
-        "name": "Wireless System Design and Implementation",
-        "dept": "EE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Electrical Engineering",
-        "ltpc": "1.5-0-3-4",
-        "credits": 4,
-        "lecture_hrs": 1.5,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Kartik Patel(I+L)",
-        "slots": [
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lecture",
-            "venue": "7/102"
-          },
-          {
-            "day": "Monday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A1",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
-            "type": "lab",
-            "venue": "EE Lab"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
         "code": "EE 691-VII",
         "name": "Special Topics in Electrical Engineering: Economics of Regulation in India",
         "dept": "EE",
@@ -4724,72 +3658,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Anand Kumar(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/208"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/208"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "EH 304",
-        "name": "Drone Data Acquisition, Processing and Interpretation",
-        "dept": "EH",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses: Maritime Engineering",
-        "ltpc": "1-0-2-2",
-        "credits": 2,
-        "lecture_hrs": 1,
-        "tutorial_hrs": 0,
-        "lab_hrs": 2,
-        "instructor": "Pankaj Khanna(I+L)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
-            "type": "lecture",
-            "venue": "7/104"
-          },
-          {
-            "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
-            "type": "lab",
-            "venue": "10/105"
-          },
-          {
-            "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
-            "type": "lab",
-            "venue": "10/105"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "BS",
         "course_plan": "Course Plan"
       },
       {
@@ -4804,28 +3677,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Sharada V Channarayapatna(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/102"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/102"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "course contents and policies"
       },
       {
@@ -4863,7 +3719,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "J1",
             "type": "lab",
-            "venue": "EH Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -4956,37 +3812,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 6,
         "instructor": "Utsav Mannu(L)",
-        "slots": [
-          {
-            "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
-            "type": "lab",
-            "venue": "10/104"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "lab",
-            "venue": "10/104"
-          },
-          {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
-            "type": "lab",
-            "venue": "10/104"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "EH 619",
@@ -5007,7 +3838,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E1",
             "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
+            "venue": "7/201"
           },
           {
             "day": "Friday",
@@ -5015,14 +3846,14 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E2",
             "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
+            "venue": "7/201"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
-        "course_plan": "Course plan"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "EH 620",
@@ -5036,37 +3867,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 3,
         "instructor": "Pankaj Khanna(I+L)",
-        "slots": [
-          {
-            "day": "Thursday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F2",
-            "type": "lecture",
-            "venue": "EH Lab"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lab",
-            "venue": "EH Lab"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lab",
-            "venue": "EH Lab"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Content"
+        "course_plan": ""
       },
       {
         "code": "EH 624",
@@ -5080,29 +3886,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Sonal Khanolkar(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/107"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/107"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "EH 625",
@@ -5118,20 +3907,20 @@ const SEMESTER_DATA = {
         "instructor": "Achyut Mishra(I)",
         "slots": [
           {
-            "day": "Tuesday",
+            "day": "Wednesday",
             "start": "15:30",
             "end": "16:50",
-            "slot_code": "L1",
+            "slot_code": "M1",
             "type": "lecture",
-            "venue": "7/106"
+            "venue": "13/125"
           },
           {
-            "day": "Thursday",
+            "day": "Friday",
             "start": "15:30",
             "end": "16:50",
-            "slot_code": "L2",
+            "slot_code": "M2",
             "type": "lecture",
-            "venue": "7/106"
+            "venue": "13/125"
           }
         ],
         "prereq": "",
@@ -5155,19 +3944,19 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "L1",
             "type": "lecture",
-            "venue": "7/106"
+            "venue": "11/204"
           },
           {
             "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "L2",
             "type": "lecture",
-            "venue": "7/106"
+            "venue": "11/204"
           }
         ],
         "prereq": "",
@@ -5187,7 +3976,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Vikrant Jain(I),S. K. Tandon(I)",
+        "instructor": "Vikrant Jain(I)",
         "slots": [
           {
             "day": "Tuesday",
@@ -5195,7 +3984,7 @@ const SEMESTER_DATA = {
             "end": "18:20",
             "slot_code": "N1",
             "type": "lecture",
-            "venue": "7/203"
+            "venue": "13/125"
           },
           {
             "day": "Thursday",
@@ -5203,174 +3992,14 @@ const SEMESTER_DATA = {
             "end": "18:20",
             "slot_code": "N2",
             "type": "lecture",
-            "venue": "7/203"
+            "venue": "13/125"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/1Ako_ydenPXNgD0Gbye7kRTlY74I0OZ-9/view?usp=drive_link"
-      },
-      {
-        "code": "EH 634",
-        "name": "Dynamic Earth Surface and Nature Hazards",
-        "dept": "EH",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Earth Sciences",
-        "ltpc": "1.5-0-3-4",
-        "credits": 4,
-        "lecture_hrs": 1.5,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Vikrant Jain(I+L)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
-            "type": "lecture",
-            "venue": "7/102"
-          },
-          {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
-            "type": "lab",
-            "venue": "11/204"
-          },
-          {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
-            "type": "lab",
-            "venue": "11/204"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/18LniBcuUGOlWh2_yuM99ISU3EyR0q9yj/view?usp=sharing"
-      },
-      {
-        "code": "EH 635",
-        "name": "Archaeology: Theory and Methods",
-        "dept": "EH",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Earth Sciences",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Sharada V Channarayapatna(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/102"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/102"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "course contents and policies"
-      },
-      {
-        "code": "EH 638",
-        "name": "Rock Mechanics and Rock Engineering",
-        "dept": "EH",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Earth Sciences",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Manab Mukherjee(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/206"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/206"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "EH 639",
-        "name": "Statistics for Earth Sciences",
-        "dept": "EH",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Earth Sciences",
-        "ltpc": "1.5-0-3-4",
-        "credits": 4,
-        "lecture_hrs": 1.5,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Utsav Mannu(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/103"
-          },
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "lab",
-            "venue": "7/103"
-          },
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lab",
-            "venue": "7/103"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Detail"
+        "course_plan": ""
       },
       {
         "code": "EH 691-III",
@@ -5420,29 +4049,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "R. D. Deshpande(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/202"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Details_Stable Isotopes in Earth Systems.pdf"
+        "course_plan": ""
       },
       {
         "code": "ES 101 (E)",
@@ -5455,7 +4067,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 1.5,
         "tutorial_hrs": 0,
         "lab_hrs": 1.5,
-        "instructor": "Hari Sai Ganesh(I+L),Soumajit Dutta(L),Sameer Patel(L),S.R.Gandhi(L),Sai Praneeth(L),K.R. Jayaprakash(L),Uthraa K R(GTF/L),Prince Vats(GTF/L)",
+        "instructor": "Hari Sai Ganesh(I+L),Soumajit Dutta(L),Sameer Patel(L)",
         "slots": [
           {
             "day": "Wednesday",
@@ -5471,7 +4083,7 @@ const SEMESTER_DATA = {
             "end": "18:20",
             "slot_code": "N1",
             "type": "lab",
-            "venue": "Surendra C Sheth Learning Theatre,Jayshree S Sheth Learning Theatre,10/203,10/204,7/208,7/209,Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre,10/104,10/105,11/101,11/102"
+            "venue": "Surendra C Sheth Learning Theatre,Jayshree S Sheth Learning Theatre,10/203,10/204,7/208,7/209,10/201,10/202,10/104,10/105,11/101,11/102"
           },
           {
             "day": "Thursday",
@@ -5479,7 +4091,7 @@ const SEMESTER_DATA = {
             "end": "18:20",
             "slot_code": "N2",
             "type": "lab",
-            "venue": "Surendra C Sheth Learning Theatre,Jayshree S Sheth Learning Theatre,10/203,10/204,7/208,7/209,Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre,10/104,10/105,11/101,11/102"
+            "venue": "Surendra C Sheth Learning Theatre,Jayshree S Sheth Learning Theatre,10/203,10/204,7/208,7/209,10/201,10/202,10/104,10/105,11/101,11/102"
           }
         ],
         "prereq": "",
@@ -5499,15 +4111,15 @@ const SEMESTER_DATA = {
         "lecture_hrs": 1.5,
         "tutorial_hrs": 0,
         "lab_hrs": 1.5,
-        "instructor": "Sameer Patel(I)",
+        "instructor": "Hari Sai Ganesh(I)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
+            "day": "Tuesday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "7/101"
           }
         ],
         "prereq": "",
@@ -5546,24 +4158,24 @@ const SEMESTER_DATA = {
             "venue": "Jasubhai Auditorium"
           },
           {
-            "day": "Friday",
+            "day": "Tuesday",
             "start": "14:00",
             "end": "15:20",
-            "slot_code": "J2",
+            "slot_code": "J1",
             "type": "lab",
-            "venue": "10/103,10/104,10/105, 10/105,10/204,Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre"
+            "venue": "10/104,10/105,10/203,10/204"
           },
           {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
+            "day": "Tuesday",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "L1",
             "type": "lab",
-            "venue": "10/103,10/104,10/105, 10/105,10/204,Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre"
+            "venue": "10/104,10/105,10/203,10/204"
           }
         ],
         "prereq": "",
-        "remarks": "B.Tech. ONLY",
+        "remarks": "",
         "minor": "",
         "hss_bs": "",
         "course_plan": "Course Plan"
@@ -5582,12 +4194,12 @@ const SEMESTER_DATA = {
         "instructor": "Shouvick Mondal(I+L)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
+            "day": "Monday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "C1",
             "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "7/101"
           },
           {
             "day": "Thursday",
@@ -5595,11 +4207,27 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "C2",
             "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "7/101"
+          },
+          {
+            "day": "Friday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "J2",
+            "type": "lab",
+            "venue": "10/104,10/105,10/203,10/204"
+          },
+          {
+            "day": "Friday",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "M2",
+            "type": "lab",
+            "venue": "10/104,10/105,10/203,10/204"
           }
         ],
         "prereq": "",
-        "remarks": "B.Tech. ONLY",
+        "remarks": "",
         "minor": "",
         "hss_bs": "",
         "course_plan": "Course Plan"
@@ -5615,7 +4243,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 1.5,
         "tutorial_hrs": 0,
         "lab_hrs": 3,
-        "instructor": "K Chelvakumar(I+L),Manasi Anand Kanetkar(I+L),Malay Dhamelia(I+L)",
+        "instructor": "TBD1(I+L),TBD2(L)",
         "slots": [
           {
             "day": "Friday",
@@ -5626,68 +4254,12 @@ const SEMESTER_DATA = {
             "venue": "Jasubhai Auditorium"
           },
           {
-            "day": "Monday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A1",
-            "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
-          },
-          {
-            "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
-            "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
-          },
-          {
-            "day": "Monday",
+            "day": "Friday",
             "start": "14:00",
             "end": "15:20",
-            "slot_code": "I1",
+            "slot_code": "J2",
             "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
-          },
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
-          },
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
+            "venue": "Jasubhai Auditorium"
           },
           {
             "day": "Friday",
@@ -5695,15 +4267,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "M2",
             "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lab",
-            "venue": "Makers' Bhavan, Tinkerers' Lab, etc."
+            "venue": "Jasubhai Auditorium"
           }
         ],
         "prereq": "",
@@ -5723,15 +4287,31 @@ const SEMESTER_DATA = {
         "lecture_hrs": 1.5,
         "tutorial_hrs": 0,
         "lab_hrs": 3,
-        "instructor": "K Chelvakumar(I+L),Manasi Anand Kanetkar(I+L),Malay Dhamelia(I+L)",
+        "instructor": "TBD1(I+L),TBD2(L)",
         "slots": [
           {
             "day": "Wednesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "H2",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/209"
+            "venue": "7/110"
+          },
+          {
+            "day": "Monday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "I1",
+            "type": "lab",
+            "venue": "7/110"
+          },
+          {
+            "day": "Monday",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "K1",
+            "type": "lab",
+            "venue": "7/110"
           }
         ],
         "prereq": "",
@@ -5759,15 +4339,15 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "C1",
             "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
+            "venue": "Surendra C Sheth Learning Theatre"
           },
           {
-            "day": "Thursday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "C2",
+            "day": "Monday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "I1",
             "type": "lab",
-            "venue": "CL Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -5787,7 +4367,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 2,
         "tutorial_hrs": 1,
         "lab_hrs": 1.5,
-        "instructor": "Manu Awasthi(I+T+L),Sameer G Kulkarni(T),Manoj D Gupta(T),Bireswar Das(T),Adithya Kumar(T)",
+        "instructor": "Manu Awasthi(I+T+L)",
         "slots": [
           {
             "day": "Wednesday",
@@ -5806,27 +4386,19 @@ const SEMESTER_DATA = {
             "venue": "10/103"
           },
           {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "tutorial",
-            "venue": "10/103,7/108,7/109,7/208,11/101,11/102"
-          },
-          {
             "day": "Monday",
             "start": "15:30",
             "end": "16:50",
             "slot_code": "K1",
             "type": "lab",
-            "venue": "10/103"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "ES 221",
@@ -5907,7 +4479,7 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "I1",
             "type": "lab",
-            "venue": "10/104,10/105,10/203,10/204"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -5965,10 +4537,10 @@ const SEMESTER_DATA = {
             "venue": "10/103"
           },
           {
-            "day": "Wednesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "H2",
+            "day": "Monday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "tutorial",
             "venue": "10/103"
           }
@@ -5977,7 +4549,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "ES 245",
@@ -5994,27 +4566,27 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "10/202"
           },
           {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
+            "day": "Friday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "10/202"
           },
           {
-            "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
+            "day": "Wednesday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "H2",
             "type": "tutorial",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "7/209"
           }
         ],
         "prereq": "",
@@ -6022,286 +4594,6 @@ const SEMESTER_DATA = {
         "minor": "",
         "hss_bs": "",
         "course_plan": "https://drive.google.com/file/d/16b4Jey_9XhKRdaFEoyUjCdtEDLl9gZtz/view?usp=sharing"
-      },
-      {
-        "code": "ES 248",
-        "name": "Introduction to Data Structures and Algorithms",
-        "dept": "ES",
-        "level": "2nd Year",
-        "category": "Additional Courses: Computer Science and Engineering",
-        "ltpc": "1.5-0-3-3",
-        "credits": 3,
-        "lecture_hrs": 1.5,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Anup Kalbalia(I+L),Arjun Arul(I+L)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
-            "type": "lecture",
-            "venue": "11/101"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lab",
-            "venue": "10/203"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lab",
-            "venue": "10/203"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "https://anup.github.io/courses/es248-2026-27/course-plan/"
-      },
-      {
-        "code": "ES 335",
-        "name": "Machine Learning",
-        "dept": "ES",
-        "level": "3rd/4th Year",
-        "category": "Second Year (2025)",
-        "ltpc": "3-1.5-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 1.5,
-        "lab_hrs": 0,
-        "instructor": "Udit Bhatia(I+T),Krishna Prasad Miyapuram(T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "10/103"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lecture",
-            "venue": "10/103"
-          },
-          {
-            "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
-            "type": "tutorial",
-            "venue": "Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Website"
-      },
-      {
-        "code": "ES 339",
-        "name": "Integrated Circuit Fabrication Lab",
-        "dept": "ES",
-        "level": "3rd/4th Year",
-        "category": "Second Year (2025)",
-        "ltpc": "0-0-3-2",
-        "credits": 2,
-        "lecture_hrs": 0,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Sandip Lashkare(L),Anagh Bhaumik(L)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "lab",
-            "venue": "5/202"
-          },
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lab",
-            "venue": "5/202"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lab",
-            "venue": "5/202"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lab",
-            "venue": "5/202"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "ES 420",
-        "name": "Industrial Control and Process Instrumentation",
-        "dept": "ES",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses: Electrical Engineering",
-        "ltpc": "3-0-3-5",
-        "credits": 5,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "S. Rajendran(I+L)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "11/204"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "11/204"
-          },
-          {
-            "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
-            "type": "lab",
-            "venue": "EE Lab"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course plan"
-      },
-      {
-        "code": "ES 421",
-        "name": "RFIC Design",
-        "dept": "ES",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses: Electrical Engineering",
-        "ltpc": "3-0-3-5",
-        "credits": 5,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Kamla Prasan Ray(I+L),Tarun Kumar Agarwal(I+L)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lecture",
-            "venue": "13/124"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lecture",
-            "venue": "13/124"
-          },
-          {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
-            "type": "lab",
-            "venue": "EE Lab"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course plan"
-      },
-      {
-        "code": "ES 422",
-        "name": "Semiconductor Foundry Engineering",
-        "dept": "ES",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses: Electrical Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Amitabh Jain(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
-            "type": "lecture",
-            "venue": "7/210"
-          },
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lecture",
-            "venue": "7/210"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "ES_422_Plan - Google Docs"
       },
       {
         "code": "ES 604",
@@ -6315,65 +4607,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Sai Praneeth(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
-            "type": "lecture",
-            "venue": "7/208"
-          },
-          {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
-            "type": "lecture",
-            "venue": "7/208"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "ES 604 course plan"
-      },
-      {
-        "code": "ES 606",
-        "name": "Computational Neuroscience",
-        "dept": "ES",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Cognitive Science",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Krishna Miyapuram(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
-            "type": "lecture",
-            "venue": "7/201"
-          },
-          {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
-            "type": "lecture",
-            "venue": "7/201"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "ES 607",
@@ -6406,11 +4645,11 @@ const SEMESTER_DATA = {
           },
           {
             "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "tutorial",
-            "venue": "7/210"
+            "venue": "7/106"
           }
         ],
         "prereq": "",
@@ -6438,7 +4677,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/210"
+            "venue": "11/204"
           },
           {
             "day": "Friday",
@@ -6446,15 +4685,15 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E2",
             "type": "lecture",
-            "venue": "7/210"
+            "venue": "11/204"
           },
           {
-            "day": "Monday",
+            "day": "Tuesday",
             "start": "08:30",
             "end": "09:50",
-            "slot_code": "A1",
+            "slot_code": "B1",
             "type": "tutorial",
-            "venue": "7/110"
+            "venue": "13/124"
           }
         ],
         "prereq": "",
@@ -6510,7 +4749,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Jhuma Saha(I),Nihar Ranjan Mohapatra(I)",
+        "instructor": "Jhuma Saha(I)",
         "slots": [
           {
             "day": "Tuesday",
@@ -6549,18 +4788,18 @@ const SEMESTER_DATA = {
         "instructor": "K.R. Jayaprakash(I)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
+            "day": "Tuesday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
             "venue": "13/125"
           },
           {
             "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
             "type": "lecture",
             "venue": "13/125"
           }
@@ -6569,7 +4808,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "ES 656",
@@ -6585,18 +4824,18 @@ const SEMESTER_DATA = {
         "instructor": "Vineet Vashista(I)",
         "slots": [
           {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
+            "day": "Monday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "lecture",
             "venue": "7/201"
           },
           {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
+            "day": "Wednesday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A2",
             "type": "lecture",
             "venue": "7/201"
           }
@@ -6641,7 +4880,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "ES 662",
@@ -6655,24 +4894,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Biswajit Saha(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "lecture",
-            "venue": "7/203"
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lecture",
-            "venue": "7/203"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -6684,7 +4906,7 @@ const SEMESTER_DATA = {
         "name": "Computer Vision",
         "dept": "ES",
         "level": "Postgraduate",
-        "category": "Additional Courses: Computer Science and Engineering",
+        "category": "Additional Courses: Electrical Engineering",
         "ltpc": "3-0-0-4",
         "credits": 4,
         "lecture_hrs": 3,
@@ -6693,27 +4915,27 @@ const SEMESTER_DATA = {
         "instructor": "Shanmuganathan Raman(I)",
         "slots": [
           {
-            "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
+            "day": "Wednesday",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "M1",
             "type": "lecture",
-            "venue": "10/103"
+            "venue": "Surendra C Sheth Learning Theatre"
           },
           {
-            "day": "Thursday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "C2",
+            "day": "Friday",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "M2",
             "type": "lecture",
-            "venue": "10/103"
+            "venue": "Surendra C Sheth Learning Theatre"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://shanmugaiit.github.io/es666.html"
+        "course_plan": "Course Plan ES 666 Computer Vision - 2026-27"
       },
       {
         "code": "ES 667",
@@ -6729,20 +4951,20 @@ const SEMESTER_DATA = {
         "instructor": "Nipun Batra(I)",
         "slots": [
           {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
+            "day": "Monday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "I1",
             "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
+            "venue": "7/101"
           },
           {
-            "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
+            "day": "Wednesday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "I2",
             "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
+            "venue": "7/101"
           }
         ],
         "prereq": "",
@@ -6763,24 +4985,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Ravi Hegde(I), Sameer Kulkarni(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "11/101"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "11/101"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -6835,24 +5040,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Arup Lal Chakraborty(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/108"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/108"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -6861,7 +5049,7 @@ const SEMESTER_DATA = {
       },
       {
         "code": "ES 678",
-        "name": "Machine Learning",
+        "name": "Machine Learning (ES 335)",
         "dept": "ES",
         "level": "Postgraduate",
         "category": "Second Year (2025)",
@@ -6873,87 +5061,35 @@ const SEMESTER_DATA = {
         "instructor": "Udit Bhatia(I+T),Krishna Prasad Miyapuram(T)",
         "slots": [
           {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
+            "day": "Monday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "F1",
             "type": "lecture",
             "venue": "10/103"
           },
           {
             "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "F2",
             "type": "lecture",
             "venue": "10/103"
-          },
-          {
-            "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
-            "type": "tutorial",
-            "venue": "Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Website"
-      },
-      {
-        "code": "ES 679",
-        "name": "RFIC Design",
-        "dept": "ES",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Electrical Engineering",
-        "ltpc": "3-0-3-5",
-        "credits": 5,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Kamla Prasan Ray(I+L),Tarun Kumar Agarwal(I+L)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lecture",
-            "venue": "13/124"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lecture",
-            "venue": "13/124"
           },
           {
             "day": "Tuesday",
             "start": "08:30",
             "end": "09:50",
             "slot_code": "B1",
-            "type": "lab",
-            "venue": "EE Lab"
-          },
-          {
-            "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
-            "type": "lab",
-            "venue": "EE Lab"
+            "type": "tutorial",
+            "venue": "Surendra C Sheth Learning Theatre,Jayshree S Sheth Learning Theatre"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course plan"
+        "course_plan": ""
       },
       {
         "code": "ES XXX",
@@ -6985,7 +5121,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 0,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Achyut Mishra(I),Mahalakshmi Ramamurthy(I),Satyakam Kar(I),Kartik Patel(I),Sandip Lashkare(I),Anagh Bhaumik(I)",
+        "instructor": "TBA",
         "slots": [],
         "prereq": "",
         "remarks": "",
@@ -6995,7 +5131,7 @@ const SEMESTER_DATA = {
       },
       {
         "code": "FP 501",
-        "name": "Aarohan (For 2026 MSc and MA students)",
+        "name": "Aarohan (For 2025 MSc and MA students)",
         "dept": "FP",
         "level": "Postgraduate",
         "category": "Orientation Programme: ALL New Postgraduate Students",
@@ -7014,7 +5150,7 @@ const SEMESTER_DATA = {
       },
       {
         "code": "FP 601",
-        "name": "Aarohan (For 2026 MTech, PGDIIT and PhD students)",
+        "name": "Aarohan (For 2025 MTech, PGDIIT and PhD students)",
         "dept": "FP",
         "level": "Postgraduate",
         "category": "Orientation Programme: ALL New Postgraduate Students",
@@ -7033,7 +5169,7 @@ const SEMESTER_DATA = {
       },
       {
         "code": "FP 602",
-        "name": "Writing (For Engineering PhD students and MTech Students) [Course will start from Monday]",
+        "name": "Writing (For Engineering PhD students and MTech Students)",
         "dept": "FP",
         "level": "Postgraduate",
         "category": "Additional Courses HSS, MS, Design, IN",
@@ -7043,120 +5179,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 3,
         "instructor": "Sharmita Lahiri(I+L)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
-            "type": "lecture",
-            "venue": "Jasubhai Auditorium"
-          },
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lab",
-            "venue": "7/101,7/102,7/103,7/104,7/105,7/204,7/205,7/206,7/207"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lab",
-            "venue": "7/101,7/102,7/103,7/104,7/105,7/204,7/205,7/206,7/207"
-          }
-        ],
-        "prereq": "",
-        "remarks": "Classes will commence from next Monday (10th August, 2026).",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/1CA1z_AAB4S7DtStNdOVW2gCOzdfAi1E1/view?usp=sharing"
-      },
-      {
-        "code": "FP 602 (CG)",
-        "name": "Writing (PG Cognitive and Brain Science)",
-        "dept": "FP",
-        "level": "Postgraduate",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "1-0-3-4",
-        "credits": 4,
-        "lecture_hrs": 1,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Leslee Lazar(I+L)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "H2",
-            "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
-          },
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "lab",
-            "venue": "7/108"
-          },
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lab",
-            "venue": "7/108"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "FP-602 (CG) - Course Policy-.pdf"
-      },
-      {
-        "code": "FP 602 (CH)",
-        "name": "Writing (PG Chemistry)",
-        "dept": "FP",
-        "level": "Postgraduate",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "1.5-0-3-4",
-        "credits": 4,
-        "lecture_hrs": 1.5,
-        "tutorial_hrs": 0,
-        "lab_hrs": 3,
-        "instructor": "Partha Pratim Roy(I),Manisha Samanta(L)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
-            "type": "lecture",
-            "venue": "7/209"
-          },
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "lab",
-            "venue": "Surendra C Sheth Learning Theatre"
-          },
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lab",
-            "venue": "Surendra C Sheth Learning Theatre"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -7175,37 +5198,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 3,
         "instructor": "Indranath Sengupta(I+L)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
-            "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre"
-          },
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lab",
-            "venue": "11/101, Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lab",
-            "venue": "11/101, Jagdish Patel Learning Theatre,Harsha Patel Learning Theatre"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/1I_DP3U7jNXovxSX18OEBgnmp84C4Qzjw/view?usp=sharing"
+        "course_plan": ""
       },
       {
         "code": "GE 201",
@@ -7218,59 +5216,23 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
-        "instructor": "Argha Manna(I)",
+        "instructor": "TBD(I)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
+            "day": "Monday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "C1",
             "type": "lecture",
-            "venue": "Jasubhai Auditorium,Surendra C Sheth Learning Theatre"
+            "venue": "Jasubhai Auditorium"
           },
           {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
+            "day": "Thursday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "C2",
             "type": "lecture",
-            "venue": "Jasubhai Auditorium,Surendra C Sheth Learning Theatre"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": ""
-      },
-      {
-        "code": "HS 001",
-        "name": "Preparatory Courses",
-        "dept": "HS",
-        "level": "1st Year",
-        "category": "Preparatory Courses",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Aditi Kothiyal(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
-            "type": "lecture",
-            "venue": "11/205"
-          },
-          {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
-            "type": "lecture",
-            "venue": "11/205"
+            "venue": "Jasubhai Auditorium"
           }
         ],
         "prereq": "",
@@ -7294,17 +5256,17 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "N1",
             "type": "lecture",
             "venue": "7/210"
           },
           {
             "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "N2",
             "type": "lecture",
             "venue": "7/210"
           },
@@ -7320,7 +5282,7 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "https://docs.google.com/document/d/1nE3ISsoIzfwDzc-OcSw82HHaf_h8qIOMmaKJBaQhl4Y/edit?usp=sharing"
       },
       {
@@ -7364,8 +5326,8 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "https://docs.google.com/document/d/1Z6Y-tkPtrLE9OhBIJF7T8y2HDJrxH3DiVPpC4nOOOBs/edit?usp=sharing"
+        "hss_bs": "",
+        "course_plan": "https://drive.google.com/file/d/1HwlXAVgHAIkaaCPwHk_-fg4Dcu9uETlg/view?usp=drive_link"
       },
       {
         "code": "HS 112",
@@ -7408,8 +5370,8 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "https://drive.google.com/file/d/1228cDcLVN_5HSxkZvqo-L_K218L4eybU/view?usp=sharing"
+        "hss_bs": "",
+        "course_plan": "https://drive.google.com/file/d/1HwlXAVgHAIkaaCPwHk_-fg4Dcu9uETlg/view?usp=drive_link"
       },
       {
         "code": "HS 151",
@@ -7417,11 +5379,11 @@ const SEMESTER_DATA = {
         "dept": "HS",
         "level": "1st Year",
         "category": "Second Year (2025)",
-        "ltpc": "3-1-0-4",
+        "ltpc": "3-0-1.5-4",
         "credits": 4,
         "lecture_hrs": 3,
-        "tutorial_hrs": 1,
-        "lab_hrs": 0,
+        "tutorial_hrs": 0,
+        "lab_hrs": 1.5,
         "instructor": "Deepak Singhania(I),Praharsh Mohanlal Patel(T)",
         "slots": [
           {
@@ -7441,12 +5403,12 @@ const SEMESTER_DATA = {
             "venue": "Jasubhai Auditorium"
           },
           {
-            "day": "Wednesday",
+            "day": "Monday",
             "start": "14:00",
             "end": "15:20",
-            "slot_code": "I2",
-            "type": "tutorial",
-            "venue": "Jasubhai Auditorium,7/101,7/102,7/103,7/105,7/107,7/110,7/201,7/204,7/205"
+            "slot_code": "I1",
+            "type": "lab",
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -7467,36 +5429,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1,
         "lab_hrs": 0,
         "instructor": "Sweta Mistry(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "11/102"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "11/102"
-          },
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "tutorial",
-            "venue": "11/102"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "Course Plan"
       },
       {
@@ -7511,109 +5448,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1,
         "lab_hrs": 0,
         "instructor": "Sweta Mistry(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "11/206"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "11/206"
-          },
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "tutorial",
-            "venue": "11/206"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "Course Plan"
-      },
-      {
-        "code": "HS 154",
-        "name": "Mandarin for Beginners",
-        "dept": "HS",
-        "level": "1st Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Hao Tsung Kao (I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "7/102"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "7/102"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": ""
-      },
-      {
-        "code": "HS 155",
-        "name": "Mandarin for Beginners - II",
-        "dept": "HS",
-        "level": "1st Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Hao Tsung Kao (I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "7/103"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "7/103"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": ""
       },
       {
         "code": "HS 191",
@@ -7634,7 +5474,7 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "B1",
             "type": "tutorial",
-            "venue": "7/101,7/102,7/103,7/104,7/201,7/207,7/208,7/209,7/109,11/101"
+            "venue": "7/101,7/102,7/103,7/104,7/201,7/207,7/208,7/209,11/101"
           },
           {
             "day": "Friday",
@@ -7642,7 +5482,7 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "B2",
             "type": "tutorial",
-            "venue": "7/101,7/102,7/103,7/104,7/201,7/207,7/208,7/209,7/109,11/101"
+            "venue": "7/101,7/102,7/103,7/104,7/201,7/207,7/208,7/209,11/101"
           }
         ],
         "prereq": "",
@@ -7663,64 +5503,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Jaison Manjaly(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "Jasubhai Auditorium"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "Jasubhai Auditorium"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Outline"
-      },
-      {
-        "code": "HS 392",
-        "name": "Special Topics in HSS: Competitiveness and Ethical Leadership (first half)",
-        "dept": "HS",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-2",
-        "credits": 2,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Anurima Chatterjee(I)",
-        "slots": [
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "5/202"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lecture",
-            "venue": "5/202"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
         "course_plan": ""
       },
       {
@@ -7775,7 +5562,7 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": ""
       },
       {
@@ -7790,28 +5577,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Suman Choudhury(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": ""
       },
       {
@@ -7826,65 +5596,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Pandit Mahendra D. Toke(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "5/203"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "5/203"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "HS 492-XI",
-        "name": "Special Topics in HSS: Real World Problem Solving: A Policy and Systems Approach",
-        "dept": "HS",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-2",
-        "credits": 2,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Raj Kumar (IAS)(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "7/104"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "7/104"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "HS 510",
@@ -7919,8 +5636,8 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "HS 510_Course Plan"
+        "hss_bs": "",
+        "course_plan": "https://drive.google.com/file/d/139j3wUYmOV399Z9sBUt0RDI5eHZrQXCS/view?usp=sharing"
       },
       {
         "code": "HS 512",
@@ -7955,7 +5672,7 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "https://docs.google.com/document/d/1-mZGG5iu3RfLAODe5jS6O8ywv9V_QMkg/edit?usp=drive_link&ouid=112722193455628803222&rtpof=true&sd=true"
       },
       {
@@ -7991,7 +5708,7 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": ""
       },
       {
@@ -8009,26 +5726,26 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "P1",
             "type": "lecture",
-            "venue": "7/103"
+            "venue": "7/101"
           },
           {
             "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "P2",
             "type": "lecture",
-            "venue": "7/103"
+            "venue": "7/101"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "HS 520_Course Plan.pdf"
+        "hss_bs": "",
+        "course_plan": "https://drive.google.com/file/d/1A8C0hu04YyalbTvT4cd55EelxYb6CFAK/view?usp=sharing"
       },
       {
         "code": "HS 523",
@@ -8045,34 +5762,34 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "7/203"
+            "venue": "7/202"
           },
           {
             "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "7/203"
+            "venue": "7/202"
           },
           {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
+            "day": "Monday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "tutorial",
-            "venue": "7/210"
+            "venue": "7/102"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "Syllabus_Quantitative Methods.docx"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "HS 524",
@@ -8086,29 +5803,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Ambika Aiyadurai(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "11/205"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "11/205"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "https://drive.google.com/file/d/1TfdWZS0PBr0eLMgLXqznxEMHsml2XuKO/view?usp=drive_link"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "HS 526",
@@ -8143,8 +5843,8 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "ETandS.pdf"
+        "hss_bs": "",
+        "course_plan": "https://drive.google.com/file/d/177KoxxgHJtDs3c5q9O0fdS-yg3TPBE8W/view?usp=sharing"
       },
       {
         "code": "HS 610",
@@ -8152,8 +5852,8 @@ const SEMESTER_DATA = {
         "dept": "HS",
         "level": "Postgraduate",
         "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
+        "ltpc": "3-0-0-6",
+        "credits": 6,
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 0,
@@ -8179,7 +5879,7 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "A Critical Journey through Select Thoughts and Theories_January-April-2026_Sem-II.pdf"
       },
       {
@@ -8215,7 +5915,7 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "https://sites.iitgn.ac.in/digitalstudies/"
       },
       {
@@ -8230,28 +5930,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Madhumita Sengupta(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "7/102"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "7/102"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "https://iitgnacin-my.sharepoint.com/:b:/g/personal/madhumitasg_iitgn_ac_in/IQBdJ0hTz8IER6rXG_FvDVuNAaqflnhH2Zcubjz2xkzgmtg?e=2pXgXW"
       },
       {
@@ -8269,25 +5952,25 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/208"
+            "venue": "7/202"
           },
           {
             "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E2",
             "type": "lecture",
-            "venue": "7/208"
+            "venue": "7/202"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "https://docs.google.com/document/d/1bJY9XxKFeaMph9iXwo6s0XXEMsWDSGLk/edit?usp=drive_link&ouid=103637075532236333832&rtpof=true&sd=true"
       },
       {
@@ -8302,28 +5985,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Tanka Bahadur Subba(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "7/206"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "7/206"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "https://docs.google.com/document/d/1nOk4PSP-NOLFFYGJxB7eqqQy7ZY_Ypri/edit?usp=drive_link&ouid=112722193455628803222&rtpof=true&sd=true"
       },
       {
@@ -8454,7 +6120,7 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "HSS",
+        "hss_bs": "",
         "course_plan": "https://drive.google.com/file/d/1N_NVxj1sORQmk_zXLa-apmPmSYxLGNxh/view?usp=sharing"
       },
       {
@@ -8469,65 +6135,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Nuno Guimaraes(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "Online"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "Online"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "ONLINE ---- Course Plan Updated 2026-04-18"
-      },
-      {
-        "code": "MA 001",
-        "name": "Preparatory Courses",
-        "dept": "MA",
-        "level": "1st Year",
-        "category": "Preparatory Courses",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Sakshi Gupta(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "lecture",
-            "venue": "7/101"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lecture",
-            "venue": "7/101"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "Course Plan Updated 2026-04-18"
       },
       {
         "code": "MA 103 (E)",
@@ -8560,17 +6173,17 @@ const SEMESTER_DATA = {
           },
           {
             "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "K1",
             "type": "tutorial",
-            "venue": "7/102,7/104,7/105,7/106,7/107,7/202,7/203,7/204,7/205,7/206,7/207"
+            "venue": "7/101,7/102,7/103,7/104,7/105,7/106,7/107,7/202,7/203,7/204,7/205"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
+        "hss_bs": "",
         "course_plan": "Course Plan"
       },
       {
@@ -8592,7 +6205,7 @@ const SEMESTER_DATA = {
             "end": "12:50",
             "slot_code": "F1",
             "type": "lecture",
-            "venue": "7/109,7/203"
+            "venue": "13/124,13/125"
           },
           {
             "day": "Thursday",
@@ -8600,14 +6213,14 @@ const SEMESTER_DATA = {
             "end": "12:50",
             "slot_code": "F2",
             "type": "lecture",
-            "venue": "7/109,7/203"
+            "venue": "13/124,13/125"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "MA 205",
@@ -8644,14 +6257,14 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "B1",
             "type": "tutorial",
-            "venue": "Surendra C Sheth Learning Theatre,10/203,10/204,11/102,7/105,7/204,10/102,7/210"
+            "venue": "Jasubhai Auditorium"
           }
         ],
         "prereq": "",
         "remarks": "Maths Basket",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "MA 206",
@@ -8665,32 +6278,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1.5,
         "lab_hrs": 0,
         "instructor": "Projesh Nath Choudhury(I+T)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
-            "type": "lecture",
-            "venue": "7/205"
-          },
-          {
-            "day": "Thursday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F2",
-            "type": "lecture",
-            "venue": "7/205"
-          },
-          {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
-            "type": "tutorial",
-            "venue": "7/205"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "Maths Basket",
         "minor": "",
@@ -8871,7 +6459,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "MA 513",
@@ -8885,32 +6473,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1.5,
         "lab_hrs": 0,
         "instructor": "Madhu Gupta(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "7/210"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "7/210"
-          },
-          {
-            "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
-            "type": "tutorial",
-            "venue": "7/103"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -8929,37 +6492,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1.5,
         "lab_hrs": 0,
         "instructor": "Jugal K. Verma(I+T)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "lecture",
-            "venue": "7/103"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "lecture",
-            "venue": "7/103"
-          },
-          {
-            "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
-            "type": "tutorial",
-            "venue": "7/105"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
-        "course_plan": "course Plan"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "MA 623",
@@ -8973,37 +6511,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1.5,
         "lab_hrs": 0,
         "instructor": "Atul Abhay Dixit(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "tutorial",
-            "venue": "7/202"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
-        "course_plan": "course Plan"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "MA 624",
@@ -9046,7 +6559,7 @@ const SEMESTER_DATA = {
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
+        "hss_bs": "",
         "course_plan": "Course Plan"
       },
       {
@@ -9061,36 +6574,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1.5,
         "lab_hrs": 0,
         "instructor": "Rohit Kumar Mishra(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
-            "type": "lecture",
-            "venue": "7/203"
-          },
-          {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
-            "type": "lecture",
-            "venue": "7/203"
-          },
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "tutorial",
-            "venue": "7/102"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
+        "hss_bs": "",
         "course_plan": "Course Plan"
       },
       {
@@ -9105,37 +6593,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1.5,
         "lab_hrs": 0,
         "instructor": "Arnab Saha(I+T)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "11/206"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "11/206"
-          },
-          {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
-            "type": "tutorial",
-            "venue": "11/101"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "MA 630 (A)",
@@ -9149,32 +6612,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1.5,
         "lab_hrs": 0,
         "instructor": "Chetan Pahlajani(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Wednesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "H2",
-            "type": "tutorial",
-            "venue": "11/102"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -9193,28 +6631,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "TBD(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "7/103"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "7/103"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
+        "hss_bs": "",
         "course_plan": ""
       },
       {
@@ -9232,25 +6653,25 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "P1",
             "type": "lecture",
-            "venue": "7/106"
+            "venue": "13/125"
           },
           {
             "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "P2",
             "type": "lecture",
-            "venue": "7/106"
+            "venue": "13/125"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
+        "hss_bs": "",
         "course_plan": "Course Plan"
       },
       {
@@ -9265,28 +6686,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Bipul Saurabh(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/207"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/207"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
+        "hss_bs": "",
         "course_plan": "Course Plan"
       },
       {
@@ -9303,20 +6707,20 @@ const SEMESTER_DATA = {
         "instructor": "Abhinav Jha(I)",
         "slots": [
           {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
+            "day": "Wednesday",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "P1",
             "type": "lecture",
-            "venue": "7/110"
+            "venue": "13/124"
           },
           {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
+            "day": "Friday",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "P2",
             "type": "lecture",
-            "venue": "7/110"
+            "venue": "13/124"
           }
         ],
         "prereq": "",
@@ -9337,29 +6741,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Gadadhar Misra(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/105"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/105"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "MA 691-VIII",
@@ -9373,24 +6760,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Projesh Nath Choudhury(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/104"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/104"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -9411,28 +6781,28 @@ const SEMESTER_DATA = {
         "instructor": "Harish J Palanthandalam-Madapusi(I+T)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
+            "day": "Tuesday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "7/203"
+            "venue": "10/201"
           },
           {
             "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "7/203"
+            "venue": "10/201"
           },
           {
-            "day": "Thursday",
+            "day": "Monday",
             "start": "14:00",
             "end": "15:20",
-            "slot_code": "K2",
+            "slot_code": "I1",
             "type": "lab",
-            "venue": "ME Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -9471,12 +6841,12 @@ const SEMESTER_DATA = {
             "venue": "7/109"
           },
           {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
+            "day": "Monday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "tutorial",
-            "venue": "11/101,11/102"
+            "venue": "7/104,7/105"
           },
           {
             "day": "Monday",
@@ -9484,7 +6854,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "K1",
             "type": "lab",
-            "venue": "ME Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -9498,6 +6868,121 @@ const SEMESTER_DATA = {
         "name": "Principles of Manufacturing Processes",
         "dept": "ME",
         "level": "2nd Year",
+        "category": "Second Year (2025)",
+        "ltpc": "2-0-1.5-3",
+        "credits": 3,
+        "lecture_hrs": 2,
+        "tutorial_hrs": 0,
+        "lab_hrs": 1.5,
+        "instructor": "Rakesh Singhai(I+L)",
+        "slots": [],
+        "prereq": "",
+        "remarks": "",
+        "minor": "",
+        "hss_bs": "",
+        "course_plan": ""
+      },
+      {
+        "code": "ME 333",
+        "name": "Mechanics of Materials",
+        "dept": "ME",
+        "level": "3rd/4th Year",
+        "category": "Second Year (2025)",
+        "ltpc": "2-1-1-3",
+        "credits": 3,
+        "lecture_hrs": 2,
+        "tutorial_hrs": 1,
+        "lab_hrs": 1,
+        "instructor": "Harini Subramanian(I+T),Ravi Sastri Ayyagari(T+L)",
+        "slots": [
+          {
+            "day": "Wednesday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E1",
+            "type": "lecture",
+            "venue": "7/108"
+          },
+          {
+            "day": "Friday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E2",
+            "type": "lecture",
+            "venue": "7/108"
+          },
+          {
+            "day": "Monday",
+            "start": "15:30",
+            "end": "16:50",
+            "slot_code": "K1",
+            "type": "lab",
+            "venue": "TBA"
+          }
+        ],
+        "prereq": "",
+        "remarks": "",
+        "minor": "",
+        "hss_bs": "",
+        "course_plan": "https://iitgnacin-my.sharepoint.com/:w:/g/personal/harini_subramanian_iitgn_ac_in/IQA3aYYcfycwTZ19p75hjFyLASY4KgNMHCupipwluzcyI50?e=90LUzj"
+      },
+      {
+        "code": "ME 334",
+        "name": "Heat and Mass Transfer",
+        "dept": "ME",
+        "level": "3rd/4th Year",
+        "category": "Second Year (2025)",
+        "ltpc": "3-1-1-4",
+        "credits": 4,
+        "lecture_hrs": 3,
+        "tutorial_hrs": 1,
+        "lab_hrs": 1,
+        "instructor": "Atul Bhargav(I+T),Soumyadip Sett(L)",
+        "slots": [
+          {
+            "day": "Monday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "C1",
+            "type": "lecture",
+            "venue": "7/209"
+          },
+          {
+            "day": "Thursday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "C2",
+            "type": "lecture",
+            "venue": "7/209"
+          },
+          {
+            "day": "Tuesday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "B1",
+            "type": "tutorial",
+            "venue": "10/201"
+          },
+          {
+            "day": "Tuesday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "J1",
+            "type": "lab",
+            "venue": "TBA"
+          }
+        ],
+        "prereq": "",
+        "remarks": "",
+        "minor": "",
+        "hss_bs": "",
+        "course_plan": ""
+      },
+      {
+        "code": "ME 362",
+        "name": "Introduction to Manufacturing Systems and Metrology",
+        "dept": "ME",
+        "level": "3rd/4th Year",
         "category": "Second Year (2025)",
         "ltpc": "2-0-1.5-3",
         "credits": 3,
@@ -9523,159 +7008,19 @@ const SEMESTER_DATA = {
             "venue": "7/209"
           },
           {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
-            "type": "lab",
-            "venue": "7/209"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/19TmTi65Tp8N7TYFaZS2cB6qztPael3mB/view?usp=drive_link"
-      },
-      {
-        "code": "ME 333",
-        "name": "Mechanics of Materials",
-        "dept": "ME",
-        "level": "3rd/4th Year",
-        "category": "Second Year (2025)",
-        "ltpc": "2-1-1-3",
-        "credits": 3,
-        "lecture_hrs": 2,
-        "tutorial_hrs": 1,
-        "lab_hrs": 1,
-        "instructor": "Harini Subramanian(I+T),Ravi Sastri Ayyagari(T+L)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "H2",
-            "type": "lecture",
-            "venue": "7/108"
-          },
-          {
-            "day": "Thursday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F2",
-            "type": "lecture",
-            "venue": "7/108"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "tutorial",
-            "venue": "7/204,7/205"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "https://iitgnacin-my.sharepoint.com/:w:/g/personal/harini_subramanian_iitgn_ac_in/IQA3aYYcfycwTZ19p75hjFyLASY4KgNMHCupipwluzcyI50?e=90LUzj"
-      },
-      {
-        "code": "ME 334",
-        "name": "Heat and Mass Transfer",
-        "dept": "ME",
-        "level": "3rd/4th Year",
-        "category": "Second Year (2025)",
-        "ltpc": "3-1-1-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 1,
-        "lab_hrs": 1,
-        "instructor": "Atul Bhargav(I+T),Soumyadip Sett(L)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
-            "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
-          },
-          {
-            "day": "Thursday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "C2",
-            "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
-          },
-          {
             "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
-            "type": "tutorial",
-            "venue": "10/104"
-          },
-          {
-            "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "H1",
             "type": "lab",
-            "venue": "10/104"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://docs.google.com/spreadsheets/d/1xpeBE-BrDwbWADbGkZL81OL_LJQp8lJkLuGkDOvilVo/edit?gid=251186736#gid=251186736"
-      },
-      {
-        "code": "ME 362",
-        "name": "Introduction to Manufacturing Systems and Metrology",
-        "dept": "ME",
-        "level": "3rd/4th Year",
-        "category": "Second Year (2025)",
-        "ltpc": "2-0-1.5-3",
-        "credits": 3,
-        "lecture_hrs": 2,
-        "tutorial_hrs": 0,
-        "lab_hrs": 1.5,
-        "instructor": "Rakesh Singhai(I+L)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lab",
-            "venue": "Harsha Patel Learning Theatre"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/1QdOR1PDptsbmN36xXT0_QJv1PLzdJvZt/view?usp=drive_link"
+        "course_plan": ""
       },
       {
         "code": "ME 491-I",
@@ -9689,24 +7034,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Prabhat Munshi(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/106"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/106"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -9728,34 +7056,34 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E1",
             "type": "lecture",
-            "venue": "5/202"
+            "venue": "7/103"
           },
           {
             "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "E2",
             "type": "lecture",
-            "venue": "5/202"
+            "venue": "7/103"
           },
           {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
+            "day": "Tuesday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "B1",
             "type": "tutorial",
-            "venue": "7/109"
+            "venue": "7/210"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "ME 639",
@@ -9768,51 +7096,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 0,
         "lab_hrs": 1.5,
-        "instructor": "Madhu Vadali(I+L)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N1",
-            "type": "lecture",
-            "venue": "7/205"
-          },
-          {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
-            "type": "lecture",
-            "venue": "7/205"
-          },
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lab",
-            "venue": "7/205"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Org"
-      },
-      {
-        "code": "ME 640",
-        "name": "Fracture Mechanics",
-        "dept": "ME",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Mechanical Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Ravi Sastri Ayyagari(I)",
+        "instructor": "Venkata Madhukanth Vadali(I+L)",
         "slots": [
           {
             "day": "Wednesday",
@@ -9820,7 +7104,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/110"
+            "venue": "11/205"
           },
           {
             "day": "Friday",
@@ -9828,14 +7112,22 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E2",
             "type": "lecture",
-            "venue": "7/110"
+            "venue": "11/205"
+          },
+          {
+            "day": "Monday",
+            "start": "14:00",
+            "end": "15:20",
+            "slot_code": "I1",
+            "type": "lab",
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "ME 648",
@@ -9852,19 +7144,19 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Monday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F1",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "C1",
             "type": "lecture",
-            "venue": "7/206"
+            "venue": "7/210"
           },
           {
             "day": "Thursday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F2",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "C2",
             "type": "lecture",
-            "venue": "7/206"
+            "venue": "7/210"
           },
           {
             "day": "Wednesday",
@@ -9879,131 +7171,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan  \nThe first lecture in on Wednesday (Aug 5) at 11:30 am in 7/210"
-      },
-      {
-        "code": "ME 691-XXII",
-        "name": "Special Topics in Mechanical Engineering: Fluid Dynamics at Small Scales",
-        "dept": "ME",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Mechanical Engineering",
-        "ltpc": "3-1.5-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 1.5,
-        "lab_hrs": 0,
-        "instructor": "Lokesh Malik(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "11/204"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "11/204"
-          },
-          {
-            "day": "Wednesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "A2",
-            "type": "tutorial",
-            "venue": "11/204"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
         "course_plan": ""
-      },
-      {
-        "code": "ME 691-XXIII",
-        "name": "Special Topics in Mechanical Engineering: Foundations of Heat and Mass Transfer",
-        "dept": "ME",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Mechanical Engineering",
-        "ltpc": "3-1.5-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 1.5,
-        "lab_hrs": 0,
-        "instructor": "Soumyadip Sett(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "11/204"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "11/204"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "tutorial",
-            "venue": "11/204"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "ME 692-X",
-        "name": "Special Topics in Mechanical Engineering: Wind Engineering",
-        "dept": "ME",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Mechanical Engineering",
-        "ltpc": "1.5-0-1.5-2",
-        "credits": 2,
-        "lecture_hrs": 1.5,
-        "tutorial_hrs": 0,
-        "lab_hrs": 1.5,
-        "instructor": "Dhwanil Shukla(I+L)",
-        "slots": [
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/203"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lab",
-            "venue": "ME Lab"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
       },
       {
         "code": "MS 408",
@@ -10017,209 +7185,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "K Chelvakumar(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/209"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/209"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "https://docs.google.com/document/d/19J5s3WCoh9IF7OkWe3yKJvwg7GoFemiXVX8HBSubZCw/edit?usp=sharing"
-      },
-      {
-        "code": "MS 491",
-        "name": "Special Topics in Management: Marketing Analytics",
-        "dept": "MS",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Marcos Severos(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "Online"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "Online"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": ""
-      },
-      {
-        "code": "MS 491-XIII",
-        "name": "Special Topics in Management: An Introduction to Business, Organization & Finance",
-        "dept": "MS",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Praveen Gupta(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre, 10:30 AM\u201312:30 PM, 11/102"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lecture",
-            "venue": "Jayshree S Sheth Learning Theatre, 10:30 AM\u201312:30 PM, 11/102"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "https://docs.google.com/spreadsheets/d/1Q69LRre_CMxErJsZ7MDzi-Grju4LwzgJ/edit?usp=sharing&ouid=108217837746585842388&rtpof=true&sd=true"
-      },
-      {
-        "code": "MS 491-XVI",
-        "name": "Special Topics in Management: Lean Six Sigma",
-        "dept": "MS",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Alok Bhatnagar(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lecture",
-            "venue": "7/208"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lecture",
-            "venue": "7/208"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "MS 492-IX",
-        "name": "Special Topics in Management: Managing People and Workplace Behaviour (first half)",
-        "dept": "MS",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-2",
-        "credits": 2,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Ramachandran Veetikazhi(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P1",
-            "type": "lecture",
-            "venue": "7/106"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lecture",
-            "venue": "7/106"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Managing People_CLASSWISE SCHEDULE_IITGn_DrVeetikazhi_2026.pdf"
-      },
-      {
-        "code": "MS 492-VIII",
-        "name": "Special Topics in Management: Leadership Development & Executive Presence (first half)",
-        "dept": "MS",
-        "level": "3rd/4th Year",
-        "category": "Additional Courses HSS, MS, Design, IN",
-        "ltpc": "3-0-0-2",
-        "credits": 2,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Ramachandran Veetikazhi(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
-            "type": "lecture",
-            "venue": "7/105"
-          },
-          {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
-            "type": "lecture",
-            "venue": "7/105"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "HSS",
-        "course_plan": "LD&EP_CLASSWISE SCHEDULE_IITGn_DrVeetikazhi_2026.pdf"
+        "course_plan": ""
       },
       {
         "code": "MSE 202",
@@ -10232,7 +7203,7 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 1,
         "lab_hrs": 0,
-        "instructor": "Sesha Sai Behara(I+T)",
+        "instructor": "Abhay Raj Singh Gautam(I+T)",
         "slots": [
           {
             "day": "Wednesday",
@@ -10263,7 +7234,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "MSE 204",
@@ -10276,38 +7247,38 @@ const SEMESTER_DATA = {
         "lecture_hrs": 3,
         "tutorial_hrs": 1,
         "lab_hrs": 0,
-        "instructor": "Amit Arora(I+T)",
+        "instructor": "Anagh Bhaumik(I+T),Prafull Pandey(I+T)",
         "slots": [
           {
             "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
-          },
-          {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
-            "type": "lecture",
-            "venue": "Harsha Patel Learning Theatre"
-          },
-          {
-            "day": "Wednesday",
             "start": "11:30",
             "end": "12:50",
-            "slot_code": "H2",
+            "slot_code": "G1",
+            "type": "lecture",
+            "venue": "11/204,11/205"
+          },
+          {
+            "day": "Friday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
+            "type": "lecture",
+            "venue": "11/204,11/205"
+          },
+          {
+            "day": "Monday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "tutorial",
-            "venue": "Harsha Patel Learning Theatre"
+            "venue": "11/204,11/205"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "MSE 206",
@@ -10360,26 +7331,26 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "7/105"
+            "venue": "11/206"
           },
           {
             "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "7/105"
+            "venue": "11/206"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "MSE 313",
@@ -10416,14 +7387,14 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "K1",
             "type": "lab",
-            "venue": "MSE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://docs.google.com/document/d/1M2_czf-0yC-0w2R-K1vtllVxyzIcHId4/edit?usp=sharing&ouid=107364619680903589902&rtpof=true&sd=true"
+        "course_plan": ""
       },
       {
         "code": "MSE 314",
@@ -10440,26 +7411,26 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "F1",
             "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
+            "venue": "7/103"
           },
           {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
+            "day": "Thursday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "F2",
             "type": "lecture",
-            "venue": "Jagdish Patel Learning Theatre"
+            "venue": "7/103"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "MSE 317",
@@ -10475,20 +7446,20 @@ const SEMESTER_DATA = {
         "instructor": "Emila Panda(I+T+L),Pradipta Ghosh(I+T+L)",
         "slots": [
           {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
+            "day": "Monday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "F1",
             "type": "lecture",
-            "venue": "11/206"
+            "venue": "11/206,7/104"
           },
           {
             "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "F2",
             "type": "lecture",
-            "venue": "11/206"
+            "venue": "11/206,7/104"
           },
           {
             "day": "Monday",
@@ -10496,86 +7467,14 @@ const SEMESTER_DATA = {
             "end": "15:20",
             "slot_code": "I1",
             "type": "lab",
-            "venue": "MSE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/1jxK2NU_AkUNFHAiWbOCLyzjTBDTHdOId/view?usp=sharing"
-      },
-      {
-        "code": "MSE 318",
-        "name": "Introduction to Quantum Materials and Devices",
-        "dept": "MSE",
-        "level": "3rd/4th Year",
-        "category": "Second Year (2025)",
-        "ltpc": "3-0-0-3",
-        "credits": 3,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Anagh Bhaumik(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
-            "type": "lecture",
-            "venue": "Jasubhai Auditorium, Jayshree S Sheth Learning Theatre"
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lecture",
-            "venue": "Jasubhai Auditorium, Jayshree S Sheth Learning Theatre"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan_MSE 318.pdf"
-      },
-      {
-        "code": "MSE 319",
-        "name": "Additive Manufacturing and 3D Printing of Materials",
-        "dept": "MSE",
-        "level": "3rd/4th Year",
-        "category": "Second Year (2025)",
-        "ltpc": "3-0-0-3",
-        "credits": 3,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Avinash Hariharan(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "C1",
-            "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre"
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "MSE 352",
@@ -10591,20 +7490,12 @@ const SEMESTER_DATA = {
         "instructor": "Emila Panda(I+L)",
         "slots": [
           {
-            "day": "Thursday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "N2",
+            "day": "Monday",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "A1",
             "type": "lecture",
-            "venue": "10/102"
-          },
-          {
-            "day": "Friday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "P2",
-            "type": "lecture",
-            "venue": "10/102"
+            "venue": "7/210"
           },
           {
             "day": "Tuesday",
@@ -10612,7 +7503,7 @@ const SEMESTER_DATA = {
             "end": "16:50",
             "slot_code": "L1",
             "type": "lab",
-            "venue": "MSE Lab"
+            "venue": "TBA"
           },
           {
             "day": "Tuesday",
@@ -10620,14 +7511,14 @@ const SEMESTER_DATA = {
             "end": "18:20",
             "slot_code": "N1",
             "type": "lab",
-            "venue": "MSE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/1XKogvsDbG2UkVcRGtYrwvWQRT6yDCJ0p/view?usp=drive_link"
+        "course_plan": ""
       },
       {
         "code": "MSE 604",
@@ -10643,27 +7534,27 @@ const SEMESTER_DATA = {
         "instructor": "Pradipta Ghosh(I)",
         "slots": [
           {
-            "day": "Monday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "K1",
+            "day": "Tuesday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "7/206"
+            "venue": "7/204"
           },
           {
-            "day": "Thursday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "K2",
+            "day": "Friday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "7/206"
+            "venue": "7/204"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Pan"
+        "course_plan": ""
       },
       {
         "code": "MSE 624",
@@ -10679,27 +7570,27 @@ const SEMESTER_DATA = {
         "instructor": "Amit Arora(I)",
         "slots": [
           {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
+            "day": "Tuesday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
             "type": "lecture",
-            "venue": "7/104"
+            "venue": "7/201"
           },
           {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
+            "day": "Thursday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
             "type": "lecture",
-            "venue": "7/104"
+            "venue": "7/201"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Outline"
+        "course_plan": ""
       },
       {
         "code": "MSE 629",
@@ -10729,42 +7620,6 @@ const SEMESTER_DATA = {
             "slot_code": "F2",
             "type": "lecture",
             "venue": "10/102"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "MSE 631",
-        "name": "Thermodynamics of Materials",
-        "dept": "MSE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Materials Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Abhay Raj Singh Gautam(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
-            "type": "lecture",
-            "venue": "7/104"
-          },
-          {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
-            "type": "lecture",
-            "venue": "7/104"
           }
         ],
         "prereq": "",
@@ -10803,27 +7658,27 @@ const SEMESTER_DATA = {
             "venue": "7/107"
           },
           {
-            "day": "Wednesday",
+            "day": "Monday",
             "start": "14:00",
             "end": "15:20",
-            "slot_code": "I2",
+            "slot_code": "I1",
             "type": "lab",
-            "venue": "MSE Lab"
+            "venue": "TBA"
           },
           {
-            "day": "Wednesday",
+            "day": "Monday",
             "start": "15:30",
             "end": "16:50",
-            "slot_code": "M1",
+            "slot_code": "K1",
             "type": "lab",
-            "venue": "MSE Lab"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "MSE205_Course Policy_2026-27_Sem II.pdf"
+        "course_plan": ""
       },
       {
         "code": "MSE 636",
@@ -10855,120 +7710,12 @@ const SEMESTER_DATA = {
             "venue": "7/204"
           },
           {
-            "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
+            "day": "Monday",
+            "start": "17:00",
+            "end": "18:20",
+            "slot_code": "H1",
             "type": "lab",
-            "venue": "11/102"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course Plan"
-      },
-      {
-        "code": "MTE 602",
-        "name": "Analysis and Design of Marine Structures",
-        "dept": "MTE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Maritime Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Srinivasan Chandrasekaran(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
-            "type": "lecture",
-            "venue": "7/106, 7/105"
-          },
-          {
-            "day": "Thursday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "C2",
-            "type": "lecture",
-            "venue": "7/106, 7/105"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "Course plan"
-      },
-      {
-        "code": "MTE 603",
-        "name": "Dynamics of Maritime Structures",
-        "dept": "MTE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Maritime Engineering",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Srinivasan Chandrasekaran(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
-            "type": "lecture",
-            "venue": "7/103"
-          },
-          {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
-            "type": "lecture",
-            "venue": "7/103"
-          }
-        ],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": "course plan"
-      },
-      {
-        "code": "MTE 692-I",
-        "name": "Special Topics in Maritime Engineering: French Language for Maritime Engineers (second half)",
-        "dept": "MTE",
-        "level": "Postgraduate",
-        "category": "Additional Courses: Maritime Engineering",
-        "ltpc": "3-0-0-2",
-        "credits": 2,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Manshika Mehta(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
-            "type": "lecture",
-            "venue": "7/110"
-          },
-          {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
-            "type": "lecture",
-            "venue": "7/110"
+            "venue": "TBA"
           }
         ],
         "prereq": "",
@@ -11017,7 +7764,7 @@ const SEMESTER_DATA = {
       },
       {
         "code": "PE 500",
-        "name": "Physical Education (MSc and MA students)",
+        "name": "Physical Education (For 2022 MSc and MA students)",
         "dept": "PE",
         "level": "Postgraduate",
         "category": "Additional Courses: Physical Education for Postgraduate Students",
@@ -11036,7 +7783,7 @@ const SEMESTER_DATA = {
       },
       {
         "code": "PE 600",
-        "name": "Physical Education (MTech and PhD students)",
+        "name": "Physical Education (For 2022 M Tech and PhD students)",
         "dept": "PE",
         "level": "Postgraduate",
         "category": "Additional Courses: Physical Education for Postgraduate Students",
@@ -11047,42 +7794,6 @@ const SEMESTER_DATA = {
         "lab_hrs": 0,
         "instructor": "TBA",
         "slots": [],
-        "prereq": "",
-        "remarks": "",
-        "minor": "",
-        "hss_bs": "",
-        "course_plan": ""
-      },
-      {
-        "code": "PH 001",
-        "name": "Preparatory Courses",
-        "dept": "PH",
-        "level": "1st Year",
-        "category": "Preparatory Courses",
-        "ltpc": "3-0-0-4",
-        "credits": 4,
-        "lecture_hrs": 3,
-        "tutorial_hrs": 0,
-        "lab_hrs": 0,
-        "instructor": "Baradhwaj Colleppa(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E1",
-            "type": "lecture",
-            "venue": "5/202"
-          },
-          {
-            "day": "Friday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "E2",
-            "type": "lecture",
-            "venue": "5/202"
-          }
-        ],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -11101,37 +7812,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1,
         "lab_hrs": 0,
         "instructor": "Vinod Chandra(I),Pinaki Banerjee(I+T)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B1",
-            "type": "lecture",
-            "venue": "7/206"
-          },
-          {
-            "day": "Friday",
-            "start": "08:30",
-            "end": "09:50",
-            "slot_code": "B2",
-            "type": "lecture",
-            "venue": "7/206"
-          },
-          {
-            "day": "Wednesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "H2",
-            "type": "tutorial",
-            "venue": "13/125,11/204"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
-        "course_plan": "Course Plan:PH202"
+        "hss_bs": "",
+        "course_plan": ""
       },
       {
         "code": "PH 203",
@@ -11145,36 +7831,11 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1,
         "lab_hrs": 0,
         "instructor": "Krista Roluahpuia Khiangte(I+T)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/110"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/110"
-          },
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "tutorial",
-            "venue": "7/205"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
-        "hss_bs": "BS",
+        "hss_bs": "",
         "course_plan": "Solid State Physics"
       },
       {
@@ -11219,7 +7880,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "PH 503",
@@ -11240,7 +7901,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E1",
             "type": "lecture",
-            "venue": "7/202"
+            "venue": "7/102"
           },
           {
             "day": "Friday",
@@ -11248,7 +7909,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "E2",
             "type": "lecture",
-            "venue": "7/202"
+            "venue": "7/102"
           },
           {
             "day": "Tuesday",
@@ -11307,7 +7968,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course plan Electrodynamics"
+        "course_plan": "Course plan"
       },
       {
         "code": "PH 508",
@@ -11328,7 +7989,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "D1",
             "type": "lecture",
-            "venue": "7/108"
+            "venue": "7/107"
           },
           {
             "day": "Thursday",
@@ -11336,15 +7997,7 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "D2",
             "type": "lecture",
-            "venue": "7/108"
-          },
-          {
-            "day": "Thursday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "F2",
-            "type": "tutorial",
-            "venue": "7/208"
+            "venue": "7/107"
           }
         ],
         "prereq": "",
@@ -11372,15 +8025,15 @@ const SEMESTER_DATA = {
             "end": "12:50",
             "slot_code": "F1",
             "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre"
+            "venue": "11/205"
           },
           {
-            "day": "Tuesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L1",
+            "day": "Thursday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "F2",
             "type": "lecture",
-            "venue": "Surendra C Sheth Learning Theatre"
+            "venue": "11/205"
           },
           {
             "day": "Friday",
@@ -11388,7 +8041,7 @@ const SEMESTER_DATA = {
             "end": "09:50",
             "slot_code": "B2",
             "type": "tutorial",
-            "venue": "Surendra C Sheth Learning Theatre"
+            "venue": "13/124"
           }
         ],
         "prereq": "",
@@ -11409,32 +8062,7 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 1,
         "lab_hrs": 0,
         "instructor": "Urjit Yajnik(I+T),Pinaki Banerjee(I+T)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "10/102"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "10/102"
-          },
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "tutorial",
-            "venue": "7/108"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
@@ -11456,19 +8084,19 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D1",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G1",
             "type": "lecture",
-            "venue": "5/202"
+            "venue": "7/106"
           },
           {
-            "day": "Thursday",
-            "start": "10:00",
-            "end": "11:20",
-            "slot_code": "D2",
+            "day": "Friday",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "G2",
             "type": "lecture",
-            "venue": "5/202"
+            "venue": "7/106"
           }
         ],
         "prereq": "",
@@ -11492,26 +8120,26 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Tuesday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G1",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D1",
             "type": "lecture",
-            "venue": "7/106"
+            "venue": "7/104"
           },
           {
-            "day": "Friday",
-            "start": "11:30",
-            "end": "12:50",
-            "slot_code": "G2",
+            "day": "Thursday",
+            "start": "10:00",
+            "end": "11:20",
+            "slot_code": "D2",
             "type": "lecture",
-            "venue": "7/106"
+            "venue": "7/104"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "PH 614",
@@ -11525,29 +8153,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Krishna Kanti Dey(I)",
-        "slots": [
-          {
-            "day": "Monday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I1",
-            "type": "lecture",
-            "venue": "7/202"
-          },
-          {
-            "day": "Wednesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "I2",
-            "type": "lecture",
-            "venue": "7/202"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       },
       {
         "code": "PH 643",
@@ -11564,11 +8175,11 @@ const SEMESTER_DATA = {
         "slots": [
           {
             "day": "Monday",
-            "start": "17:00",
-            "end": "18:20",
-            "slot_code": "H1",
+            "start": "11:30",
+            "end": "12:50",
+            "slot_code": "F1",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "7/210"
           },
           {
             "day": "Thursday",
@@ -11576,7 +8187,7 @@ const SEMESTER_DATA = {
             "end": "12:50",
             "slot_code": "F2",
             "type": "lecture",
-            "venue": "11/101"
+            "venue": "7/210"
           }
         ],
         "prereq": "",
@@ -11604,22 +8215,22 @@ const SEMESTER_DATA = {
             "end": "11:20",
             "slot_code": "C1",
             "type": "lecture",
-            "venue": "7/206"
+            "venue": "7/104"
           },
           {
             "day": "Thursday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "L2",
+            "start": "08:30",
+            "end": "09:50",
+            "slot_code": "C2",
             "type": "lecture",
-            "venue": "7/206"
+            "venue": "7/104"
           }
         ],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "course plan"
+        "course_plan": ""
       },
       {
         "code": "PH 646",
@@ -11669,29 +8280,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Gopinadhan Kalon(I)",
-        "slots": [
-          {
-            "day": "Wednesday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M1",
-            "type": "lecture",
-            "venue": "7/206"
-          },
-          {
-            "day": "Friday",
-            "start": "15:30",
-            "end": "16:50",
-            "slot_code": "M2",
-            "type": "lecture",
-            "venue": "7/206"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "BS",
-        "course_plan": "PH 648-SemiconductorOptoelectronics.pdf"
+        "course_plan": ""
       },
       {
         "code": "PH 651",
@@ -11705,29 +8299,12 @@ const SEMESTER_DATA = {
         "tutorial_hrs": 0,
         "lab_hrs": 0,
         "instructor": "Naveen Sisodia(I)",
-        "slots": [
-          {
-            "day": "Tuesday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J1",
-            "type": "lecture",
-            "venue": "7/201"
-          },
-          {
-            "day": "Friday",
-            "start": "14:00",
-            "end": "15:20",
-            "slot_code": "J2",
-            "type": "lecture",
-            "venue": "7/201"
-          }
-        ],
+        "slots": [],
         "prereq": "",
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "coursepolicy_PH651_nanomagnetism_and_spintronics_sem1_2627.pdf"
+        "course_plan": ""
       },
       {
         "code": "PH 652",
@@ -11763,7 +8340,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "Course Plan"
+        "course_plan": ""
       }
     ]
   },
