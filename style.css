@@ -18,11 +18,11 @@
     --font-mono: 'JetBrains Mono', monospace;
 
     /* Glass Surfaces */
-    --surface-glass: rgba(8, 22, 36, 0.65);
-    --surface-glass-hover: rgba(12, 30, 48, 0.85);
+    --surface-glass: rgba(6, 18, 32, 0.28);
+    --surface-glass-hover: rgba(10, 28, 48, 0.42);
     --surface-solid: #081a29;
     --surface-elevated: #0d2337;
-    --input-glass: rgba(255, 255, 255, 0.04);
+    --input-glass: rgba(255, 255, 255, 0.05);
 
     /* Borders & Accents */
     --border-subtle: rgba(255, 255, 255, 0.08);
@@ -175,36 +175,34 @@ body[data-theme="light"]::before {
     transform: translate(-50%, -50%);
     object-fit: cover;
     z-index: 0;
-    opacity: 0.85;
-    filter: brightness(0.85) contrast(1.1);
+    opacity: 1;
+    filter: brightness(1.05) contrast(1.08);
 }
 
 .video-overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(
-        180deg,
-        rgba(4, 18, 30, 0.72) 0%,
-        rgba(6, 22, 36, 0.52) 35%,
-        rgba(4, 18, 30, 0.75) 70%,
-        rgba(3, 12, 20, 0.92) 100%
+    background: radial-gradient(
+        circle at 50% 30%,
+        rgba(4, 18, 30, 0.1) 0%,
+        rgba(4, 18, 30, 0.28) 60%,
+        rgba(3, 12, 20, 0.48) 100%
     );
-    backdrop-filter: blur(1.5px);
-    -webkit-backdrop-filter: blur(1.5px);
+    pointer-events: none;
 }
 
 body[data-theme="light"] .bg-video {
-    opacity: 0.18;
-    filter: brightness(1.2) contrast(0.85);
+    opacity: 0.22;
+    filter: brightness(1.15) contrast(0.9);
 }
 
 body[data-theme="light"] .video-overlay {
     background: linear-gradient(
         180deg,
-        rgba(248, 250, 252, 0.88) 0%,
-        rgba(241, 245, 249, 0.8) 50%,
-        rgba(248, 250, 252, 0.94) 100%
+        rgba(248, 250, 252, 0.75) 0%,
+        rgba(241, 245, 249, 0.65) 50%,
+        rgba(248, 250, 252, 0.85) 100%
     );
 }
 
@@ -217,12 +215,12 @@ body[data-theme="oled"] .video-background-container {
    ========================================================================== */
 
 .liquid-glass {
-    background: rgba(8, 22, 36, 0.65) !important;
+    background: rgba(4, 18, 32, 0.18) !important;
     background-blend-mode: luminosity;
-    backdrop-filter: blur(20px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
+    backdrop-filter: blur(10px) saturate(175%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(175%) !important;
     border: none !important;
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18), 0 24px 52px rgba(0, 0, 0, 0.6) !important;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 20px 48px rgba(0, 0, 0, 0.35) !important;
     position: relative;
     overflow: visible;
 }
@@ -1081,7 +1079,8 @@ body[data-theme="light"] .academic-credit-summary {
 
 .view-hint {
     font-size: 0.74rem;
-    color: var(--text-muted);
+    color: #cbd5e1;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 /* Mobile Day Tabs */
@@ -1178,8 +1177,10 @@ body[data-theme="light"] .academic-credit-summary {
 .timetable-grid-container {
     overflow-x: auto;
     border-radius: var(--radius-lg);
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid var(--border-subtle);
+    background: rgba(2, 10, 18, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
     padding: 14px;
     -webkit-overflow-scrolling: touch;
 }
@@ -1219,7 +1220,7 @@ body[data-theme="light"] .timetable-grid-container {
 }
 
 .grid-header {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     padding: 9px;
@@ -1227,7 +1228,8 @@ body[data-theme="light"] .timetable-grid-container {
     font-weight: 700;
     font-size: 0.82rem;
     letter-spacing: 0.05em;
-    color: var(--text-secondary);
+    color: var(--text-primary);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
 }
 
 .grid-header.corner {
@@ -1236,6 +1238,7 @@ body[data-theme="light"] .timetable-grid-container {
     color: var(--text-dim);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
+    text-shadow: none;
 }
 
 .time-label {
@@ -1245,7 +1248,7 @@ body[data-theme="light"] .timetable-grid-container {
     justify-content: center;
     text-align: center;
     padding: 6px 4px;
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(4, 14, 24, 0.3);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     gap: 1px;
@@ -1256,12 +1259,13 @@ body[data-theme="light"] .timetable-grid-container {
     font-size: 0.8rem;
     font-weight: 700;
     color: var(--text-primary);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
 
 .time-end {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
-    color: var(--text-muted);
+    color: var(--text-secondary);
 }
 
 .break-cell {
@@ -1280,14 +1284,15 @@ body[data-theme="light"] .timetable-grid-container {
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: var(--text-dim);
+    color: #cbd5e1;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
     min-height: 42px;
 }
 
 .grid-cell {
     position: relative;
-    background: rgba(255, 255, 255, 0.015);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: var(--radius-md);
     min-height: var(--slot-height);
     transition: background 0.2s ease, border-color 0.2s ease;
@@ -1295,8 +1300,8 @@ body[data-theme="light"] .timetable-grid-container {
 }
 
 .grid-cell:hover {
-    background: rgba(255, 255, 255, 0.045);
-    border-color: rgba(59, 130, 246, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(59, 130, 246, 0.45);
 }
 
 .grid-cell::before {
@@ -1306,7 +1311,7 @@ body[data-theme="light"] .timetable-grid-container {
     right: 5px;
     font-size: 0.65rem;
     font-family: 'JetBrains Mono', monospace;
-    color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.16);
     font-weight: 700;
     pointer-events: none;
 }
