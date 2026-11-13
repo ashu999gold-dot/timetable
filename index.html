@@ -9,28 +9,29 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body data-theme="dark">
-    <!-- Background Animated Blobs -->
-    <div class="background-blobs" aria-hidden="true">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
+    <!-- Fullscreen Cinematic Video Background from motionsites.ai -->
+    <div class="video-background-container" aria-hidden="true">
+        <video class="bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
     </div>
 
     <main class="glass-container">
         <!-- App Header & Navigation -->
-        <header class="app-header">
+        <header class="app-header animate-fade-rise">
             <div class="header-top-row">
                 <div class="brand">
                     <span class="brand-logo" aria-hidden="true">⚡</span>
                     <div class="brand-text">
-                        <h1>SlotSync</h1>
-                        <span class="brand-sub">IITGN Timetable Generator</span>
+                        <h1>SlotSync<sup class="brand-sup">®</sup></h1>
+                        <span class="brand-sub">IITGN Timetable Engine</span>
                     </div>
                 </div>
 
@@ -55,11 +56,11 @@
                 </div>
             </div>
 
-            <p class="tagline">Official IIT Gandhinagar course scheduling, credit tracking & clash resolution</p>
+            <p class="tagline">Where schedules align <em class="serif-accent">through the silence.</em> &middot; Official IIT Gandhinagar course scheduling &amp; clash resolution</p>
         </header>
 
         <!-- Course Search & Selection Controls -->
-        <section class="controls-section glass-panel">
+        <section class="controls-section glass-panel liquid-glass animate-fade-rise-delay">
             <div class="section-title-row">
                 <h2>Course Selection</h2>
                 <span class="active-sem-tag" id="active-sem-display">Semester II (2026–27)</span>
@@ -169,7 +170,7 @@
         </section>
 
         <!-- Academic Analytics & Study Planner Panel -->
-        <section id="ai-insights-panel" class="glass-panel ai-insights-panel hidden">
+        <section id="ai-insights-panel" class="glass-panel ai-insights-panel liquid-glass hidden">
             <div class="panel-header">
                 <div class="panel-title-with-badge">
                     <h2>📊 Academic Workload & Study Optimizer</h2>
@@ -181,7 +182,7 @@
         </section>
 
         <!-- Main Timetable Display Section -->
-        <section class="timetable-section glass-panel">
+        <section class="timetable-section glass-panel liquid-glass animate-fade-rise-delay-2">
             <div class="timetable-header">
                 <div class="timetable-title-group">
                     <h2>Weekly Schedule</h2>
@@ -282,7 +283,7 @@
     <!-- 1. Slot Explorer Drawer ("What fits in this slot?") -->
     <div id="slot-explorer-drawer" class="drawer hidden" role="dialog" aria-labelledby="explorer-title">
         <div class="drawer-overlay" id="drawer-overlay"></div>
-        <div class="drawer-content glass-panel">
+        <div class="drawer-content glass-panel liquid-glass">
             <div class="drawer-header">
                 <div>
                     <h3 id="explorer-title">Courses in Slot</h3>
@@ -299,7 +300,7 @@
 
     <!-- 2. Course Details Modal -->
     <div id="course-modal" class="modal-backdrop hidden" role="dialog">
-        <div class="modal-card glass-panel">
+        <div class="modal-card glass-panel liquid-glass">
             <div class="modal-header">
                 <div>
                     <span class="modal-badge" id="modal-dept-badge">CS</span>
@@ -320,7 +321,7 @@
 
     <!-- 3. Custom Event Modal -->
     <div id="custom-event-modal" class="modal-backdrop hidden" role="dialog">
-        <div class="modal-card glass-panel">
+        <div class="modal-card glass-panel liquid-glass">
             <div class="modal-header">
                 <h2>Add Custom Activity / Commitment</h2>
                 <button class="close-btn" id="close-event-modal">×</button>
@@ -370,7 +371,7 @@
 
     <!-- 4. Conflict Resolver Modal -->
     <div id="resolver-modal" class="modal-backdrop hidden" role="dialog">
-        <div class="modal-card glass-panel resolver-card">
+        <div class="modal-card glass-panel resolver-card liquid-glass">
             <div class="modal-header">
                 <h2>⚡ Clash Resolution Assistant</h2>
                 <button class="close-btn" id="close-resolver-modal">×</button>
