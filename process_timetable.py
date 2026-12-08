@@ -1,3 +1,4 @@
+import math
 import pandas as pd
 import re
 import json
@@ -104,8 +105,12 @@ def parse_courses_sheet(df_courses, slot_db):
 
         # Credit & LTP numbers
         def num_val(v):
+            if pd.isna(v):
+                return 0
             try:
                 val = float(v)
+                if math.isnan(val) or math.isinf(val):
+                    return 0
                 return int(val) if val.is_integer() else val
             except Exception:
                 return 0
@@ -219,6 +224,30 @@ def find_excel_file(candidates):
             return p
     return None
 
+def load_existing_semester_data(output_js_path):
+    """Preserve existing parsed semester entries if one semester workbook is absent."""
+    if not os.path.exists(output_js_path):
+        return {}
+    try:
+        with open(output_js_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        match = re.search(
+            r"const\s+SEMESTER_DATA\s*=\s*(\{.*?\});\s*\n\s*const\s+DEFAULT_SEMESTER_ID",
+            content,
+            re.DOTALL,
+        )
+        if not match:
+            return {}
+        raw_json = match.group(1)
+        # Normalize legacy literal NaN emitted by older runs into valid JSON 0
+        raw_json = re.sub(r":\s*NaN\b", ": 0", raw_json)
+        data = json.loads(raw_json)
+        return data if isinstance(data, dict) else {}
+    except Exception as exc:
+        print(f"Warning: Could not read existing semester data from {output_js_path}: {exc}")
+        return {}
+
+
 def main():
     parser = argparse.ArgumentParser(description="IITGN Timetable Generator Excel Parser")
     parser.add_argument("--sem1", help="Path to Semester 1 Excel file", default=None)
@@ -226,6 +255,7 @@ def main():
     parser.add_argument("--output", help="Path to output courses.js", default=OUTPUT_JS)
     args = parser.parse_args()
 
+    existing_data = load_existing_semester_data(args.output)
     semester_data = {}
 
     for cfg in SEMESTER_CONFIG:
@@ -238,7 +268,14 @@ def main():
             path = find_excel_file(cfg['candidates'])
 
         if not path or not os.path.exists(path):
-            print(f"Warning: File not found for {cfg['label']}. Checked candidates.")
+            if cfg['id'] in existing_data:
+                print(
+                    f"Warning: File not found for {cfg['label']}. "
+                    f"Preserving existing {len(existing_data[cfg['id']].get('courses', []))} courses from {args.output}."
+                )
+                semester_data[cfg['id']] = existing_data[cfg['id']]
+            else:
+                print(f"Warning: File not found for {cfg['label']}. Checked candidates.")
             continue
 
         print(f"Processing {cfg['label']} from {path}...")
@@ -269,11 +306,14 @@ def main():
             "courses": courses
         }
 
+    if not semester_data:
+        raise RuntimeError("No semester timetable data could be parsed or preserved.")
+
     # Generate JavaScript file
     js_content = "/**\n * Official IIT Gandhinagar Semester Course Timetable Data\n * Extracted automatically with complete LTPC, venues, and slot mappings\n */\n\n"
-    js_content += f"const SEMESTER_DATA = {json.dumps(semester_data, indent=2)};\n\n"
+    js_content += f"const SEMESTER_DATA = {json.dumps(semester_data, indent=2, allow_nan=False)};\n\n"
     # Default to current semester (Sem-II 2026-27 or Sem-I)
-    default_sem = "sem2" if "sem2" in semester_data else list(semester_data.keys())[0]
+    default_sem = "sem2" if "sem2" in semester_data else next(iter(semester_data.keys()))
     js_content += f"const DEFAULT_SEMESTER_ID = '{default_sem}';\n"
     js_content += "const SEMESTER_VERSION = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.version || '2026-27';\n"
     js_content += "let SEMESTER_COURSES = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.courses || [];\n"

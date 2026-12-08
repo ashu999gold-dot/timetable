@@ -6,9 +6,11 @@ on:
       - 'timetable_sem2.xlsx'
       - 'timetable_sem1.xlsx'
   schedule:
-    # Daily fallback check at 01:30 UTC (07:00 AM IST)
-    - cron: '30 1 * * *'
+    # Check every 6 hours (00:30, 06:30, 12:30, 18:30 UTC)
+    - cron: '30 */6 * * *'
   workflow_dispatch:
+  repository_dispatch:
+    types: [timetable-update]
 
 permissions:
   contents: write
@@ -29,21 +31,37 @@ jobs:
 
       - name: Install Python Dependencies
         run: |
-          pip install pandas openpyxl
+          pip install pandas openpyxl requests
 
-      - name: Regenerate courses.js from latest Excel sheets
+      - name: Sync from Google Sheets (if OAuth secrets configured) or re-parse committed workbooks
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GOOGLE_ACCESS_TOKEN: ${{ secrets.GOOGLE_ACCESS_TOKEN }}
+          IITGN_SEM2_FILE_ID: ${{ secrets.IITGN_SEM2_FILE_ID }}
+          IITGN_SEM1_FILE_ID: ${{ secrets.IITGN_SEM1_FILE_ID }}
         run: |
-          python process_timetable.py
+          if [ -n "$GOOGLE_ACCESS_TOKEN" ] || { [ -n "$GDRIVE_CLIENT_ID" ] && [ -n "$GDRIVE_CLIENT_SECRET" ] && [ -n "$GDRIVE_REFRESH_TOKEN" ]; }; then
+            echo "Google OAuth secrets detected; syncing online timetable..."
+            python sync_online_timetable.py
+          else
+            echo "No Google OAuth secrets configured; parsing committed Excel files..."
+            python process_timetable.py
+          fi
 
-      - name: Commit and Push Updated courses.js
+      - name: Commit and Push Updated Timetable Files
         run: |
           git config user.name "SlotSync Bot"
           git config user.email "actions@github.com"
           git add courses.js
+          if [ -f timetable_sem2.xlsx ]; then git add timetable_sem2.xlsx; fi
+          if [ -f timetable_sem1.xlsx ]; then git add timetable_sem1.xlsx; fi
           if git diff --staged --quiet; then
-            echo "courses.js is already completely up to date."
+            echo "Timetable and courses.js are already up to date."
           else
             git commit -m "chore(sync): regenerate courses.js from updated timetable [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
             git push
             echo "Successfully updated and deployed latest courses.js!"
           fi
