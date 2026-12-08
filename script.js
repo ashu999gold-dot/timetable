@@ -1,143 +1,139 @@
 /**
- * SlotSync • IIT Gandhinagar Timetable Generator
- * Full Application Controller with Ultra-Premium Glassmorphism & Micro-Interactions
+ * SlotSync — IIT Gandhinagar Timetable Planner
+ * Split-pane workspace, proportional schedule blocks, hover ghost previews, and calendar/PNG exports
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // --- Initialize Lenis Buttery-Smooth Inertial Scrolling ---
-    let lenis = null;
-    if (typeof Lenis !== 'undefined') {
-        try {
-            lenis = new Lenis({
-                duration: 1.25,
-                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                orientation: 'vertical',
-                gestureOrientation: 'vertical',
-                smoothWheel: true,
-                wheelMultiplier: 1.1,
-                touchMultiplier: 1.5,
-                infinite: false
-            });
-            window.lenis = lenis;
-
-            function raf(time) {
-                lenis.raf(time);
-                requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
-        } catch (e) {
-            console.warn('Lenis init skipped', e);
-        }
-    }
-
-    // --- Frosted Jewel-Tone Palettes for Courses (Linear / Raycast Style) ---
+    // --- Crisp Course Color Palettes (Dark & Light contrast-safe) ---
     const COURSE_PALETTES = [
         {
-            bg: 'linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(30, 58, 138, 0.28))',
-            border: 'rgba(96, 165, 250, 0.35)',
+            bg: 'rgba(37, 99, 235, 0.20)',
+            border: 'rgba(96, 165, 250, 0.45)',
             text: '#eff6ff',
-            accent: '#60a5fa'
+            lightBg: 'rgba(37, 99, 235, 0.11)',
+            lightBorder: 'rgba(37, 99, 235, 0.35)',
+            lightText: '#1e3a8a',
+            accent: '#3b82f6'
         },
         {
-            bg: 'linear-gradient(135deg, rgba(5, 150, 105, 0.22), rgba(6, 78, 59, 0.28))',
-            border: 'rgba(52, 211, 153, 0.35)',
+            bg: 'rgba(5, 150, 105, 0.20)',
+            border: 'rgba(52, 211, 153, 0.45)',
             text: '#ecfdf5',
-            accent: '#34d399'
+            lightBg: 'rgba(5, 150, 105, 0.11)',
+            lightBorder: 'rgba(5, 150, 105, 0.35)',
+            lightText: '#065f46',
+            accent: '#10b981'
         },
         {
-            bg: 'linear-gradient(135deg, rgba(147, 51, 234, 0.22), rgba(88, 28, 135, 0.28))',
-            border: 'rgba(192, 132, 252, 0.35)',
-            text: '#faf5ff',
-            accent: '#c084fc'
+            bg: 'rgba(124, 58, 237, 0.20)',
+            border: 'rgba(167, 139, 250, 0.45)',
+            text: '#f5f3ff',
+            lightBg: 'rgba(124, 58, 237, 0.11)',
+            lightBorder: 'rgba(124, 58, 237, 0.35)',
+            lightText: '#5b21b6',
+            accent: '#8b5cf6'
         },
         {
-            bg: 'linear-gradient(135deg, rgba(217, 119, 6, 0.22), rgba(120, 53, 15, 0.28))',
-            border: 'rgba(251, 191, 36, 0.35)',
+            bg: 'rgba(217, 119, 6, 0.20)',
+            border: 'rgba(251, 191, 36, 0.45)',
             text: '#fffbeb',
-            accent: '#fbbf24'
+            lightBg: 'rgba(217, 119, 6, 0.12)',
+            lightBorder: 'rgba(217, 119, 6, 0.38)',
+            lightText: '#92400e',
+            accent: '#f59e0b'
         },
         {
-            bg: 'linear-gradient(135deg, rgba(225, 29, 72, 0.22), rgba(136, 19, 55, 0.28))',
-            border: 'rgba(251, 113, 133, 0.35)',
+            bg: 'rgba(225, 29, 72, 0.20)',
+            border: 'rgba(251, 113, 133, 0.45)',
             text: '#fff1f2',
-            accent: '#fb7185'
+            lightBg: 'rgba(225, 29, 72, 0.11)',
+            lightBorder: 'rgba(225, 29, 72, 0.35)',
+            lightText: '#9f1239',
+            accent: '#f43f5e'
         },
         {
-            bg: 'linear-gradient(135deg, rgba(13, 148, 136, 0.22), rgba(19, 78, 74, 0.28))',
-            border: 'rgba(45, 212, 191, 0.35)',
+            bg: 'rgba(13, 148, 136, 0.20)',
+            border: 'rgba(45, 212, 191, 0.45)',
             text: '#f0fdfa',
-            accent: '#2dd4bf'
+            lightBg: 'rgba(13, 148, 136, 0.11)',
+            lightBorder: 'rgba(13, 148, 136, 0.35)',
+            lightText: '#115e59',
+            accent: '#14b8a6'
         },
         {
-            bg: 'linear-gradient(135deg, rgba(79, 70, 229, 0.22), rgba(49, 46, 129, 0.28))',
-            border: 'rgba(129, 140, 248, 0.35)',
+            bg: 'rgba(79, 70, 229, 0.20)',
+            border: 'rgba(129, 140, 248, 0.45)',
             text: '#eef2ff',
-            accent: '#818cf8'
+            lightBg: 'rgba(79, 70, 229, 0.11)',
+            lightBorder: 'rgba(79, 70, 229, 0.35)',
+            lightText: '#3730a3',
+            accent: '#6366f1'
         },
         {
-            bg: 'linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(12, 74, 110, 0.28))',
-            border: 'rgba(56, 189, 248, 0.35)',
+            bg: 'rgba(2, 132, 199, 0.20)',
+            border: 'rgba(56, 189, 248, 0.45)',
             text: '#f0f9ff',
-            accent: '#38bdf8'
+            lightBg: 'rgba(2, 132, 199, 0.11)',
+            lightBorder: 'rgba(2, 132, 199, 0.35)',
+            lightText: '#075985',
+            accent: '#0ea5e9'
         }
     ];
 
-    // --- Standard Time Slot Definitions (IITGN) ---
     const STANDARD_TIME_SLOTS = [
-        { label: '8:30 – 9:50', start: '08:30', end: '09:50' },
+        { label: '08:30 – 09:50', start: '08:30', end: '09:50' },
         { label: '10:00 – 11:20', start: '10:00', end: '11:20' },
         { label: '11:30 – 12:50', start: '11:30', end: '12:50' },
-        { label: 'LUNCH BREAK (13:00 – 14:00)', start: '13:00', end: '14:00', isBreak: true },
+        { label: '13:00 – 14:00', start: '13:00', end: '14:00', isBreak: true },
         { label: '14:00 – 15:20', start: '14:00', end: '15:20' },
         { label: '15:30 – 16:50', start: '15:30', end: '16:50' },
         { label: '17:00 – 18:20', start: '17:00', end: '18:20' }
     ];
-
+    const EARLY_SLOT = { label: '07:00 – 08:15', start: '07:00', end: '08:15', isEarly: true };
     const EVENING_SLOT = { label: '18:30 – 19:50', start: '18:30', end: '19:50', isEvening: true };
     const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+    const SLOT_ROW_PX = 70;
+    const BREAK_ROW_PX = 42;
 
     // --- State ---
     let currentSemId = (typeof DEFAULT_SEMESTER_ID !== 'undefined') ? DEFAULT_SEMESTER_ID : 'sem2';
     let availableCourses = [];
-    const selectedCourses = new Map(); // code -> courseObject
+    const selectedCourses = new Map();
     let customEvents = [];
 
-    // Filters
     let activeDept = 'all';
     let activeLevel = 'all';
     let activeTime = 'all';
     let activeSpecial = 'all';
     let activeMobileDay = 'all';
+    let activeGridGeometry = null;
+    let keyboardIndex = -1;
+    let currentDropdownCourses = [];
 
     // --- DOM Elements ---
     const semButtons = document.querySelectorAll('.sem-btn');
     const activeSemDisplay = document.getElementById('active-sem-display');
+    const syncStatusPill = document.getElementById('sync-status-pill');
     const exportSemLabel = document.getElementById('export-sem-label');
     const themeButtons = document.querySelectorAll('.theme-btn');
     const quickPrintBtn = document.getElementById('quick-print-btn');
 
-    // Search & Filters
     const searchInput = document.getElementById('course-search');
     const clearSearchBtn = document.getElementById('clear-search-btn');
     const searchResults = document.getElementById('search-results');
-    const voiceSearchBtn = document.getElementById('voice-search-btn');
     const deptChips = document.querySelectorAll('#dept-filter-row .filter-chip');
     const subChips = document.querySelectorAll('.sub-chip');
 
-    // Selected Courses & Conflicts
     const selectedList = document.getElementById('selected-list');
     const courseCount = document.getElementById('course-count');
     const creditSummaryBar = document.getElementById('credit-summary-bar');
     const conflictPanel = document.getElementById('conflict-panel');
     const conflictList = document.getElementById('conflict-list');
 
-    // Action Buttons
-    const generateBtn = document.getElementById('generate-btn');
     const clearAllBtn = document.getElementById('clear-all-btn');
     const addCustomEventBtn = document.getElementById('add-custom-event-btn');
     const optimizeBtn = document.getElementById('optimize-btn');
 
-    // Panels & Drawers
     const aiInsightsPanel = document.getElementById('ai-insights-panel');
     const insightsContent = document.getElementById('insights-content');
     const closeInsightsBtn = document.getElementById('close-insights');
@@ -145,12 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const captureArea = document.getElementById('capture-area');
     const mobileDayTabs = document.querySelectorAll('.day-tab');
 
-    // Export
     const exportDropdownBtn = document.getElementById('export-dropdown-btn');
     const exportMenu = document.getElementById('export-menu');
     const exportOptions = document.querySelectorAll('.export-option');
 
-    // Modals
     const courseModal = document.getElementById('course-modal');
     const closeCourseModalBtn = document.getElementById('close-course-modal');
     const modalCloseBtn = document.getElementById('modal-close-btn');
@@ -173,7 +167,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const slotSearchInput = document.getElementById('slot-search-input');
     const slotCoursesList = document.getElementById('slot-courses-list');
 
-    // Drafts Manager
     const draftsModal = document.getElementById('drafts-modal');
     const closeDraftsModalBtn = document.getElementById('close-drafts-modal');
     const closeDraftsBtn = document.getElementById('close-drafts-btn');
@@ -185,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeModalCourse = null;
     let activeSlotExplorerData = null;
 
-    // --- Security & Storage Helpers ---
+    // --- Security, Formatting & Storage Helpers ---
     function escapeHtml(str) {
         return String(str ?? '')
             .replace(/&/g, '&amp;')
@@ -227,14 +220,34 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function timeToMinutes(t) {
+        if (!t || !String(t).includes(':')) return 0;
+        const [h, m] = String(t).split(':').map(Number);
+        return (Number.isFinite(h) ? h : 0) * 60 + (Number.isFinite(m) ? m : 0);
+    }
+
+    function initSyncTimestamp() {
+        if (!syncStatusPill) return;
+        if (typeof SEMESTER_UPDATED_AT !== 'undefined' && SEMESTER_UPDATED_AT) {
+            const d = new Date(SEMESTER_UPDATED_AT);
+            if (!Number.isNaN(d.getTime())) {
+                const formatted = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+                syncStatusPill.textContent = `Synced ${formatted}`;
+                syncStatusPill.title = `Catalog generated ${d.toLocaleString()}`;
+                return;
+            }
+        }
+        syncStatusPill.textContent = '2026–27 Catalog';
+    }
+
     // --- Toast Notification System ---
-    function showToast(message, type = 'info', duration = 3000) {
+    function showToast(message, type = 'info', duration = 2600) {
         const container = document.getElementById('toast-container');
         if (!container) return;
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
-        const icons = { info: '✦', success: '✓', warning: '!', error: '✕' };
-        toast.innerHTML = `<span style="font-weight:700;color:var(--accent);">${icons[type] || '✦'}</span><span>${escapeHtml(message)}</span>`;
+        const labels = { info: 'Info', success: 'Done', warning: 'Note', error: 'Error' };
+        toast.innerHTML = `<span style="font-weight:700;color:var(--accent);">${labels[type] || 'Info'}:</span><span>${escapeHtml(message)}</span>`;
         container.appendChild(toast);
         requestAnimationFrame(() => toast.classList.add('toast-visible'));
         setTimeout(() => {
@@ -253,15 +266,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const theme = btn.dataset.theme;
                 setTheme(theme);
                 localStorage.setItem('app_theme', theme);
-                showToast(`Switched to ${theme === 'dark' ? 'Obsidian Glass' : theme === 'light' ? 'Frost Light' : 'OLED Pure Black'}`, 'info', 1800);
+                renderTimetable();
             });
         });
     }
 
     function setTheme(theme) {
-        document.body.setAttribute('data-theme', theme);
+        const valid = (theme === 'light' || theme === 'oled') ? theme : 'dark';
+        document.body.setAttribute('data-theme', valid);
         themeButtons.forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.theme === theme);
+            btn.classList.toggle('active', btn.dataset.theme === valid);
         });
     }
 
@@ -280,22 +294,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 selectedCourses.clear();
                 customEvents = [];
 
-                const savedCoursesKey = `saved_schedule_${semId}`;
-                const savedEventsKey = `saved_events_${semId}`;
-
                 try {
-                    const savedCourses = localStorage.getItem(savedCoursesKey);
+                    const savedCourses = localStorage.getItem(`saved_schedule_${semId}`);
                     if (savedCourses) {
                         const parsed = JSON.parse(savedCourses);
-                        parsed.forEach(c => {
-                            const full = availableCourses.find(ac => ac.code === c.code) || c;
-                            selectedCourses.set(full.code, { ...full, palette: c.palette || getNextPalette() });
-                        });
+                        if (Array.isArray(parsed)) {
+                            parsed.forEach(c => {
+                                if (!c || !c.code) return;
+                                const full = availableCourses.find(ac => ac.code === c.code) || c;
+                                selectedCourses.set(full.code, { ...full, palette: c.palette || getNextPalette() });
+                            });
+                        }
                     }
 
-                    const savedEvents = localStorage.getItem(savedEventsKey);
+                    const savedEvents = localStorage.getItem(`saved_events_${semId}`);
                     if (savedEvents) {
-                        customEvents = JSON.parse(savedEvents);
+                        const parsedEvents = JSON.parse(savedEvents);
+                        if (Array.isArray(parsedEvents)) customEvents = parsedEvents;
                     }
                 } catch (e) {
                     console.warn('Failed to load saved state for semester', e);
@@ -311,7 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (newSemId === currentSemId) return;
         persistCurrentState();
         initSemester(newSemId);
-        showToast(`Loaded ${SEMESTER_DATA[newSemId]?.label || newSemId}`, 'success', 2200);
+        showToast(`Loaded ${SEMESTER_DATA[newSemId]?.label || newSemId}`, 'success', 2000);
     }
 
     function persistCurrentState() {
@@ -334,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         courseCount.textContent = `(${metrics.courseCount})`;
         creditSummaryBar.innerHTML = `
-            <span class="credit-counter"><strong>${metrics.totalCredits.toFixed(1)}</strong> Credits</span>
+            <span class="credit-counter"><strong>${metrics.totalCredits.toFixed(1)}</strong> Cr</span>
             <span class="credit-status-pill ${escapeHtml(metrics.loadBadgeClass)}">${escapeHtml(metrics.loadStatus)}</span>
         `;
     }
@@ -352,6 +367,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (query.length < 2 && activeDept === 'all' && activeLevel === 'all' && activeTime === 'all' && activeSpecial === 'all') {
                 searchResults.classList.add('hidden');
+                currentDropdownCourses = [];
+                keyboardIndex = -1;
+                clearGhostPreview();
                 return;
             }
 
@@ -388,26 +406,31 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             renderDropdown(filtered.slice(0, 25));
-        }, 80);
+        }, 70);
     }
 
     function renderDropdown(courses) {
         searchResults.innerHTML = '';
+        currentDropdownCourses = courses;
+        keyboardIndex = -1;
+        clearGhostPreview();
+
         if (courses.length === 0) {
-            searchResults.innerHTML = `<div class="empty-state">No matching courses found in ${escapeHtml(SEMESTER_DATA[currentSemId]?.label || 'semester')}</div>`;
+            searchResults.innerHTML = `<div class="empty-state">No matching courses in ${escapeHtml(SEMESTER_DATA[currentSemId]?.label || 'semester')}</div>`;
             searchResults.classList.remove('hidden');
             return;
         }
 
-        courses.forEach(c => {
+        courses.forEach((c, idx) => {
             const item = document.createElement('div');
             item.className = 'dropdown-item';
             item.setAttribute('role', 'option');
+            item.dataset.idx = String(idx);
 
             const isAlreadySelected = selectedCourses.has(c.code);
-            const slotPreview = c.slots.length > 0 
-                ? c.slots.map(s => s.slot_code).filter((v, i, a) => a.indexOf(v) === i).join(', ') 
-                : 'No slots';
+            const slotPreview = c.slots.length > 0
+                ? c.slots.map(s => s.slot_code).filter((v, i, a) => a.indexOf(v) === i).join(', ')
+                : 'TBA';
 
             item.innerHTML = `
                 <div class="dd-left">
@@ -416,29 +439,58 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="dd-ltpc">${escapeHtml(c.ltpc || (c.credits + ' Cr'))}</span>
                     </div>
                     <div class="dd-name">${escapeHtml(c.name)}</div>
-                    <div class="dd-meta">👨‍🏫 ${escapeHtml(c.instructor || 'TBA')}</div>
+                    <div class="dd-meta">${escapeHtml(c.instructor || 'TBA')}</div>
                 </div>
                 <div class="dd-right">
-                    <span class="dd-slots-preview">Slots: ${escapeHtml(slotPreview)}</span>
-                    <button class="dd-add-btn">${isAlreadySelected ? '✓ Selected' : '+ Add'}</button>
+                    <span class="dd-slots-preview">${escapeHtml(slotPreview)}</span>
+                    <button class="dd-add-btn" type="button">${isAlreadySelected ? 'Added' : '+ Add'}</button>
                 </div>
             `;
 
-            item.addEventListener('click', () => {
-                if (!isAlreadySelected) {
-                    addCourse(c);
-                    searchInput.value = '';
-                    if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
-                    searchResults.classList.add('hidden');
-                } else {
-                    showToast(`${c.code} is already in your schedule`, 'info', 1800);
-                }
+            item.addEventListener('mouseenter', () => {
+                setKeyboardHighlight(idx, false);
+                if (!isAlreadySelected) showGhostPreview(c);
             });
+            item.addEventListener('mouseleave', () => clearGhostPreview());
+            item.addEventListener('click', () => selectDropdownCourse(c));
 
             searchResults.appendChild(item);
         });
 
         searchResults.classList.remove('hidden');
+    }
+
+    function selectDropdownCourse(c) {
+        clearGhostPreview();
+        if (!selectedCourses.has(c.code)) {
+            addCourse(c);
+            searchInput.value = '';
+            if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+            searchResults.classList.add('hidden');
+            currentDropdownCourses = [];
+            keyboardIndex = -1;
+        } else {
+            showToast(`${c.code} is already in your schedule`, 'info', 1800);
+        }
+    }
+
+    function setKeyboardHighlight(idx, scrollIntoView = true) {
+        const items = searchResults.querySelectorAll('.dropdown-item');
+        items.forEach(el => el.classList.remove('kb-active'));
+        keyboardIndex = idx;
+        if (idx >= 0 && idx < items.length) {
+            const activeEl = items[idx];
+            activeEl.classList.add('kb-active');
+            if (scrollIntoView) activeEl.scrollIntoView({ block: 'nearest' });
+            const course = currentDropdownCourses[idx];
+            if (course && !selectedCourses.has(course.code)) {
+                showGhostPreview(course);
+            } else {
+                clearGhostPreview();
+            }
+        } else {
+            clearGhostPreview();
+        }
     }
 
     // --- Course Selection Management ---
@@ -454,7 +506,8 @@ document.addEventListener('DOMContentLoaded', () => {
         persistCurrentState();
         renderSelectedCourses();
         renderTimetable();
-        showToast(`Added ${course.code}`, 'success', 1800);
+        if (!aiInsightsPanel.classList.contains('hidden')) renderAcademicInsights();
+        showToast(`Added ${course.code}`, 'success', 1600);
     }
 
     function removeCourse(code) {
@@ -463,7 +516,8 @@ document.addEventListener('DOMContentLoaded', () => {
             persistCurrentState();
             renderSelectedCourses();
             renderTimetable();
-            showToast(`Removed ${code}`, 'info', 1600);
+            if (!aiInsightsPanel.classList.contains('hidden')) renderAcademicInsights();
+            showToast(`Removed ${code}`, 'info', 1500);
         }
     }
 
@@ -471,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedList.innerHTML = '';
 
         if (selectedCourses.size === 0 && customEvents.length === 0) {
-            selectedList.innerHTML = `<p class="empty-state">No courses selected yet. Use the search box above or browse by department.</p>`;
+            selectedList.innerHTML = `<p class="empty-state">No courses selected yet. Search above or click an empty grid slot.</p>`;
             conflictPanel.classList.add('hidden');
             updateAcademicMetrics();
             return;
@@ -491,7 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <span class="sel-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</span>
                 </div>
-                <button class="remove-btn" title="Remove Course">×</button>
+                <button class="remove-btn" title="Remove Course" aria-label="Remove ${escapeHtml(c.code)}">×</button>
             `;
 
             item.querySelector('.remove-btn').addEventListener('click', (e) => {
@@ -518,7 +572,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     <span class="sel-name">${escapeHtml((evt.days || []).join(', '))} (${escapeHtml(evt.start)} – ${escapeHtml(evt.end)})</span>
                 </div>
-                <button class="remove-btn" title="Remove Activity">×</button>
+                <button class="remove-btn" title="Remove Activity" aria-label="Remove ${escapeHtml(evt.title)}">×</button>
             `;
 
             item.querySelector('.remove-btn').addEventListener('click', (e) => {
@@ -527,6 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 persistCurrentState();
                 renderSelectedCourses();
                 renderTimetable();
+                if (!aiInsightsPanel.classList.contains('hidden')) renderAcademicInsights();
                 showToast(`Removed ${evt.title}`, 'info');
             });
 
@@ -555,9 +610,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             item.innerHTML = `
                 <div>
-                    🚨 <strong>${escapeHtml(c.course1)}</strong> overlaps with <strong>${escapeHtml(c.course2)}</strong> on <strong>${escapeHtml(c.day)}</strong> (${escapeHtml(c.time1)})
+                    <strong>${escapeHtml(c.course1)}</strong> overlaps with <strong>${escapeHtml(c.course2)}</strong> on <strong>${escapeHtml(c.day)}</strong> (${escapeHtml(c.time1)})
                 </div>
-                <button class="conflict-resolve-btn" data-c1="${escapeHtml(c.course1)}" data-c2="${escapeHtml(c.course2)}">⚡ Resolve</button>
+                <button class="conflict-resolve-btn" data-c1="${escapeHtml(c.course1)}" data-c2="${escapeHtml(c.course2)}">Resolve</button>
             `;
 
             item.querySelector('.conflict-resolve-btn').addEventListener('click', () => {
@@ -577,11 +632,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const buildResolverSection = (code, res) => {
             const div = document.createElement('div');
             div.style.marginBottom = '18px';
-            div.innerHTML = `<h4 style="font-size:0.95rem;margin-bottom:6px;">Options for ${escapeHtml(code)}</h4>`;
+            div.innerHTML = `<h4 style="font-size:0.9rem;margin-bottom:6px;">Options for ${escapeHtml(code)}</h4>`;
 
             if (res.sections.length > 0) {
                 const secGroup = document.createElement('div');
-                secGroup.innerHTML = `<p style="font-size:0.78rem;color:var(--text-secondary);margin:6px 0;">Clash-Free Alternate Sections:</p>`;
+                secGroup.innerHTML = `<p style="font-size:0.76rem;color:var(--text-secondary);margin:6px 0;">Clash-Free Alternate Sections:</p>`;
                 res.sections.forEach(s => {
                     const row = document.createElement('div');
                     row.className = 'slot-course-item';
@@ -591,7 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <strong>${escapeHtml(s.code)}</strong> (${escapeHtml(s.name)})
                             <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(s.slots.map(sl => sl.day + ' ' + sl.start).join(', '))}</div>
                         </div>
-                        <button class="glass-button primary" style="padding:4px 10px;font-size:0.75rem;">Swap Section</button>
+                        <button class="ui-button primary btn-sm">Swap Section</button>
                     `;
                     row.querySelector('button').onclick = () => {
                         selectedCourses.delete(code);
@@ -600,7 +655,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         renderSelectedCourses();
                         renderTimetable();
                         resolverModal.classList.add('hidden');
-                        showToast(`Swapped to ${s.code}! Conflict resolved.`, 'success');
+                        showToast(`Swapped to ${s.code}`, 'success');
                     };
                     secGroup.appendChild(row);
                 });
@@ -609,7 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (res.alternatives.length > 0) {
                 const altGroup = document.createElement('div');
-                altGroup.innerHTML = `<p style="font-size:0.78rem;color:var(--text-secondary);margin:6px 0;">Clash-Free Electives in ${escapeHtml(selectedCourses.get(code)?.dept || 'Department')}:</p>`;
+                altGroup.innerHTML = `<p style="font-size:0.76rem;color:var(--text-secondary);margin:6px 0;">Clash-Free Electives in ${escapeHtml(selectedCourses.get(code)?.dept || 'Department')}:</p>`;
                 res.alternatives.forEach(alt => {
                     const row = document.createElement('div');
                     row.className = 'slot-course-item';
@@ -619,7 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <strong>${escapeHtml(alt.code)}</strong>: ${escapeHtml(alt.name)} (${escapeHtml(alt.credits)} Cr)
                             <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(alt.slots.map(sl => sl.day + ' ' + sl.start).join(', '))}</div>
                         </div>
-                        <button class="glass-button secondary" style="padding:4px 10px;font-size:0.75rem;">Swap Course</button>
+                        <button class="ui-button secondary btn-sm">Swap Course</button>
                     `;
                     row.querySelector('button').onclick = () => {
                         selectedCourses.delete(code);
@@ -636,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const removeBtn = document.createElement('button');
-            removeBtn.className = 'glass-button danger';
+            removeBtn.className = 'ui-button danger btn-sm';
             removeBtn.style.marginTop = '8px';
             removeBtn.textContent = `Drop ${code} from Schedule`;
             removeBtn.onclick = () => {
@@ -655,62 +710,163 @@ document.addEventListener('DOMContentLoaded', () => {
         resolverModal.classList.remove('hidden');
     }
 
-    // --- Timetable Grid Construction & Rendering ---
-    function initGridSkeleton() {
-        timetableGrid.innerHTML = '';
-
+    // --- Proportional Timetable Geometry & Rendering ---
+    function getActiveTimeSlots() {
         const hasEvening = Array.from(selectedCourses.values()).some(c =>
-            c.slots.some(s => s.start >= '18:00')
-        ) || customEvents.some(e => e.start >= '18:00');
+            c.slots.some(s => s.start >= '18:00' || s.end > '18:20')
+        ) || customEvents.some(e => e.start >= '18:00' || e.end > '18:20');
 
         const hasEarly = customEvents.some(e => e.start < '08:30');
-        const EARLY_SLOT = { label: '07:00 – 08:15', start: '07:00', end: '08:15', isEarly: true };
 
-        let activeTimeSlots = [...STANDARD_TIME_SLOTS];
-        if (hasEarly) activeTimeSlots = [EARLY_SLOT, ...activeTimeSlots];
-        if (hasEvening) activeTimeSlots = [...activeTimeSlots, EVENING_SLOT];
+        let slots = [...STANDARD_TIME_SLOTS];
+        if (hasEarly) slots = [EARLY_SLOT, ...slots];
+        if (hasEvening) slots = [...slots, EVENING_SLOT];
+        return slots;
+    }
 
-        // Header Corner
-        const corner = document.createElement('div');
-        corner.className = 'grid-header corner';
-        corner.textContent = 'IST (UTC+5:30)';
-        timetableGrid.appendChild(corner);
-
-        // Header Days
-        DAYS.forEach(day => {
-            const h = document.createElement('div');
-            h.className = 'grid-header';
-            h.dataset.day = day;
-            h.textContent = day.toUpperCase();
-            timetableGrid.appendChild(h);
+    function computeSlotGeometry(activeSlots) {
+        let cursor = 0;
+        const bands = activeSlots.map(slot => {
+            const h = slot.isBreak ? BREAK_ROW_PX : SLOT_ROW_PX;
+            const band = {
+                startMin: timeToMinutes(slot.start),
+                endMin: timeToMinutes(slot.end),
+                top: cursor,
+                height: h,
+                isBreak: Boolean(slot.isBreak)
+            };
+            cursor += h;
+            return band;
         });
 
-        // Rows
-        activeTimeSlots.forEach((slot, rowIndex) => {
-            const timeLabel = document.createElement('div');
-            timeLabel.className = 'time-label';
+        function timeToY(timeStr, clampEnd = false) {
+            const mins = timeToMinutes(timeStr);
+            if (bands.length === 0) return 0;
+            if (mins <= bands[0].startMin) return bands[0].top;
 
-            if (slot.isBreak) {
-                timeLabel.innerHTML = `<span class="time-start">13:00</span><span class="time-end">14:00</span>`;
-                timetableGrid.appendChild(timeLabel);
+            for (let i = 0; i < bands.length; i++) {
+                const b = bands[i];
+                if (mins <= b.endMin) {
+                    const ratio = (mins - b.startMin) / Math.max(b.endMin - b.startMin, 1);
+                    return b.top + Math.max(0, Math.min(1, ratio)) * b.height;
+                }
+                if (i + 1 < bands.length && mins < bands[i + 1].startMin) {
+                    // Time falls in the 10-min gap between rows; snap cleanly to boundary
+                    return clampEnd ? (b.top + b.height) : bands[i + 1].top;
+                }
+            }
+            const last = bands[bands.length - 1];
+            return last.top + last.height;
+        }
 
-                const breakCell = document.createElement('div');
-                breakCell.className = 'break-cell';
-                breakCell.textContent = '☕ LUNCH BREAK (13:00 – 14:00)';
-                breakCell.style.gridColumn = '2 / span 5';
-                timetableGrid.appendChild(breakCell);
+        return { totalHeight: cursor, bands, timeToY };
+    }
+
+    function assignOverlapColumns(dayEntries) {
+        if (dayEntries.length === 0) return [];
+        const sorted = [...dayEntries].sort((a, b) =>
+            timeToMinutes(a.slot.start) - timeToMinutes(b.slot.start) ||
+            timeToMinutes(b.slot.end) - timeToMinutes(a.slot.end)
+        );
+
+        // Cluster overlapping intervals so non-overlapping slots stay full-width
+        const clusters = [];
+        let currentCluster = [];
+        let clusterEnd = -1;
+
+        sorted.forEach(entry => {
+            const s = timeToMinutes(entry.slot.start);
+            const e = timeToMinutes(entry.slot.end);
+            if (currentCluster.length === 0 || s < clusterEnd) {
+                currentCluster.push(entry);
+                clusterEnd = Math.max(clusterEnd, e);
             } else {
-                timeLabel.innerHTML = `
-                    <span class="time-start">${slot.start}</span>
-                    <span class="time-end">${slot.end}</span>
-                `;
-                timetableGrid.appendChild(timeLabel);
+                clusters.push(currentCluster);
+                currentCluster = [entry];
+                clusterEnd = e;
+            }
+        });
+        if (currentCluster.length > 0) clusters.push(currentCluster);
 
-                DAYS.forEach(day => {
+        const positioned = [];
+        clusters.forEach(cluster => {
+            const colEnds = [];
+            const assigned = cluster.map(entry => {
+                const s = timeToMinutes(entry.slot.start);
+                const e = timeToMinutes(entry.slot.end);
+                let col = colEnds.findIndex(endMin => endMin <= s);
+                if (col === -1) {
+                    col = colEnds.length;
+                    colEnds.push(e);
+                } else {
+                    colEnds[col] = e;
+                }
+                return { entry, col };
+            });
+            const totalCols = Math.max(colEnds.length, 1);
+            assigned.forEach(({ entry, col }) => {
+                positioned.push({ entry, col, totalCols });
+            });
+        });
+
+        return positioned;
+    }
+
+    function initGridSkeleton() {
+        timetableGrid.innerHTML = '';
+        const activeTimeSlots = getActiveTimeSlots();
+        activeGridGeometry = computeSlotGeometry(activeTimeSlots);
+
+        // Left Time Axis Column
+        const timeCol = document.createElement('div');
+        timeCol.className = 'time-axis-col';
+
+        const corner = document.createElement('div');
+        corner.className = 'grid-header corner';
+        corner.textContent = 'IST';
+        timeCol.appendChild(corner);
+
+        activeTimeSlots.forEach(slot => {
+            const timeLabel = document.createElement('div');
+            timeLabel.className = `time-label ${slot.isBreak ? 'is-break' : ''}`;
+            timeLabel.style.height = `${slot.isBreak ? BREAK_ROW_PX : SLOT_ROW_PX}px`;
+            timeLabel.innerHTML = `
+                <span class="time-start">${escapeHtml(slot.start)}</span>
+                <span class="time-end">${escapeHtml(slot.end)}</span>
+            `;
+            timeCol.appendChild(timeLabel);
+        });
+        timetableGrid.appendChild(timeCol);
+
+        // Day Columns
+        DAYS.forEach(day => {
+            const dayCol = document.createElement('div');
+            dayCol.className = 'day-col';
+            dayCol.dataset.day = day;
+
+            const header = document.createElement('div');
+            header.className = 'grid-header';
+            header.dataset.day = day;
+            header.textContent = day.slice(0, 3).toUpperCase();
+            dayCol.appendChild(header);
+
+            const slotsWrap = document.createElement('div');
+            slotsWrap.className = 'day-slots-wrap';
+            slotsWrap.style.height = `${activeGridGeometry.totalHeight}px`;
+
+            activeTimeSlots.forEach((slot, rowIndex) => {
+                if (slot.isBreak) {
+                    const breakBand = document.createElement('div');
+                    breakBand.className = 'break-slot-band';
+                    breakBand.style.height = `${BREAK_ROW_PX}px`;
+                    breakBand.textContent = day === 'Wednesday' ? 'LUNCH' : '';
+                    slotsWrap.appendChild(breakBand);
+                } else {
                     const cell = document.createElement('div');
                     cell.className = 'grid-cell';
+                    cell.style.height = `${SLOT_ROW_PX}px`;
                     cell.dataset.day = day;
-                    cell.dataset.slotIndex = rowIndex;
+                    cell.dataset.slotIndex = String(rowIndex);
                     cell.dataset.start = slot.start;
                     cell.dataset.end = slot.end;
 
@@ -723,9 +879,17 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     });
 
-                    timetableGrid.appendChild(cell);
-                });
-            }
+                    slotsWrap.appendChild(cell);
+                }
+            });
+
+            const eventsLayer = document.createElement('div');
+            eventsLayer.className = 'day-events-layer';
+            eventsLayer.dataset.day = day;
+            slotsWrap.appendChild(eventsLayer);
+
+            dayCol.appendChild(slotsWrap);
+            timetableGrid.appendChild(dayCol);
         });
     }
 
@@ -743,30 +907,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderTimetable() {
         initGridSkeleton();
+        if (!activeGridGeometry) return;
 
         const conflicts = AIUtils.detectConflicts(selectedCourses, customEvents);
-        const clashingCodes = new Set();
-        conflicts.forEach(c => {
-            clashingCodes.add(c.course1);
-            clashingCodes.add(c.course2);
-        });
-
-        const gridItemsByCell = {};
+        const byDay = {};
+        DAYS.forEach(d => { byDay[d] = []; });
 
         selectedCourses.forEach(c => {
             c.slots.forEach(s => {
-                const cell = findBestGridCell(s.day, s.start);
-                if (!cell) return;
-                const key = `${cell.dataset.day}-${cell.dataset.start}`;
-                if (!gridItemsByCell[key]) gridItemsByCell[key] = [];
-
-                // Check if this specific session has an active overlap
+                if (!byDay[s.day]) return;
                 const slotHasConflict = conflicts.some(conf =>
                     (conf.course1 === c.code && conf.day === s.day && conf.slot1?.start === s.start) ||
                     (conf.course2 === c.code && conf.day === s.day && conf.slot2?.start === s.start)
                 );
-
-                gridItemsByCell[key].push({
+                byDay[s.day].push({
                     item: c,
                     slot: s,
                     isCustom: false,
@@ -776,18 +930,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         customEvents.forEach(evt => {
-            evt.days.forEach(day => {
-                const cell = findBestGridCell(day, evt.start);
-                if (!cell) return;
-                const key = `${cell.dataset.day}-${cell.dataset.start}`;
-                if (!gridItemsByCell[key]) gridItemsByCell[key] = [];
-
+            (evt.days || []).forEach(day => {
+                if (!byDay[day]) return;
                 const evtHasConflict = conflicts.some(conf =>
                     (conf.course1 === evt.title && conf.day === day) ||
                     (conf.course2 === evt.title && conf.day === day)
                 );
-
-                gridItemsByCell[key].push({
+                byDay[day].push({
                     item: evt,
                     slot: { start: evt.start, end: evt.end, venue: 'Personal' },
                     isCustom: true,
@@ -796,70 +945,63 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        Object.keys(gridItemsByCell).forEach(key => {
-            const [day, startTime] = key.split('-');
-            const cell = document.querySelector(`.grid-cell[data-day="${day}"][data-start="${startTime}"]`);
-            if (!cell) return;
+        DAYS.forEach(day => {
+            const layer = timetableGrid.querySelector(`.day-events-layer[data-day="${day}"]`);
+            if (!layer) return;
 
-            const items = gridItemsByCell[key];
-            const count = items.length;
-
-            items.forEach((entry, idx) => {
-                const card = createCourseCard(entry, count, idx);
-                cell.appendChild(card);
+            const positioned = assignOverlapColumns(byDay[day]);
+            positioned.forEach(({ entry, col, totalCols }) => {
+                const card = createCourseCard(entry, totalCols, col);
+                layer.appendChild(card);
             });
         });
 
         applyMobileDayFilter(activeMobileDay);
     }
 
-    function findBestGridCell(day, time) {
-        const cells = Array.from(document.querySelectorAll(`.grid-cell[data-day="${day}"]`));
-        return cells.find(c => {
-            const start = c.dataset.start;
-            const end = c.dataset.end;
-            return AIUtils.compareTime(time, start) >= 0 && AIUtils.compareTime(time, end) < 0;
-        }) || cells[0];
-    }
-
-    function createCourseCard(entry, totalCount, index) {
+    function createCourseCard(entry, totalCols, colIndex) {
         const { item, slot, isCustom, hasClash } = entry;
         const card = document.createElement('div');
         card.className = `course-card ${isCustom ? 'custom-event' : ''} ${hasClash ? 'has-clash' : ''}`;
 
+        const topPx = activeGridGeometry.timeToY(slot.start, false) + 2;
+        const bottomPx = activeGridGeometry.timeToY(slot.end, true) - 2;
+        const heightPx = Math.max(bottomPx - topPx, 36);
+        card.style.top = `${topPx}px`;
+        card.style.height = `${heightPx}px`;
+
+        const isLightTheme = document.body.getAttribute('data-theme') === 'light';
+
         if (isCustom) {
             const baseColor = sanitizeColor(item.color);
-            const bgGrad = baseColor.includes('rgba') 
-                ? `linear-gradient(135deg, ${baseColor.replace('0.85', '0.24')}, ${baseColor.replace('0.85', '0.34')})`
-                : 'linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(67, 56, 202, 0.28))';
+            const bgGrad = baseColor.includes('rgba')
+                ? baseColor.replace('0.85', isLightTheme ? '0.16' : '0.24')
+                : (isLightTheme ? 'rgba(99, 102, 241, 0.14)' : 'rgba(99, 102, 241, 0.24)');
             card.style.background = bgGrad;
             card.style.borderColor = baseColor.includes('rgba') ? baseColor.replace('0.85', '0.55') : baseColor;
-            card.style.color = '#ffffff';
+            card.style.color = isLightTheme ? '#1e1b4b' : '#ffffff';
         } else {
             const p = item.palette || getNextPalette();
-            card.style.background = p.bg;
-            card.style.borderColor = p.border;
-            card.style.color = p.text;
+            card.style.background = isLightTheme ? (p.lightBg || p.bg) : p.bg;
+            card.style.borderColor = isLightTheme ? (p.lightBorder || p.border) : p.border;
+            card.style.color = isLightTheme ? (p.lightText || '#0f172a') : p.text;
         }
 
-        if (totalCount > 1) {
-            const widthPct = 100 / totalCount;
-            const leftPct = widthPct * index;
+        if (totalCols > 1) {
+            const widthPct = 100 / totalCols;
+            const leftPct = widthPct * colIndex;
             card.style.width = `calc(${widthPct}% - 4px)`;
             card.style.left = `calc(${leftPct}% + 2px)`;
         } else {
-            card.style.width = 'calc(100% - 4px)';
-            card.style.left = '2px';
+            card.style.width = 'calc(100% - 6px)';
+            card.style.left = '3px';
         }
 
-        // Micro-delay stagger animation
-        card.style.animationDelay = `${(index * 0.04)}s`;
-
         const typeBadge = isCustom
-            ? '<span class="card-badge" style="background:rgba(99,102,241,0.4);">EVENT</span>'
-            : (hasClash ? '<span class="clash-badge">⚠️ CLASH</span>'
-               : (slot.type === 'lab' ? '<span class="card-badge" style="background:rgba(217,119,6,0.4);color:#fef3c7;">LAB</span>'
-               : slot.type === 'tutorial' ? '<span class="card-badge" style="background:rgba(5,150,105,0.4);color:#d1fae5;">TUT</span>' : ''));
+            ? '<span class="card-badge" style="background:rgba(99,102,241,0.22);">EVENT</span>'
+            : (hasClash ? '<span class="clash-badge">CLASH</span>'
+               : (slot.type === 'lab' ? '<span class="card-badge" style="background:rgba(217,119,6,0.25);">LAB</span>'
+               : slot.type === 'tutorial' ? '<span class="card-badge" style="background:rgba(5,150,105,0.25);">TUT</span>' : ''));
 
         card.innerHTML = `
             <div class="card-top">
@@ -868,7 +1010,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="card-title">${escapeHtml(item.name || '')}</div>
             <div class="card-bottom">
-                <span class="card-venue" title="${escapeHtml(slot.venue || 'TBA')}">📍 ${escapeHtml(slot.venue || 'TBA')}</span>
+                <span class="card-venue" title="${escapeHtml(slot.venue || 'TBA')}">${escapeHtml(slot.venue || 'TBA')}</span>
                 <span>${escapeHtml(slot.start)}</span>
             </div>
         `;
@@ -890,6 +1032,57 @@ document.addEventListener('DOMContentLoaded', () => {
         return card;
     }
 
+    // --- Hover Ghost Preview on Weekly Grid ---
+    function clearGhostPreview() {
+        timetableGrid.querySelectorAll('.course-card.ghost-preview').forEach(el => el.remove());
+    }
+
+    function showGhostPreview(course) {
+        clearGhostPreview();
+        if (!activeGridGeometry || !course || !Array.isArray(course.slots) || course.slots.length === 0) return;
+
+        course.slots.forEach(s => {
+            const layer = timetableGrid.querySelector(`.day-events-layer[data-day="${s.day}"]`);
+            if (!layer) return;
+
+            let clashes = false;
+            selectedCourses.forEach(sel => {
+                sel.slots.forEach(s2 => {
+                    if (s2.day === s.day && AIUtils.timesOverlap(s.start, s.end, s2.start, s2.end)) {
+                        clashes = true;
+                    }
+                });
+            });
+            customEvents.forEach(evt => {
+                if ((evt.days || []).includes(s.day) && AIUtils.timesOverlap(s.start, s.end, evt.start, evt.end)) {
+                    clashes = true;
+                }
+            });
+
+            const ghost = document.createElement('div');
+            ghost.className = `course-card ghost-preview ${clashes ? 'ghost-clash' : 'ghost-ok'}`;
+            const topPx = activeGridGeometry.timeToY(s.start, false) + 2;
+            const bottomPx = activeGridGeometry.timeToY(s.end, true) - 2;
+            ghost.style.top = `${topPx}px`;
+            ghost.style.height = `${Math.max(bottomPx - topPx, 36)}px`;
+            ghost.style.width = 'calc(100% - 6px)';
+            ghost.style.left = '3px';
+
+            ghost.innerHTML = `
+                <div class="card-top">
+                    <span class="card-code">${escapeHtml(course.code)}</span>
+                    <span class="${clashes ? 'clash-badge' : 'card-badge'}">${clashes ? 'CLASH' : 'PREVIEW'}</span>
+                </div>
+                <div class="card-title">${escapeHtml(course.name)}</div>
+                <div class="card-bottom">
+                    <span class="card-venue">${escapeHtml(s.venue || 'TBA')}</span>
+                    <span>${escapeHtml(s.start)}</span>
+                </div>
+            `;
+            layer.appendChild(ghost);
+        });
+    }
+
     // --- Mobile Day Filtering ---
     function applyMobileDayFilter(day) {
         activeMobileDay = day;
@@ -898,22 +1091,21 @@ document.addEventListener('DOMContentLoaded', () => {
             tab.classList.toggle('active', tab.dataset.day === day);
         });
 
-        document.querySelectorAll('.grid-header, .grid-cell').forEach(el => el.classList.remove('active-day-col'));
+        timetableGrid.querySelectorAll('.day-col').forEach(el => el.classList.remove('active-day-col'));
 
         if (day === 'all') {
             timetableGrid.classList.remove('single-day-mode');
         } else {
             timetableGrid.classList.add('single-day-mode');
-            document.querySelectorAll(`.grid-header[data-day="${day}"], .grid-cell[data-day="${day}"]`).forEach(el => {
-                el.classList.add('active-day-col');
-            });
+            const activeCol = timetableGrid.querySelector(`.day-col[data-day="${day}"]`);
+            if (activeCol) activeCol.classList.add('active-day-col');
         }
     }
 
     // --- Interactive Slot Explorer ---
     function openSlotExplorer(day, start, end, slotCode) {
         activeSlotExplorerData = { day, start, end, slotCode };
-        explorerTitle.textContent = `Courses in Slot ${slotCode || ''}`;
+        explorerTitle.textContent = slotCode ? `Slot ${slotCode}` : 'Available Courses';
         explorerSubtitle.textContent = `${day} ${start} – ${end}`;
 
         renderSlotCourses();
@@ -928,7 +1120,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (filterText) {
             filterText = filterText.toLowerCase();
-            available = available.filter(c => 
+            available = available.filter(c =>
                 c.code.toLowerCase().includes(filterText) ||
                 c.name.toLowerCase().includes(filterText) ||
                 c.dept.toLowerCase().includes(filterText)
@@ -937,7 +1129,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         slotCoursesList.innerHTML = '';
         if (available.length === 0) {
-            slotCoursesList.innerHTML = `<p class="empty-state">No courses offered in this slot match your current filters.</p>`;
+            slotCoursesList.innerHTML = `<p class="empty-state">No clash-free courses match this slot.</p>`;
             return;
         }
 
@@ -948,13 +1140,16 @@ document.addEventListener('DOMContentLoaded', () => {
             row.innerHTML = `
                 <div>
                     <strong>${escapeHtml(c.code)}</strong> (${escapeHtml(c.credits)} Cr)
-                    <div style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(c.name)}</div>
-                    <div style="font-size:0.72rem;color:var(--text-muted);">👨‍🏫 ${escapeHtml(c.instructor || 'TBA')} • 📍 ${escapeHtml(c.slots.find(s => s.day === day)?.venue || 'TBA')}</div>
+                    <div style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(c.name)}</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml(c.instructor || 'TBA')} • ${escapeHtml(c.slots.find(s => s.day === day)?.venue || 'TBA')}</div>
                 </div>
-                <button class="glass-button primary" style="padding:5px 11px;font-size:0.75rem;">+ Add</button>
+                <button class="ui-button primary btn-sm" type="button">+ Add</button>
             `;
 
+            row.addEventListener('mouseenter', () => showGhostPreview(c));
+            row.addEventListener('mouseleave', () => clearGhostPreview());
             row.querySelector('button').addEventListener('click', () => {
+                clearGhostPreview();
                 addCourse(c);
                 renderSlotCourses(slotSearchInput.value);
             });
@@ -989,25 +1184,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const safeCoursePlanUrl = getSafeHttpUrl(c.course_plan);
         const coursePlanHtml = c.course_plan
             ? (safeCoursePlanUrl
-                ? `<div class="meta-row"><span class="label">Course Plan</span><span class="val"><a href="${escapeHtml(safeCoursePlanUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">View Syllabus ↗</a></span></div>`
+                ? `<div class="meta-row"><span class="label">Course Plan</span><span class="val"><a href="${escapeHtml(safeCoursePlanUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Open Syllabus ↗</a></span></div>`
                 : `<div class="meta-row"><span class="label">Course Plan</span><span class="val">${escapeHtml(c.course_plan)}</span></div>`)
             : '';
 
         body.innerHTML = `
             <div class="meta-row"><span class="label">Structure (L-T-P-C)</span><span class="val">${escapeHtml(c.ltpc || '-')} (${escapeHtml(c.credits)} Credits)</span></div>
-            <div class="meta-row"><span class="label">Instructor & Tutors</span><span class="val">${escapeHtml(c.instructor || 'TBA')}</span></div>
+            <div class="meta-row"><span class="label">Instructors</span><span class="val">${escapeHtml(c.instructor || 'TBA')}</span></div>
             <div class="meta-row"><span class="label">Level</span><span class="val">${escapeHtml(c.level)}</span></div>
             ${c.prereq ? `<div class="meta-row"><span class="label">Prerequisites</span><span class="val">${escapeHtml(c.prereq)}</span></div>` : ''}
-            ${c.minor ? `<div class="meta-row"><span class="label">Minor Eligibility</span><span class="val">${escapeHtml(c.minor)}</span></div>` : ''}
-            ${c.hss_bs ? `<div class="meta-row"><span class="label">Elective Classification</span><span class="val">${escapeHtml(c.hss_bs)}</span></div>` : ''}
+            ${c.minor ? `<div class="meta-row"><span class="label">Minor</span><span class="val">${escapeHtml(c.minor)}</span></div>` : ''}
+            ${c.hss_bs ? `<div class="meta-row"><span class="label">Classification</span><span class="val">${escapeHtml(c.hss_bs)}</span></div>` : ''}
             ${c.remarks ? `<div class="meta-row"><span class="label">Remarks</span><span class="val">${escapeHtml(c.remarks)}</span></div>` : ''}
             ${coursePlanHtml}
 
-            <div style="margin-top:10px;">
-                <span class="label" style="display:block;margin-bottom:6px;">Scheduled Sessions:</span>
-                <table style="width:100%;border-collapse:collapse;font-size:0.78rem;background:rgba(0,0,0,0.25);border-radius:8px;overflow:hidden;">
+            <div style="margin-top:8px;">
+                <span class="label" style="display:block;margin-bottom:6px;font-size:0.75rem;color:var(--text-muted);font-weight:600;">Scheduled Sessions</span>
+                <table style="width:100%;border-collapse:collapse;font-size:0.76rem;background:var(--surface-elevated);border-radius:8px;overflow:hidden;">
                     <thead>
-                        <tr style="background:rgba(255,255,255,0.05);text-align:left;">
+                        <tr style="border-bottom:1px solid var(--border-subtle);text-align:left;color:var(--text-muted);">
                             <th style="padding:6px 8px;">Day</th>
                             <th style="padding:6px 8px;">Time</th>
                             <th style="padding:6px 8px;">Type</th>
@@ -1046,7 +1241,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const start = document.getElementById('event-start').value;
             const end = document.getElementById('event-end').value;
             const colorEl = document.getElementById('event-color');
-            const color = colorEl ? colorEl.value : 'rgba(162, 155, 254, 0.85)';
+            const color = sanitizeColor(colorEl ? colorEl.value : '');
 
             if (daysChecked.length === 0) {
                 showToast('Please select at least one day.', 'warning');
@@ -1062,25 +1257,19 @@ document.addEventListener('DOMContentLoaded', () => {
             persistCurrentState();
             renderSelectedCourses();
             renderTimetable();
+            if (!aiInsightsPanel.classList.contains('hidden')) renderAcademicInsights();
 
             customEventModal.classList.add('hidden');
             customEventForm.reset();
-            showToast(`Added activity "${title}"`, 'success');
+            showToast(`Added "${title}"`, 'success');
         });
     }
 
-    // --- Academic Insights Panel ---
+    // --- Workload & Gaps Panel ---
     if (optimizeBtn) {
         optimizeBtn.addEventListener('click', () => {
             renderAcademicInsights();
             aiInsightsPanel.classList.toggle('hidden');
-            if (!aiInsightsPanel.classList.contains('hidden')) {
-                if (window.lenis) {
-                    window.lenis.scrollTo(aiInsightsPanel, { offset: -24, duration: 1.2 });
-                } else {
-                    aiInsightsPanel.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
         });
     }
 
@@ -1103,7 +1292,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const maxDayHrs = Math.max(...dayEntries.map(([_, d]) => d.hours), 1);
         const barsHtml = dayEntries.map(([day, data]) => {
             const pct = Math.round((data.hours / maxDayHrs) * 100);
-            const barColor = data.hours === 0 ? 'rgba(255,255,255,0.1)' : data.hours <= 3 ? '#10b981' : data.hours <= 5 ? '#3b82f6' : '#ef4444';
+            const barColor = data.hours === 0 ? 'var(--border-strong)' : data.hours <= 3 ? '#10b981' : data.hours <= 5 ? '#3b82f6' : '#ef4444';
             return `
                 <div class="day-bar-col">
                     <span class="day-bar-val">${escapeHtml(data.hours)}h</span>
@@ -1116,36 +1305,36 @@ document.addEventListener('DOMContentLoaded', () => {
         insightsContent.innerHTML = `
             <div class="insights-grid">
                 <div class="insight-metric-card">
-                    <h4>Credit Registration</h4>
-                    <div class="insight-big-val">${metrics.totalCredits.toFixed(1)} <span style="font-size:0.9rem;color:var(--text-muted);">Credits</span></div>
+                    <h4>Credits</h4>
+                    <div class="insight-big-val">${metrics.totalCredits.toFixed(1)} <span style="font-size:0.82rem;color:var(--text-muted);">Cr</span></div>
                     <div class="insight-sub-val">${escapeHtml(metrics.loadAdvice)}</div>
                 </div>
 
                 <div class="insight-metric-card">
-                    <h4>Weekly Contact Hours</h4>
-                    <div class="insight-big-val">${escapeHtml(metrics.weeklyContactHours)} <span style="font-size:0.9rem;color:var(--text-muted);">Hrs/Week</span></div>
-                    <div class="insight-sub-val">Lectures: ${escapeHtml(metrics.totalLectureHrs)}h • Tutorials: ${escapeHtml(metrics.totalTutorialHrs)}h • Labs: ${escapeHtml(metrics.totalLabHrs)}h</div>
+                    <h4>Contact Hours</h4>
+                    <div class="insight-big-val">${escapeHtml(metrics.weeklyContactHours)} <span style="font-size:0.82rem;color:var(--text-muted);">hrs/wk</span></div>
+                    <div class="insight-sub-val">L: ${escapeHtml(metrics.totalLectureHrs)}h • T: ${escapeHtml(metrics.totalTutorialHrs)}h • P: ${escapeHtml(metrics.totalLabHrs)}h</div>
                 </div>
 
                 <div class="insight-metric-card">
-                    <h4>Free Windows</h4>
-                    <div class="insight-big-val">${freeWindows.length} <span style="font-size:0.9rem;color:var(--text-muted);">Half-Days</span></div>
-                    <div class="insight-sub-val">${escapeHtml(freeWindows.map(f => f.day + ' (' + f.period + ')').join(', ')) || 'No completely free half-days'}</div>
+                    <h4>Free Half-Days</h4>
+                    <div class="insight-big-val">${freeWindows.length}</div>
+                    <div class="insight-sub-val">${escapeHtml(freeWindows.map(f => f.day.slice(0, 3) + ' ' + f.period).join(', ')) || 'No completely free half-days'}</div>
                 </div>
 
                 <div class="insight-metric-card" style="grid-column: 1 / -1;">
-                    <h4>Daily Classroom Distribution</h4>
+                    <h4>Daily Load</h4>
                     <div class="day-chart">${barsHtml}</div>
                 </div>
 
                 ${studyBlocks.length > 0 ? `
                 <div class="insight-metric-card" style="grid-column: 1 / -1;">
-                    <h4>📖 Deep Work & Focus Windows</h4>
+                    <h4>Open Gaps (>= 45m)</h4>
                     <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
                         ${studyBlocks.slice(0, 5).map(b => `
-                            <div style="background:rgba(0,0,0,0.25);padding:9px 12px;border-radius:8px;font-size:0.82rem;">
-                                <strong>${escapeHtml(b.day)} @ ${escapeHtml(b.start)} – ${escapeHtml(b.end)} (${escapeHtml(b.durationStr)})</strong>
-                                <span style="display:block;color:var(--text-secondary);margin-top:2px;">${escapeHtml(b.note)} (Between ${escapeHtml(b.afterCourse)} and ${escapeHtml(b.beforeCourse)})</span>
+                            <div style="background:var(--surface-card);border:1px solid var(--border-subtle);padding:8px 10px;border-radius:8px;font-size:0.78rem;">
+                                <strong>${escapeHtml(b.day)} ${escapeHtml(b.start)}–${escapeHtml(b.end)} (${escapeHtml(b.durationStr)})</strong>
+                                <span style="display:block;color:var(--text-secondary);margin-top:2px;">Between ${escapeHtml(b.afterCourse)} and ${escapeHtml(b.beforeCourse)}</span>
                             </div>
                         `).join('')}
                     </div>
@@ -1154,8 +1343,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 ${fatigueAlerts.length > 0 ? `
                 <div class="insight-metric-card" style="grid-column: 1 / -1;border-color:rgba(239,68,68,0.35);">
-                    <h4 style="color:#f87171;">⚠️ Back-to-Back Class Fatigue</h4>
-                    <ul style="padding-left:18px;font-size:0.82rem;color:var(--text-secondary);margin-top:6px;">
+                    <h4 style="color:#f87171;">Consecutive Class Stretches</h4>
+                    <ul style="padding-left:18px;font-size:0.78rem;color:var(--text-secondary);margin-top:6px;">
                         ${fatigueAlerts.map(a => `<li>${escapeHtml(a.message)}</li>`).join('')}
                     </ul>
                 </div>
@@ -1183,14 +1372,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (action === 'calendar') exportCalendar();
             if (action === 'share') handleShareLink();
             if (action === 'qr') handleQRCode();
-            if (action === 'save-draft') openDraftsModal();
-            if (action === 'view-drafts') openDraftsModal();
+            if (action === 'save-draft' || action === 'view-drafts') openDraftsModal();
         });
     });
 
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.search-container')) {
             searchResults.classList.add('hidden');
+            clearGhostPreview();
         }
         if (!e.target.closest('.export-controls') && exportMenu) {
             exportMenu.classList.add('hidden');
@@ -1199,24 +1388,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function exportImage(format) {
         if (selectedCourses.size === 0 && customEvents.length === 0) {
-            showToast('Add some courses before exporting.', 'warning');
+            showToast('Add courses before exporting.', 'warning');
+            return;
+        }
+        if (typeof html2canvas === 'undefined') {
+            showToast('Export library still loading; try again in a moment.', 'warning');
             return;
         }
 
         const brandingBar = document.getElementById('export-branding-bar');
         if (brandingBar) brandingBar.classList.remove('hidden');
 
-        showToast('Rendering high-resolution schedule...', 'info', 2000);
+        showToast('Rendering PNG...', 'info', 2000);
 
         const origBg = captureArea.style.background;
         const origWidth = captureArea.style.width;
 
         if (format === 'desktop') {
             captureArea.style.width = '1280px';
-            captureArea.style.background = '#090a0f';
+            captureArea.style.background = '#0b0f17';
         } else if (format === 'mobile') {
             captureArea.style.width = '720px';
-            captureArea.style.background = '#090a0f';
+            captureArea.style.background = '#0b0f17';
         } else if (format === 'paper') {
             captureArea.style.width = '1200px';
             captureArea.style.background = '#ffffff';
@@ -1226,7 +1419,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             html2canvas(captureArea, {
                 scale: 2.5,
-                backgroundColor: format === 'paper' ? '#ffffff' : '#090a0f',
+                backgroundColor: format === 'paper' ? '#ffffff' : '#0b0f17',
                 useCORS: true
             }).then(canvas => {
                 const link = document.createElement('a');
@@ -1238,7 +1431,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 captureArea.style.width = origWidth;
                 captureArea.classList.remove('export-paper-mode');
                 if (brandingBar) brandingBar.classList.add('hidden');
-                showToast('Image exported successfully!', 'success');
+                showToast('Image exported.', 'success');
             }).catch(err => {
                 console.error('Export error', err);
                 captureArea.style.background = origBg;
@@ -1247,7 +1440,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (brandingBar) brandingBar.classList.add('hidden');
                 showToast('Export failed. Try Ctrl+P print.', 'error');
             });
-        }, 300);
+        }, 250);
     }
 
     function exportCalendar() {
@@ -1308,7 +1501,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const uid = `iitgn-${currentSemId}-${c.code}-${s.day}-${s.start}@slotsync.local`;
                 const summary = escapeICS(`${c.code}: ${c.name}`);
                 const location = escapeICS(s.venue || 'IITGN Campus');
-                const description = escapeICS(`Course: ${c.name}\\nInstructor: ${c.instructor || 'TBA'}\\nCredits: ${c.credits} (LTP: ${c.ltpc || '-'})\\nSession: ${(s.type || 'Lecture').toUpperCase()}`);
+                const description = escapeICS(`Course: ${c.name}\nInstructor: ${c.instructor || 'TBA'}\nCredits: ${c.credits} (LTP: ${c.ltpc || '-'})\nSession: ${(s.type || 'Lecture').toUpperCase()}`);
 
                 icsRows.push("BEGIN:VEVENT");
                 icsRows.push(`UID:${uid}`);
@@ -1331,7 +1524,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         customEvents.forEach((evt) => {
-            evt.days.forEach(day => {
+            (evt.days || []).forEach(day => {
                 const dayOffset = (dayMap[day] || 1) - 1;
                 const eventDate = new Date(refDate);
                 eventDate.setDate(refDate.getDate() + dayOffset);
@@ -1361,7 +1554,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
 
-        showToast('📅 iCalendar exported with IST timezone & class alarms!', 'success');
+        showToast('iCalendar (.ics) exported.', 'success');
     }
 
     function handleShareLink() {
@@ -1372,7 +1565,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(url.href)
-                .then(() => showToast('🔗 Shareable timetable link copied to clipboard!', 'success'))
+                .then(() => showToast('Share link copied to clipboard.', 'success'))
                 .catch(() => prompt('Copy this timetable link:', url.href));
         } else {
             prompt('Copy this timetable link:', url.href);
@@ -1388,11 +1581,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const modal = document.createElement('div');
         modal.className = 'modal-backdrop';
         modal.innerHTML = `
-            <div class="modal-card" style="text-align:center;">
+            <div class="modal-card surface-card" style="text-align:center;max-width:360px;">
                 <h3>Scan Schedule QR Code</h3>
                 <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:4px;">Scan with your camera to open this schedule on mobile</p>
-                <div id="qrcode-box" style="margin:16px auto;display:inline-block;background:white;padding:12px;border-radius:12px;"></div>
-                <div><button class="glass-button primary" id="close-qr-btn">Done</button></div>
+                <div id="qrcode-box" style="margin:16px auto;display:inline-block;background:white;padding:12px;border-radius:10px;"></div>
+                <div><button class="ui-button primary" id="close-qr-btn">Done</button></div>
             </div>
         `;
         document.body.appendChild(modal);
@@ -1427,7 +1620,7 @@ document.addEventListener('DOMContentLoaded', () => {
         draftsList.innerHTML = '';
 
         if (drafts.length === 0) {
-            draftsList.innerHTML = '<div class="empty-drafts-notice">No saved schedule drafts yet. Save your current plan below to preserve multiple versions.</div>';
+            draftsList.innerHTML = '<div class="empty-drafts-notice">No saved drafts yet. Save your current schedule above to compare options.</div>';
             return;
         }
 
@@ -1436,11 +1629,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.className = 'draft-card';
 
-            const courseCount = Array.isArray(d.courses) ? d.courses.length : 0;
+            const count = Array.isArray(d.courses) ? d.courses.length : 0;
             const eventCount = Array.isArray(d.events) ? d.events.length : 0;
             const dateStr = d.date ? new Date(d.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Saved';
             const semClass = d.sem === 'sem2' ? 'sem2' : 'sem1';
-            const semLabel = semClass === 'sem2' ? 'Semester 2' : 'Semester 1';
+            const semLabel = semClass === 'sem2' ? 'Sem-II' : 'Sem-I';
 
             card.innerHTML = `
                 <div class="draft-info">
@@ -1449,14 +1642,14 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="draft-sem-badge ${semClass}">${semLabel}</span>
                     </div>
                     <div class="draft-meta">
-                        <span>📚 ${courseCount} courses</span>
-                        <span>⚡ ${eventCount} activities</span>
-                        <span>📅 ${escapeHtml(dateStr)}</span>
+                        <span>${count} courses</span>
+                        <span>${eventCount} events</span>
+                        <span>${escapeHtml(dateStr)}</span>
                     </div>
                 </div>
                 <div class="draft-actions">
-                    <button class="glass-button primary btn-sm load-draft-btn" data-index="${actualIdx}">Load Plan</button>
-                    <button class="glass-button secondary btn-sm delete-draft-btn" data-index="${actualIdx}" title="Delete draft">🗑️</button>
+                    <button class="ui-button primary btn-sm load-draft-btn" data-index="${actualIdx}">Load</button>
+                    <button class="ui-button danger btn-sm delete-draft-btn" data-index="${actualIdx}" title="Delete draft">Delete</button>
                 </div>
             `;
             draftsList.appendChild(card);
@@ -1464,15 +1657,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         draftsList.querySelectorAll('.load-draft-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const idx = parseInt(btn.dataset.index, 10);
-                loadDraftByIndex(idx);
+                loadDraftByIndex(parseInt(btn.dataset.index, 10));
             });
         });
 
         draftsList.querySelectorAll('.delete-draft-btn').forEach(btn => {
             btn.addEventListener('click', () => {
-                const idx = parseInt(btn.dataset.index, 10);
-                deleteDraftByIndex(idx);
+                deleteDraftByIndex(parseInt(btn.dataset.index, 10));
             });
         });
     }
@@ -1504,7 +1695,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (draftNameInput) draftNameInput.value = '';
         renderDraftsList();
-        showToast(`Draft "${name}" saved!`, 'success');
+        showToast(`Saved "${name}"`, 'success');
     }
 
     function loadDraftByIndex(idx) {
@@ -1530,7 +1721,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderSelectedCourses();
         renderTimetable();
         closeDraftsModal();
-        showToast(`Loaded draft "${d.name || 'Untitled Draft'}"!`, 'success');
+        showToast(`Loaded "${d.name || 'Untitled Draft'}"`, 'success');
     }
 
     function deleteDraftByIndex(idx) {
@@ -1543,7 +1734,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 console.error('Could not update drafts', e);
             }
             renderDraftsList();
-            showToast(`Deleted draft "${removed[0]?.name || ''}"`, 'info');
+            showToast(`Deleted "${removed[0]?.name || 'draft'}"`, 'info');
         }
     }
 
@@ -1571,7 +1762,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Keyboard Shortcut (Cmd/Ctrl + K or / to search) ---
+    // --- Global Keyboard Shortcuts ---
     document.addEventListener('keydown', (e) => {
         if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && document.activeElement !== searchInput) {
             e.preventDefault();
@@ -1579,6 +1770,7 @@ document.addEventListener('DOMContentLoaded', () => {
             searchInput.select();
         } else if (e.key === 'Escape') {
             searchResults.classList.add('hidden');
+            clearGhostPreview();
             if (courseModal) courseModal.classList.add('hidden');
             if (customEventModal) customEventModal.classList.add('hidden');
             if (resolverModal) resolverModal.classList.add('hidden');
@@ -1587,13 +1779,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- Wire All DOM Event Handlers ---
+    // --- Event Listeners ---
     semButtons.forEach(btn => btn.addEventListener('click', () => switchSemester(btn.dataset.sem)));
     if (quickPrintBtn) quickPrintBtn.addEventListener('click', () => window.print());
 
     if (searchInput) {
         searchInput.addEventListener('input', performSearch);
         searchInput.addEventListener('focus', performSearch);
+        searchInput.addEventListener('keydown', (e) => {
+            if (searchResults.classList.contains('hidden') || currentDropdownCourses.length === 0) return;
+
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                const next = (keyboardIndex + 1) % currentDropdownCourses.length;
+                setKeyboardHighlight(next);
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                const prev = keyboardIndex <= 0 ? currentDropdownCourses.length - 1 : keyboardIndex - 1;
+                setKeyboardHighlight(prev);
+            } else if (e.key === 'Enter' && keyboardIndex >= 0 && currentDropdownCourses[keyboardIndex]) {
+                e.preventDefault();
+                selectDropdownCourse(currentDropdownCourses[keyboardIndex]);
+            }
+        });
     }
 
     if (clearSearchBtn) {
@@ -1601,30 +1809,8 @@ document.addEventListener('DOMContentLoaded', () => {
             searchInput.value = '';
             clearSearchBtn.classList.add('hidden');
             searchResults.classList.add('hidden');
+            clearGhostPreview();
         });
-    }
-
-    if (voiceSearchBtn) {
-        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            const recognition = new SpeechRecognition();
-            recognition.continuous = false;
-            recognition.interimResults = false;
-
-            voiceSearchBtn.addEventListener('click', () => {
-                recognition.start();
-                voiceSearchBtn.classList.add('recording');
-            });
-            recognition.onresult = (e) => {
-                searchInput.value = e.results[0][0].transcript;
-                voiceSearchBtn.classList.remove('recording');
-                performSearch();
-            };
-            recognition.onerror = () => voiceSearchBtn.classList.remove('recording');
-            recognition.onend = () => voiceSearchBtn.classList.remove('recording');
-        } else {
-            voiceSearchBtn.style.display = 'none';
-        }
     }
 
     deptChips.forEach(chip => {
@@ -1671,20 +1857,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    if (generateBtn) {
-        generateBtn.addEventListener('click', () => {
-            renderTimetable();
-            const target = document.querySelector('.timetable-section');
-            if (target) {
-                if (window.lenis) {
-                    window.lenis.scrollTo(target, { offset: -20, duration: 1.2 });
-                } else {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
-        });
-    }
-
     if (clearAllBtn) {
         clearAllBtn.addEventListener('click', () => {
             if (selectedCourses.size === 0 && customEvents.length === 0) {
@@ -1697,6 +1869,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 persistCurrentState();
                 renderSelectedCourses();
                 renderTimetable();
+                if (!aiInsightsPanel.classList.contains('hidden')) renderAcademicInsights();
                 showToast('Schedule cleared.', 'success');
             }
         });
@@ -1717,8 +1890,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (closeResolverModalBtn) closeResolverModalBtn.onclick = () => resolverModal.classList.add('hidden');
     if (resolverModal) resolverModal.onclick = (e) => { if (e.target === resolverModal) resolverModal.classList.add('hidden'); };
 
-    if (closeDrawerBtn) closeDrawerBtn.onclick = () => slotDrawer.classList.add('hidden');
-    if (drawerOverlay) drawerOverlay.onclick = () => slotDrawer.classList.add('hidden');
+    if (closeDrawerBtn) closeDrawerBtn.onclick = () => { clearGhostPreview(); slotDrawer.classList.add('hidden'); };
+    if (drawerOverlay) drawerOverlay.onclick = () => { clearGhostPreview(); slotDrawer.classList.add('hidden'); };
 
     if (openDraftsBtn) openDraftsBtn.addEventListener('click', openDraftsModal);
     if (closeDraftsModalBtn) closeDraftsModalBtn.onclick = closeDraftsModal;
@@ -1726,12 +1899,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (draftsModal) draftsModal.onclick = (e) => { if (e.target === draftsModal) closeDraftsModal(); };
     if (saveCurrentDraftBtn) {
         saveCurrentDraftBtn.addEventListener('click', () => {
-            const name = draftNameInput ? draftNameInput.value : '';
-            saveDraftWithName(name);
+            saveDraftWithName(draftNameInput ? draftNameInput.value : '');
         });
     }
 
     // Startup
+    initSyncTimestamp();
     initTheme();
     loadFromUrlParams();
 });

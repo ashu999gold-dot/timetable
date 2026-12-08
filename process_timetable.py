@@ -1,4 +1,5 @@
 import math
+from datetime import datetime, timezone
 import pandas as pd
 import re
 import json
@@ -314,7 +315,9 @@ def main():
     js_content += f"const SEMESTER_DATA = {json.dumps(semester_data, indent=2, allow_nan=False)};\n\n"
     # Default to current semester (Sem-II 2026-27 or Sem-I)
     default_sem = "sem2" if "sem2" in semester_data else next(iter(semester_data.keys()))
+    updated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     js_content += f"const DEFAULT_SEMESTER_ID = '{default_sem}';\n"
+    js_content += f"const SEMESTER_UPDATED_AT = '{updated_at}';\n"
     js_content += "const SEMESTER_VERSION = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.version || '2026-27';\n"
     js_content += "let SEMESTER_COURSES = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.courses || [];\n"
 

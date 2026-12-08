@@ -4,367 +4,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SlotSync • IIT Gandhinagar Timetable Generator</title>
-    <meta name="description" content="Generate clash-free IIT Gandhinagar timetables with instant credit tracking, smart conflict resolution, slot explorer, and multi-format exports.">
-    
+    <title>SlotSync — IITGN Timetable Planner</title>
+    <meta name="description" content="IIT Gandhinagar course timetable planner with slot mapping, clash resolution, credit tracking, and calendar exports.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
-    <link rel="stylesheet" href="style.css?v=2.2">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232563eb%22/><path d=%22M8 10h16M8 16h10M8 22h14%22 stroke=%22%23fff%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/></svg>">
+    <link rel="stylesheet" href="style.css?v=3.0">
 </head>
 
 <body data-theme="dark">
-    <!-- Fullscreen Cinematic Video Background from motionsites.ai -->
-    <div class="video-background-container" aria-hidden="true">
-        <video class="bg-video" autoplay loop muted playsinline preload="auto" crossorigin="anonymous">
-            <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4" type="video/mp4">
-        </video>
-        <div class="video-overlay"></div>
-    </div>
-
-    <main class="glass-container">
-        <!-- App Header & Navigation -->
-        <header class="app-header animate-fade-rise">
-            <div class="header-top-row">
+    <div class="app-shell">
+        <!-- Top Bar -->
+        <header class="app-header">
+            <div class="header-left">
                 <div class="brand">
-                    <span class="brand-logo" aria-hidden="true">⚡</span>
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="3"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                            <line x1="9" y1="4" x2="9" y2="22"/>
+                            <line x1="15" y1="10" x2="15" y2="22"/>
+                        </svg>
+                    </span>
                     <div class="brand-text">
-                        <h1>SlotSync<sup class="brand-sup">®</sup></h1>
-                        <span class="brand-sub">IITGN Timetable Engine</span>
+                        <h1>SlotSync</h1>
+                        <span class="brand-sub">IIT Gandhinagar Timetable</span>
                     </div>
                 </div>
-
-                <div class="header-actions">
-                    <!-- Semester Switcher -->
-                    <div class="semester-selector" id="semester-selector">
-                        <button class="sem-btn active" data-sem="sem2" id="sem2-btn">Sem-II (2026–27)</button>
-                        <button class="sem-btn" data-sem="sem1" id="sem1-btn">Sem-I (2026–27)</button>
-                    </div>
-
-                    <!-- Theme Switcher -->
-                    <div class="theme-switcher" title="Toggle Theme">
-                        <button class="theme-btn active" data-theme="dark" title="Midnight Glass">🌙</button>
-                        <button class="theme-btn" data-theme="light" title="Frost Light">☀️</button>
-                        <button class="theme-btn" data-theme="oled" title="OLED Pure Black">🖤</button>
-                    </div>
-
-                    <!-- Print Button -->
-                    <button id="quick-print-btn" class="icon-action-btn" title="Print Timetable (Ctrl+P)">
-                        <span>🖨️</span>
-                    </button>
-                </div>
+                <span class="sync-pill" id="sync-status-pill" title="Latest timetable dataset timestamp">Synced</span>
             </div>
 
-            <p class="tagline">Where schedules align <em class="serif-accent">through the silence.</em> &middot; Official IIT Gandhinagar course scheduling &amp; clash resolution</p>
+            <div class="header-actions">
+                <!-- Semester Switcher -->
+                <div class="semester-selector" id="semester-selector" role="group" aria-label="Semester">
+                    <button class="sem-btn active" data-sem="sem2" id="sem2-btn">Sem-II (2026–27)</button>
+                    <button class="sem-btn" data-sem="sem1" id="sem1-btn">Sem-I (2026–27)</button>
+                </div>
+
+                <!-- Theme Switcher -->
+                <div class="theme-switcher" role="group" aria-label="Theme">
+                    <button class="theme-btn active" data-theme="dark" title="Dark Slate" aria-label="Dark theme">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <button class="theme-btn" data-theme="light" title="Light" aria-label="Light theme">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    </button>
+                    <button class="theme-btn" data-theme="oled" title="OLED Black" aria-label="OLED black theme">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+                    </button>
+                </div>
+
+                <!-- Print Button -->
+                <button id="quick-print-btn" class="icon-action-btn" title="Print Timetable (Ctrl+P)" aria-label="Print Timetable">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"/>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                        <rect x="6" y="14" width="12" height="8"/>
+                    </svg>
+                </button>
+            </div>
         </header>
 
-        <!-- Course Search & Selection Controls -->
-        <section class="controls-section glass-panel liquid-glass animate-fade-rise-delay">
-            <div class="section-title-row">
-                <h2>Course Selection</h2>
-                <span class="active-sem-tag" id="active-sem-display">Semester II (2026–27)</span>
-            </div>
+        <!-- Split-Pane Workspace -->
+        <main class="workspace-layout">
+            <!-- Left Sidebar: Course Search, Filters & Selected Courses -->
+            <aside class="sidebar-rail">
+                <section class="surface-card controls-section">
+                    <div class="section-title-row">
+                        <h2>Courses</h2>
+                        <span class="active-sem-tag" id="active-sem-display">Semester II (2026–27)</span>
+                    </div>
 
-            <!-- Search Bar Wrapper -->
-            <div class="search-container">
-                <div class="search-wrapper">
-                    <span class="search-icon" aria-hidden="true">🔍</span>
-                    <input type="text" id="course-search"
-                        placeholder="Search course code, title, instructor, or slot... (Press / to focus)"
-                        aria-label="Search courses by code, title, instructor, or slot"
-                        class="glass-input search-input" autocomplete="off" spellcheck="false">
-                    <button id="clear-search-btn" class="clear-input-btn hidden" title="Clear search">×</button>
-                    <button id="voice-search-btn" class="voice-btn" title="Voice Search">
-                        <span class="mic-icon">🎤</span>
-                    </button>
-                </div>
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <div class="search-wrapper">
+                            <span class="search-icon" aria-hidden="true">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            </span>
+                            <input type="text" id="course-search"
+                                placeholder="Search code, title, instructor, slot... (/)"
+                                aria-label="Search courses by code, title, instructor, or slot"
+                                class="ui-input search-input" autocomplete="off" spellcheck="false">
+                            <button id="clear-search-btn" class="clear-input-btn hidden" title="Clear search" aria-label="Clear search">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            </button>
+                        </div>
 
-                <!-- Discipline & Category Filters -->
-                <div class="filter-group">
-                    <div class="filter-row" id="dept-filter-row">
-                        <span class="filter-label">Department:</span>
-                        <div class="chips-scroll">
-                            <button class="filter-chip active" data-dept="all">All</button>
-                            <button class="filter-chip" data-dept="CS">CS</button>
-                            <button class="filter-chip" data-dept="EE">EE</button>
-                            <button class="filter-chip" data-dept="ME">ME</button>
-                            <button class="filter-chip" data-dept="ES">ES</button>
-                            <button class="filter-chip" data-dept="MA">MA</button>
-                            <button class="filter-chip" data-dept="HS">HS</button>
-                            <button class="filter-chip" data-dept="CH">CH</button>
-                            <button class="filter-chip" data-dept="CE">CE</button>
-                            <button class="filter-chip" data-dept="CL">CL</button>
-                            <button class="filter-chip" data-dept="MSE">MSE</button>
-                            <button class="filter-chip" data-dept="PH">PH</button>
-                            <button class="filter-chip" data-dept="BE">BE</button>
+                        <!-- Autocomplete Dropdown -->
+                        <div id="search-results" class="search-dropdown hidden" role="listbox" aria-label="Course search results"></div>
+                    </div>
+
+                    <!-- Discipline & Category Filters -->
+                    <div class="filter-group">
+                        <div class="filter-row" id="dept-filter-row">
+                            <span class="filter-label">Dept</span>
+                            <div class="chips-scroll">
+                                <button class="filter-chip active" data-dept="all">All</button>
+                                <button class="filter-chip" data-dept="CS">CS</button>
+                                <button class="filter-chip" data-dept="EE">EE</button>
+                                <button class="filter-chip" data-dept="ME">ME</button>
+                                <button class="filter-chip" data-dept="ES">ES</button>
+                                <button class="filter-chip" data-dept="MA">MA</button>
+                                <button class="filter-chip" data-dept="HS">HS</button>
+                                <button class="filter-chip" data-dept="CH">CH</button>
+                                <button class="filter-chip" data-dept="CE">CE</button>
+                                <button class="filter-chip" data-dept="CL">CL</button>
+                                <button class="filter-chip" data-dept="MSE">MSE</button>
+                                <button class="filter-chip" data-dept="PH">PH</button>
+                                <button class="filter-chip" data-dept="BE">BE</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-row secondary-filters">
+                            <span class="filter-label">Filter</span>
+                            <div class="chips-scroll">
+                                <button class="sub-chip active" data-filter="all">All</button>
+                                <button class="sub-chip" data-level="1st Year">1st Yr</button>
+                                <button class="sub-chip" data-level="2nd Year">2nd Yr</button>
+                                <button class="sub-chip" data-level="3rd/4th Year">3rd/4th Yr</button>
+                                <button class="sub-chip" data-level="Postgraduate">PG</button>
+                                <button class="sub-chip" data-time="morning">Morning</button>
+                                <button class="sub-chip" data-time="afternoon">Afternoon</button>
+                                <button class="sub-chip" data-special="minor">Minors</button>
+                                <button class="sub-chip" data-special="elective">HSS/BS</button>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="filter-row secondary-filters">
-                        <span class="filter-label">Quick Filters:</span>
-                        <div class="chips-scroll">
-                            <button class="sub-chip active" data-filter="all">All Levels</button>
-                            <button class="sub-chip" data-level="1st Year">1st Year</button>
-                            <button class="sub-chip" data-level="2nd Year">2nd Year</button>
-                            <button class="sub-chip" data-level="3rd/4th Year">3rd/4th Year</button>
-                            <button class="sub-chip" data-level="Postgraduate">PG / PhD</button>
-                            <button class="sub-chip" data-time="morning">🌅 Morning</button>
-                            <button class="sub-chip" data-time="afternoon">☀️ Afternoon</button>
-                            <button class="sub-chip" data-special="minor">⭐ Minors</button>
-                            <button class="sub-chip" data-special="elective">📚 HSS/BS Electives</button>
+                    <!-- Selected Courses & Live Academic Metrics -->
+                    <div class="selected-courses-section">
+                        <div class="selected-header-row">
+                            <div class="selected-title">
+                                <h3>Selected <span id="course-count" class="counter-badge">(0)</span></h3>
+                            </div>
+                            <div class="academic-credit-summary" id="credit-summary-bar">
+                                <span class="credit-counter"><strong>0.0</strong> Cr</span>
+                                <span class="credit-status-pill badge-neutral" id="credit-status-badge">Empty</span>
+                            </div>
+                        </div>
+
+                        <div id="selected-list" class="selected-list">
+                            <p class="empty-state">No courses selected yet. Search above or click an empty grid slot.</p>
                         </div>
                     </div>
-                </div>
 
-                <!-- Autocomplete Dropdown -->
-                <div id="search-results" class="glass-dropdown hidden" role="listbox" data-lenis-prevent></div>
-            </div>
-
-            <!-- Schedule Conflict Notification Banner -->
-            <div id="conflict-panel" class="conflict-panel hidden" role="alert">
-                <div class="conflict-header">
-                    <span class="conflict-icon">⚠️</span>
-                    <div>
-                        <strong>Schedule Clash Detected</strong>
-                        <p class="conflict-sub">The following courses share conflicting time slots on the same day.</p>
-                    </div>
-                </div>
-                <div id="conflict-list" class="conflict-list"></div>
-            </div>
-
-            <!-- Selected Courses & Live Academic Metrics -->
-            <div class="selected-courses-section">
-                <div class="selected-header-row">
-                    <div class="selected-title">
-                        <h3>Selected Courses <span id="course-count" class="counter-badge">(0)</span></h3>
-                    </div>
-
-                    <!-- Live Academic Credit Bar -->
-                    <div class="academic-credit-summary" id="credit-summary-bar">
-                        <span class="credit-counter"><strong>0.0</strong> Credits</span>
-                        <span class="credit-status-pill badge-neutral" id="credit-status-badge">Empty Schedule</span>
-                    </div>
-                </div>
-
-                <div id="selected-list" class="selected-list">
-                    <p class="empty-state">No courses selected yet. Use the search box above or browse departments.</p>
-                </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="action-buttons">
-                <button id="generate-btn" class="glass-button primary big-btn">
-                    <span>⚡</span> View Timetable
-                </button>
-                <button id="add-custom-event-btn" class="glass-button secondary">
-                    <span>➕</span> Add Custom Event
-                </button>
-                <button id="open-drafts-btn" class="glass-button secondary" title="View, load, or delete saved schedule drafts">
-                    <span>📂</span> Saved Drafts
-                </button>
-                <button id="clear-all-btn" class="glass-button danger">
-                    <span>🗑️</span> Clear All
-                </button>
-                <div class="spacer" style="flex:1"></div>
-                <button id="optimize-btn" class="glass-button accent ai-glow">
-                    <span>📊</span> Academic Insights & Study Plan
-                </button>
-            </div>
-        </section>
-
-        <!-- Academic Analytics & Study Planner Panel -->
-        <section id="ai-insights-panel" class="glass-panel ai-insights-panel liquid-glass hidden">
-            <div class="panel-header">
-                <div class="panel-title-with-badge">
-                    <h2>📊 Academic Workload & Study Optimizer</h2>
-                    <span class="authentic-badge">100% Verified IITGN Metrics</span>
-                </div>
-                <button id="close-insights" class="close-btn" title="Close Panel">×</button>
-            </div>
-            <div id="insights-content" class="insights-content"></div>
-        </section>
-
-        <!-- Main Timetable Display Section -->
-        <section class="timetable-section glass-panel liquid-glass animate-fade-rise-delay-2">
-            <div class="timetable-header">
-                <div class="timetable-title-group">
-                    <h2>Weekly Schedule</h2>
-                    <span class="view-hint">Click any empty slot to explore courses offered at that time</span>
-                </div>
-
-                <!-- Mobile Day Tabs (visible only on narrow screens) -->
-                <div class="mobile-day-tabs" id="mobile-day-tabs">
-                    <button class="day-tab active" data-day="all">All Days</button>
-                    <button class="day-tab" data-day="Monday">Mon</button>
-                    <button class="day-tab" data-day="Tuesday">Tue</button>
-                    <button class="day-tab" data-day="Wednesday">Wed</button>
-                    <button class="day-tab" data-day="Thursday">Thu</button>
-                    <button class="day-tab" data-day="Friday">Fri</button>
-                </div>
-
-                <!-- Export & Share Controls -->
-                <div class="export-controls">
-                    <button id="export-dropdown-btn" class="glass-button secondary export-trigger">
-                        <span>📤</span> Export Schedule <span class="arrow">▼</span>
-                    </button>
-                    <div id="export-menu" class="export-menu hidden">
-                        <div class="export-menu-header">Export Options</div>
-                        <button class="export-option" data-action="image-desktop">
-                            <span class="opt-icon">💻</span>
-                            <div class="opt-text">
-                                <strong>Desktop Wallpaper (PNG)</strong>
-                                <small>High-res 16:9 dark glass schedule</small>
-                            </div>
+                    <!-- Action Toolbar -->
+                    <div class="action-buttons">
+                        <button id="add-custom-event-btn" class="ui-button secondary">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Add Event</span>
                         </button>
-                        <button class="export-option" data-action="image-mobile">
-                            <span class="opt-icon">📱</span>
-                            <div class="opt-text">
-                                <strong>Phone Wallpaper (PNG)</strong>
-                                <small>9:16 vertical ratio for lock screen</small>
-                            </div>
+                        <button id="open-drafts-btn" class="ui-button secondary" title="Save, compare, and switch drafts">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+                            <span>Drafts</span>
                         </button>
-                        <button class="export-option" data-action="image-paper">
-                            <span class="opt-icon">📄</span>
-                            <div class="opt-text">
-                                <strong>Printable Clean Image (PNG)</strong>
-                                <small>High-contrast crisp white background</small>
-                            </div>
+                        <button id="optimize-btn" class="ui-button secondary">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            <span>Workload</span>
                         </button>
-                        <button class="export-option" data-action="calendar">
-                            <span class="opt-icon">📅</span>
-                            <div class="opt-text">
-                                <strong>iCalendar (.ics)</strong>
-                                <small>Google Calendar, Apple Calendar, Outlook</small>
-                            </div>
-                        </button>
-                        <button class="export-option" data-action="share">
-                            <span class="opt-icon">🔗</span>
-                            <div class="opt-text">
-                                <strong>Copy Share Link</strong>
-                                <small>Direct link with your exact schedule</small>
-                            </div>
-                        </button>
-                        <button class="export-option" data-action="qr">
-                            <span class="opt-icon">📷</span>
-                            <div class="opt-text">
-                                <strong>Generate QR Code</strong>
-                                <small>Instant scan to load on mobile</small>
-                            </div>
-                        </button>
-                        <button class="export-option" data-action="save-draft">
-                            <span class="opt-icon">💾</span>
-                            <div class="opt-text">
-                                <strong>Save Schedule Draft</strong>
-                                <small>Save named schedule to browser</small>
-                            </div>
-                        </button>
-                        <button class="export-option" data-action="view-drafts">
-                            <span class="opt-icon">📂</span>
-                            <div class="opt-text">
-                                <strong>Manage Saved Drafts</strong>
-                                <small>View, switch, or delete saved schedules</small>
-                            </div>
+                        <button id="clear-all-btn" class="ui-button danger" title="Clear all courses and events">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            <span>Clear</span>
                         </button>
                     </div>
-                </div>
-            </div>
+                </section>
+            </aside>
 
-            <!-- Timetable Capture Area -->
-            <div class="timetable-grid-container" id="capture-area">
-                <div class="export-branding-bar hidden" id="export-branding-bar">
-                    <span class="exp-title">IIT Gandhinagar • Timetable</span>
-                    <span class="exp-sem" id="export-sem-label">Semester II (2026–27)</span>
+            <!-- Right Main Stage: Clash Alert, Workload Summary, Weekly Grid -->
+            <div class="schedule-stage">
+                <!-- Schedule Conflict Notification Banner -->
+                <div id="conflict-panel" class="conflict-panel hidden" role="alert">
+                    <div class="conflict-header">
+                        <span class="conflict-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </span>
+                        <div>
+                            <strong>Schedule Clash Detected</strong>
+                            <p class="conflict-sub">Selected courses or activities overlap on the same day.</p>
+                        </div>
+                    </div>
+                    <div id="conflict-list" class="conflict-list"></div>
                 </div>
-                <div class="timetable-grid" id="timetable-grid">
-                    <!-- Grid dynamically generated by JS -->
-                </div>
+
+                <!-- Workload & Free Gaps Panel -->
+                <section id="ai-insights-panel" class="surface-card ai-insights-panel hidden">
+                    <div class="panel-header">
+                        <div class="panel-title-with-badge">
+                            <h2>Workload &amp; Free Gaps</h2>
+                            <span class="meta-tag">LTPC &amp; Contact Hours</span>
+                        </div>
+                        <button id="close-insights" class="close-btn" title="Close Panel" aria-label="Close Workload Panel">×</button>
+                    </div>
+                    <div id="insights-content" class="insights-content"></div>
+                </section>
+
+                <!-- Main Timetable Display Section -->
+                <section class="surface-card timetable-section">
+                    <div class="timetable-header">
+                        <div class="timetable-title-group">
+                            <h2>Weekly Schedule</h2>
+                            <span class="view-hint">Click any empty slot to browse clash-free courses at that time</span>
+                        </div>
+
+                        <!-- Mobile Day Tabs (visible only on narrow screens) -->
+                        <div class="mobile-day-tabs" id="mobile-day-tabs">
+                            <button class="day-tab active" data-day="all">All</button>
+                            <button class="day-tab" data-day="Monday">Mon</button>
+                            <button class="day-tab" data-day="Tuesday">Tue</button>
+                            <button class="day-tab" data-day="Wednesday">Wed</button>
+                            <button class="day-tab" data-day="Thursday">Thu</button>
+                            <button class="day-tab" data-day="Friday">Fri</button>
+                        </div>
+
+                        <!-- Export & Share Controls -->
+                        <div class="export-controls">
+                            <button id="export-dropdown-btn" class="ui-button primary export-trigger">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Export</span>
+                                <span class="arrow">▾</span>
+                            </button>
+                            <div id="export-menu" class="export-menu hidden">
+                                <div class="export-menu-header">Export &amp; Share</div>
+                                <button class="export-option" data-action="image-desktop">
+                                    <span class="opt-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+                                    <div class="opt-text">
+                                        <strong>Desktop PNG (16:9)</strong>
+                                        <small>Dark schedule wallpaper</small>
+                                    </div>
+                                </button>
+                                <button class="export-option" data-action="image-mobile">
+                                    <span class="opt-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
+                                    <div class="opt-text">
+                                        <strong>Phone PNG (9:16)</strong>
+                                        <small>Vertical lockscreen layout</small>
+                                    </div>
+                                </button>
+                                <button class="export-option" data-action="image-paper">
+                                    <span class="opt-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+                                    <div class="opt-text">
+                                        <strong>Printable PNG (White)</strong>
+                                        <small>High-contrast ink-friendly image</small>
+                                    </div>
+                                </button>
+                                <button class="export-option" data-action="calendar">
+                                    <span class="opt-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                                    <div class="opt-text">
+                                        <strong>iCalendar (.ics)</strong>
+                                        <small>Google, Apple &amp; Outlook (IST)</small>
+                                    </div>
+                                </button>
+                                <button class="export-option" data-action="share">
+                                    <span class="opt-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+                                    <div class="opt-text">
+                                        <strong>Copy Share Link</strong>
+                                        <small>URL with your selected courses</small>
+                                    </div>
+                                </button>
+                                <button class="export-option" data-action="qr">
+                                    <span class="opt-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><line x1="21" y1="14" x2="21" y2="21"/><line x1="14" y1="21" x2="21" y2="21"/></svg></span>
+                                    <div class="opt-text">
+                                        <strong>QR Code</strong>
+                                        <small>Open schedule on phone</small>
+                                    </div>
+                                </button>
+                                <button class="export-option" data-action="save-draft">
+                                    <span class="opt-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
+                                    <div class="opt-text">
+                                        <strong>Save / Manage Drafts</strong>
+                                        <small>Compare alternate schedules</small>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timetable Capture Area -->
+                    <div class="timetable-grid-container" id="capture-area">
+                        <div class="export-branding-bar hidden" id="export-branding-bar">
+                            <span class="exp-title">IIT Gandhinagar • Timetable</span>
+                            <span class="exp-sem" id="export-sem-label">Semester II (2026–27)</span>
+                        </div>
+                        <div class="timetable-grid" id="timetable-grid">
+                            <!-- Grid dynamically generated by JS -->
+                        </div>
+                    </div>
+                </section>
             </div>
-        </section>
+        </main>
 
         <!-- Footer -->
         <footer class="app-footer">
-            <p>Built for the students and faculty of <strong>Indian Institute of Technology Gandhinagar (IITGN)</strong>.</p>
-            <p class="footer-meta">Accurate slot mapping • Official L-T-P-C Credits • Real-time conflict engine</p>
+            <p>IIT Gandhinagar Course Timetable Planner &middot; Slot mapping, LTPC credits, and clash detection</p>
         </footer>
-    </main>
+    </div>
 
     <!-- Modals & Drawers -->
 
     <!-- 1. Slot Explorer Drawer ("What fits in this slot?") -->
     <div id="slot-explorer-drawer" class="drawer hidden" role="dialog" aria-labelledby="explorer-title">
         <div class="drawer-overlay" id="drawer-overlay"></div>
-        <div class="drawer-content glass-panel liquid-glass">
+        <div class="drawer-content surface-card">
             <div class="drawer-header">
                 <div>
                     <h3 id="explorer-title">Courses in Slot</h3>
-                    <p class="drawer-sub" id="explorer-subtitle">Tuesday 10:00 – 11:20 & Thursday 10:00 – 11:20</p>
+                    <p class="drawer-sub" id="explorer-subtitle"></p>
                 </div>
-                <button class="close-btn" id="close-drawer">×</button>
+                <button class="close-btn" id="close-drawer" aria-label="Close drawer">×</button>
             </div>
             <div class="explorer-filter-bar">
-                <input type="text" id="slot-search-input" placeholder="Search courses in this slot..." aria-label="Filter courses in this slot" class="glass-input">
+                <input type="text" id="slot-search-input" placeholder="Filter courses in this slot..." aria-label="Filter courses in this slot" class="ui-input">
             </div>
             <div id="slot-courses-list" class="slot-courses-list"></div>
         </div>
     </div>
 
     <!-- 2. Course Details Modal -->
-    <div id="course-modal" class="modal-backdrop hidden" role="dialog">
-        <div class="modal-card glass-panel liquid-glass">
+    <div id="course-modal" class="modal-backdrop hidden" role="dialog" aria-labelledby="modal-course-code">
+        <div class="modal-card surface-card">
             <div class="modal-header">
                 <div>
                     <span class="modal-badge" id="modal-dept-badge">CS</span>
                     <h2 id="modal-course-code">CS 201</h2>
-                    <h3 id="modal-course-name">Data Structures and Algorithms</h3>
+                    <h3 id="modal-course-name">Course Name</h3>
                 </div>
-                <button class="close-btn" id="close-course-modal">×</button>
+                <button class="close-btn" id="close-course-modal" aria-label="Close modal">×</button>
             </div>
-            <div class="modal-body" id="modal-course-body">
-                <!-- Injected via script -->
-            </div>
+            <div class="modal-body" id="modal-course-body"></div>
             <div class="modal-footer">
-                <button class="glass-button secondary" id="modal-close-btn">Close</button>
-                <button class="glass-button danger" id="modal-remove-course-btn">Remove Course</button>
+                <button class="ui-button secondary" id="modal-close-btn">Close</button>
+                <button class="ui-button danger" id="modal-remove-course-btn">Remove Course</button>
             </div>
         </div>
     </div>
 
     <!-- 3. Custom Event Modal -->
-    <div id="custom-event-modal" class="modal-backdrop hidden" role="dialog">
-        <div class="modal-card glass-panel liquid-glass">
+    <div id="custom-event-modal" class="modal-backdrop hidden" role="dialog" aria-labelledby="custom-event-title">
+        <div class="modal-card surface-card">
             <div class="modal-header">
-                <h2>Add Custom Activity / Commitment</h2>
-                <button class="close-btn" id="close-event-modal">×</button>
+                <h2 id="custom-event-title">Add Custom Activity</h2>
+                <button class="close-btn" id="close-event-modal" aria-label="Close modal">×</button>
             </div>
             <form id="custom-event-form" class="event-form">
                 <div class="form-group">
                     <label for="event-title">Event Title</label>
-                    <input type="text" id="event-title" class="glass-input" placeholder="e.g. Gym & Workout, Project Meeting, Mess Dinner" required>
+                    <input type="text" id="event-title" class="ui-input" placeholder="e.g. Gym, Lab Meeting, Club" required>
                 </div>
                 <div class="form-group" role="group" aria-labelledby="days-group-label">
                     <span id="days-group-label" class="form-group-label">Days</span>
                     <div class="day-checkboxes">
-                        <label class="day-chip" for="evt-day-mon"><input type="checkbox" id="evt-day-mon" name="event-day" value="Monday" aria-label="Monday"> Mon</label>
-                        <label class="day-chip" for="evt-day-tue"><input type="checkbox" id="evt-day-tue" name="event-day" value="Tuesday" aria-label="Tuesday"> Tue</label>
-                        <label class="day-chip" for="evt-day-wed"><input type="checkbox" id="evt-day-wed" name="event-day" value="Wednesday" aria-label="Wednesday"> Wed</label>
-                        <label class="day-chip" for="evt-day-thu"><input type="checkbox" id="evt-day-thu" name="event-day" value="Thursday" aria-label="Thursday"> Thu</label>
-                        <label class="day-chip" for="evt-day-fri"><input type="checkbox" id="evt-day-fri" name="event-day" value="Friday" aria-label="Friday"> Fri</label>
+                        <label class="day-chip" for="evt-day-mon"><input type="checkbox" id="evt-day-mon" name="event-day" value="Monday"> Mon</label>
+                        <label class="day-chip" for="evt-day-tue"><input type="checkbox" id="evt-day-tue" name="event-day" value="Tuesday"> Tue</label>
+                        <label class="day-chip" for="evt-day-wed"><input type="checkbox" id="evt-day-wed" name="event-day" value="Wednesday"> Wed</label>
+                        <label class="day-chip" for="evt-day-thu"><input type="checkbox" id="evt-day-thu" name="event-day" value="Thursday"> Thu</label>
+                        <label class="day-chip" for="evt-day-fri"><input type="checkbox" id="evt-day-fri" name="event-day" value="Friday"> Fri</label>
                     </div>
                 </div>
                 <div class="form-row">
                     <div class="form-group">
                         <label for="event-start">Start Time</label>
-                        <input type="time" id="event-start" class="glass-input" value="07:00" required>
+                        <input type="time" id="event-start" class="ui-input" value="07:00" required>
                     </div>
                     <div class="form-group">
                         <label for="event-end">End Time</label>
-                        <input type="time" id="event-end" class="glass-input" value="08:15" required>
+                        <input type="time" id="event-end" class="ui-input" value="08:15" required>
                     </div>
                 </div>
                 <div class="form-group">
                     <label for="event-color">Card Color</label>
-                    <select id="event-color" class="glass-input" aria-label="Select custom activity color category">
+                    <select id="event-color" class="ui-input" aria-label="Select custom activity color category">
                         <option value="rgba(162, 155, 254, 0.85)">Lavender (Study / Project)</option>
                         <option value="rgba(255, 107, 107, 0.85)">Coral Red (Sports / Fitness)</option>
                         <option value="rgba(6, 214, 160, 0.85)">Emerald (Club / Activity)</option>
@@ -373,19 +382,19 @@
                     </select>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="glass-button secondary" id="cancel-event-btn">Cancel</button>
-                    <button type="submit" class="glass-button primary">Add Event</button>
+                    <button type="button" class="ui-button secondary" id="cancel-event-btn">Cancel</button>
+                    <button type="submit" class="ui-button primary">Add Event</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- 4. Conflict Resolver Modal -->
-    <div id="resolver-modal" class="modal-backdrop hidden" role="dialog">
-        <div class="modal-card glass-panel resolver-card liquid-glass">
+    <div id="resolver-modal" class="modal-backdrop hidden" role="dialog" aria-labelledby="resolver-modal-title">
+        <div class="modal-card surface-card resolver-card">
             <div class="modal-header">
-                <h2>⚡ Clash Resolution Assistant</h2>
-                <button class="close-btn" id="close-resolver-modal">×</button>
+                <h2 id="resolver-modal-title">Resolve Schedule Clash</h2>
+                <button class="close-btn" id="close-resolver-modal" aria-label="Close modal">×</button>
             </div>
             <div id="resolver-content" class="resolver-content"></div>
         </div>
@@ -393,26 +402,24 @@
 
     <!-- 5. Drafts Manager Modal -->
     <div id="drafts-modal" class="modal-backdrop hidden" role="dialog" aria-labelledby="drafts-modal-title">
-        <div class="modal-card glass-panel liquid-glass" style="max-width: 580px;">
+        <div class="modal-card surface-card" style="max-width: 560px;">
             <div class="modal-header">
                 <div>
-                    <h2 id="drafts-modal-title">Saved Schedule Drafts</h2>
-                    <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Save, compare, and restore alternate course combinations</p>
+                    <h2 id="drafts-modal-title">Saved Drafts</h2>
+                    <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">Save, compare, and restore alternate schedules</p>
                 </div>
-                <button class="close-btn" id="close-drafts-modal">×</button>
-            </div>
-            
-            <!-- Quick Save Current Schedule -->
-            <div class="save-draft-bar" style="display:flex;gap:8px;margin-bottom:16px;">
-                <input type="text" id="draft-name-input" class="glass-input" placeholder="e.g. Dream Schedule, Option B, Light Load" aria-label="Save schedule draft under a custom name" style="flex:1;">
-                <button id="save-current-draft-btn" class="glass-button primary">💾 Save Current</button>
+                <button class="close-btn" id="close-drafts-modal" aria-label="Close modal">×</button>
             </div>
 
-            <!-- List of saved drafts -->
-            <div id="drafts-list" class="drafts-list" style="max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
-            
+            <div class="save-draft-bar">
+                <input type="text" id="draft-name-input" class="ui-input" placeholder="e.g. Option A, Light Load" aria-label="Draft name" style="flex:1;">
+                <button id="save-current-draft-btn" class="ui-button primary">Save Current</button>
+            </div>
+
+            <div id="drafts-list" class="drafts-list"></div>
+
             <div class="modal-footer" style="margin-top:16px;justify-content:flex-end;">
-                <button class="glass-button secondary" id="close-drafts-btn">Close</button>
+                <button class="ui-button secondary" id="close-drafts-btn">Close</button>
             </div>
         </div>
     </div>
@@ -423,14 +430,13 @@
     <!-- External Libraries (Deferred & Pinned with SRI) -->
     <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
-    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea" crossorigin="anonymous"></script>
 
     <!-- Application Modules -->
     <script defer src="courses.js"></script>
     <script defer src="ai-utils.js"></script>
     <script defer src="ai-optimizer.js"></script>
     <script defer src="analytics.js"></script>
-    <script defer src="script.js?v=2.3"></script>
+    <script defer src="script.js?v=3.0"></script>
 </body>
 
 </html>
