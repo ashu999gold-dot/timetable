@@ -102,7 +102,9 @@ function exportSpreadsheetAsXlsxBytes(spreadsheetId) {
 
 function syncTimetableToGitHub() {
   const props = PropertiesService.getScriptProperties();
-  const githubToken = (props.getProperty("GITHUB_TOKEN") || "").trim();
+  let githubToken = (props.getProperty("GITHUB_TOKEN") || "").trim();
+  // Strip accidental surrounding quotes or "Bearer "/"token " prefixes
+  githubToken = githubToken.replace(/^["']|["']$/g, "").replace(/^(Bearer|token)\s+/i, "").trim();
   const githubRepo = (props.getProperty("GITHUB_REPO") || "ashu999gold-dot/timetable").trim();
   const branch = (props.getProperty("GITHUB_BRANCH") || "main").trim();
   const spreadsheetId = (props.getProperty("SPREADSHEET_ID") || SPREADSHEET_ID).trim();
@@ -111,6 +113,13 @@ function syncTimetableToGitHub() {
     Logger.log("ERROR: GITHUB_TOKEN is missing. Add it in Project Settings -> Script Properties.");
     return;
   }
+
+  const tokenFormat = githubToken.startsWith("github_pat_")
+    ? "github_pat_*"
+    : githubToken.startsWith("ghp_")
+      ? "ghp_*"
+      : "unrecognized (expected ghp_... or github_pat_...)";
+  Logger.log("Using GITHUB_TOKEN format: " + tokenFormat + " | length: " + githubToken.length);
 
   // 1. Export the Google Sheet as XLSX bytes
   const bytes = exportSpreadsheetAsXlsxBytes(spreadsheetId);
