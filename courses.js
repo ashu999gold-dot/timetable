@@ -15,11 +15,11 @@ const SEMESTER_DATA = {
         "dept": "OTHER",
         "level": "1st Year",
         "category": "Second Year (2025)",
-        "ltpc": "nan-nan-nan-4",
+        "ltpc": "0-0-0-4",
         "credits": 4,
-        "lecture_hrs": NaN,
-        "tutorial_hrs": NaN,
-        "lab_hrs": NaN,
+        "lecture_hrs": 0,
+        "tutorial_hrs": 0,
+        "lab_hrs": 0,
         "instructor": "TBA",
         "slots": [],
         "prereq": "",
@@ -2674,11 +2674,11 @@ const SEMESTER_DATA = {
         "dept": "CL",
         "level": "1st Year",
         "category": "Second Year (2025)",
-        "ltpc": "nan-nan-nan-4",
+        "ltpc": "0-0-0-4",
         "credits": 4,
-        "lecture_hrs": NaN,
-        "tutorial_hrs": NaN,
-        "lab_hrs": NaN,
+        "lecture_hrs": 0,
+        "tutorial_hrs": 0,
+        "lab_hrs": 0,
         "instructor": "TBA",
         "slots": [],
         "prereq": "",
@@ -5516,11 +5516,11 @@ const SEMESTER_DATA = {
         "dept": "HS",
         "level": "1st Year",
         "category": "Second Year (2025)",
-        "ltpc": "nan-nan-nan-nan",
-        "credits": NaN,
-        "lecture_hrs": NaN,
-        "tutorial_hrs": NaN,
-        "lab_hrs": NaN,
+        "ltpc": "0-0-0-0",
+        "credits": 0,
+        "lecture_hrs": 0,
+        "tutorial_hrs": 0,
+        "lab_hrs": 0,
         "instructor": "TBA",
         "slots": [],
         "prereq": "",
@@ -5998,11 +5998,11 @@ const SEMESTER_DATA = {
         "dept": "HS",
         "level": "1st Year",
         "category": "Second Year (2025)",
-        "ltpc": "nan-nan-nan-4",
+        "ltpc": "0-0-0-4",
         "credits": 4,
-        "lecture_hrs": NaN,
-        "tutorial_hrs": NaN,
-        "lab_hrs": NaN,
+        "lecture_hrs": 0,
+        "tutorial_hrs": 0,
+        "lab_hrs": 0,
         "instructor": "TBA",
         "slots": [],
         "prereq": "",
@@ -8355,11 +8355,11 @@ const SEMESTER_DATA = {
         "dept": "OTHER",
         "level": "1st Year",
         "category": "Second Year (2025)",
-        "ltpc": "nan-nan-nan-nan",
-        "credits": NaN,
-        "lecture_hrs": NaN,
-        "tutorial_hrs": NaN,
-        "lab_hrs": NaN,
+        "ltpc": "0-0-0-0",
+        "credits": 0,
+        "lecture_hrs": 0,
+        "tutorial_hrs": 0,
+        "lab_hrs": 0,
         "instructor": "TBA",
         "slots": [],
         "prereq": "",
@@ -9670,7 +9670,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "CG 517 Intro to Cog Ling Syllabus"
       },
       {
         "code": "CG 603",
@@ -10038,7 +10038,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "Course Plan"
       },
       {
         "code": "CH 522",
@@ -10110,7 +10110,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "Course Plan"
       },
       {
         "code": "CH 524",
@@ -11674,11 +11674,11 @@ const SEMESTER_DATA = {
         "dept": "CS",
         "level": "1st Year",
         "category": "Second Year (2025)",
-        "ltpc": "nan-nan-nan-nan",
-        "credits": NaN,
-        "lecture_hrs": NaN,
-        "tutorial_hrs": NaN,
-        "lab_hrs": NaN,
+        "ltpc": "0-0-0-0",
+        "credits": 0,
+        "lecture_hrs": 0,
+        "tutorial_hrs": 0,
+        "lab_hrs": 0,
         "instructor": "TBA",
         "slots": [],
         "prereq": "",
@@ -14896,7 +14896,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "https://sites.google.com/iitgn.ac.in/es423672-2027/home?authuser=0"
       },
       {
         "code": "ES 674",
@@ -15533,7 +15533,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "HS192 Course plan"
       },
       {
         "code": "HS 223",
@@ -15981,7 +15981,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "HS655 Academic Communication Syllabus"
       },
       {
         "code": "HS 656",
@@ -16169,11 +16169,11 @@ const SEMESTER_DATA = {
         "dept": "HS",
         "level": "1st Year",
         "category": "Second Year (2025)",
-        "ltpc": "nan-nan-nan-nan",
-        "credits": NaN,
-        "lecture_hrs": NaN,
-        "tutorial_hrs": NaN,
-        "lab_hrs": NaN,
+        "ltpc": "0-0-0-0",
+        "credits": 0,
+        "lecture_hrs": 0,
+        "tutorial_hrs": 0,
+        "lab_hrs": 0,
         "instructor": "TBA",
         "slots": [],
         "prereq": "",
@@ -17765,7 +17765,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "Course Plan (ME 691-XXVI)"
       },
       {
         "code": "ME 692-IX",
@@ -17809,7 +17809,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "Course Plan (ME 692-IX)"
       },
       {
         "code": "ME 692-XII",
@@ -17881,7 +17881,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/1VW73IbFAZEAqkJsXpVlPvtY7gp0i4fOj/view?usp=drivesdk"
+        "course_plan": "Course Plan Orgn Psychology_Jan 2027.pdf"
       },
       {
         "code": "MS 491-XVIII",
@@ -17917,7 +17917,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": "https://drive.google.com/file/d/1wai4pl3eMSQ4VEcRilHe9nqQDo__BjKg/view?usp=drivesdk"
+        "course_plan": "Course Plan Comprehensive Business Ethics and Responsible Leadership_Jan 2027.pdf"
       },
       {
         "code": "MSE 205",

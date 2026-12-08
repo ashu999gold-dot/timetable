@@ -27,7 +27,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
 
       - name: Install Python Dependencies
         run: |
@@ -61,7 +60,7 @@ jobs:
             echo "Timetable and courses.js are already up to date."
           else
             git commit -m "chore(sync): regenerate courses.js from updated timetable [skip ci]"
-            git pull --rebase origin "${{ github.ref_name }}"
+            git pull --rebase
             git push
             echo "Successfully updated and deployed latest courses.js!"
           fi
