@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SlotSync • IIT Gandhinagar Timetable Generator</title>
     <meta name="description" content="Generate clash-free IIT Gandhinagar timetables with instant credit tracking, smart conflict resolution, slot explorer, and multi-format exports.">
     
@@ -420,17 +420,17 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- External Libraries (Deferred for fast load) -->
-    <script defer src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <!-- External Libraries (Deferred & Pinned with SRI) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
+    <script defer src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" integrity="sha384-li4UtcFCH6QeUqR4JyV58/VgTprMuz9aauj+oWtew7V4Y7ZVjnvz5px9Y3UCG0Ea" crossorigin="anonymous"></script>
 
     <!-- Application Modules -->
     <script defer src="courses.js"></script>
     <script defer src="ai-utils.js"></script>
     <script defer src="ai-optimizer.js"></script>
     <script defer src="analytics.js"></script>
-    <script defer src="script.js?v=2.2"></script>
+    <script defer src="script.js?v=2.3"></script>
 </body>
 
 </html>

@@ -185,6 +185,48 @@ document.addEventListener('DOMContentLoaded', () => {
     let activeModalCourse = null;
     let activeSlotExplorerData = null;
 
+    // --- Security & Storage Helpers ---
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeColor(color) {
+        const val = String(color || '').trim();
+        if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\)$/.test(val)) {
+            return val;
+        }
+        if (/^#[0-9a-fA-F]{3,8}$/.test(val)) {
+            return val;
+        }
+        return 'rgba(99, 102, 241, 0.85)';
+    }
+
+    function getSafeHttpUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return null;
+        try {
+            const parsed = new URL(trimmed);
+            return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function readSavedDrafts() {
+        try {
+            const parsed = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            console.warn('Failed to parse saved drafts', e);
+            return [];
+        }
+    }
+
     // --- Toast Notification System ---
     function showToast(message, type = 'info', duration = 3000) {
         const container = document.getElementById('toast-container');
@@ -192,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
         const icons = { info: '✦', success: '✓', warning: '!', error: '✕' };
-        toast.innerHTML = `<span style="font-weight:700;color:var(--accent);">${icons[type] || '✦'}</span><span>${message}</span>`;
+        toast.innerHTML = `<span style="font-weight:700;color:var(--accent);">${icons[type] || '✦'}</span><span>${escapeHtml(message)}</span>`;
         container.appendChild(toast);
         requestAnimationFrame(() => toast.classList.add('toast-visible'));
         setTimeout(() => {
@@ -293,7 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
         courseCount.textContent = `(${metrics.courseCount})`;
         creditSummaryBar.innerHTML = `
             <span class="credit-counter"><strong>${metrics.totalCredits.toFixed(1)}</strong> Credits</span>
-            <span class="credit-status-pill ${metrics.loadBadgeClass}">${metrics.loadStatus}</span>
+            <span class="credit-status-pill ${escapeHtml(metrics.loadBadgeClass)}">${escapeHtml(metrics.loadStatus)}</span>
         `;
     }
 
@@ -352,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderDropdown(courses) {
         searchResults.innerHTML = '';
         if (courses.length === 0) {
-            searchResults.innerHTML = `<div class="empty-state">No matching courses found in ${SEMESTER_DATA[currentSemId]?.label || 'semester'}</div>`;
+            searchResults.innerHTML = `<div class="empty-state">No matching courses found in ${escapeHtml(SEMESTER_DATA[currentSemId]?.label || 'semester')}</div>`;
             searchResults.classList.remove('hidden');
             return;
         }
@@ -370,14 +412,14 @@ document.addEventListener('DOMContentLoaded', () => {
             item.innerHTML = `
                 <div class="dd-left">
                     <div class="dd-top-line">
-                        <span class="dd-code">${c.code}</span>
-                        <span class="dd-ltpc">${c.ltpc || c.credits + ' Cr'}</span>
+                        <span class="dd-code">${escapeHtml(c.code)}</span>
+                        <span class="dd-ltpc">${escapeHtml(c.ltpc || (c.credits + ' Cr'))}</span>
                     </div>
-                    <div class="dd-name">${c.name}</div>
-                    <div class="dd-meta">👨‍🏫 ${c.instructor || 'TBA'}</div>
+                    <div class="dd-name">${escapeHtml(c.name)}</div>
+                    <div class="dd-meta">👨‍🏫 ${escapeHtml(c.instructor || 'TBA')}</div>
                 </div>
                 <div class="dd-right">
-                    <span class="dd-slots-preview">Slots: ${slotPreview}</span>
+                    <span class="dd-slots-preview">Slots: ${escapeHtml(slotPreview)}</span>
                     <button class="dd-add-btn">${isAlreadySelected ? '✓ Selected' : '+ Add'}</button>
                 </div>
             `;
@@ -444,10 +486,10 @@ document.addEventListener('DOMContentLoaded', () => {
             item.innerHTML = `
                 <div class="sel-info">
                     <div class="sel-code-line">
-                        <span class="sel-code">${c.code}</span>
-                        <span class="sel-cred">${c.credits} Cr</span>
+                        <span class="sel-code">${escapeHtml(c.code)}</span>
+                        <span class="sel-cred">${escapeHtml(c.credits)} Cr</span>
                     </div>
-                    <span class="sel-name" title="${c.name}">${c.name}</span>
+                    <span class="sel-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</span>
                 </div>
                 <button class="remove-btn" title="Remove Course">×</button>
             `;
@@ -464,16 +506,17 @@ document.addEventListener('DOMContentLoaded', () => {
         customEvents.forEach((evt, idx) => {
             const item = document.createElement('div');
             item.className = 'selected-item custom-event-item';
-            const borderCol = evt.color ? evt.color.replace('0.85', '0.9') : '#818cf8';
+            const safeColor = sanitizeColor(evt.color);
+            const borderCol = safeColor.includes('rgba') ? safeColor.replace('0.85', '0.9') : safeColor;
             item.style.borderLeft = `3px solid ${borderCol}`;
 
             item.innerHTML = `
                 <div class="sel-info">
                     <div class="sel-code-line">
-                        <span class="sel-code">${evt.title}</span>
-                        <span class="sel-cred" style="color:${borderCol};">Activity</span>
+                        <span class="sel-code">${escapeHtml(evt.title)}</span>
+                        <span class="sel-cred" style="color:${escapeHtml(borderCol)};">Activity</span>
                     </div>
-                    <span class="sel-name">${evt.days.join(', ')} (${evt.start} – ${evt.end})</span>
+                    <span class="sel-name">${escapeHtml((evt.days || []).join(', '))} (${escapeHtml(evt.start)} – ${escapeHtml(evt.end)})</span>
                 </div>
                 <button class="remove-btn" title="Remove Activity">×</button>
             `;
@@ -512,9 +555,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             item.innerHTML = `
                 <div>
-                    🚨 <strong>${c.course1}</strong> overlaps with <strong>${c.course2}</strong> on <strong>${c.day}</strong> (${c.time1})
+                    🚨 <strong>${escapeHtml(c.course1)}</strong> overlaps with <strong>${escapeHtml(c.course2)}</strong> on <strong>${escapeHtml(c.day)}</strong> (${escapeHtml(c.time1)})
                 </div>
-                <button class="conflict-resolve-btn" data-c1="${c.course1}" data-c2="${c.course2}">⚡ Resolve</button>
+                <button class="conflict-resolve-btn" data-c1="${escapeHtml(c.course1)}" data-c2="${escapeHtml(c.course2)}">⚡ Resolve</button>
             `;
 
             item.querySelector('.conflict-resolve-btn').addEventListener('click', () => {
@@ -534,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const buildResolverSection = (code, res) => {
             const div = document.createElement('div');
             div.style.marginBottom = '18px';
-            div.innerHTML = `<h4 style="font-size:0.95rem;margin-bottom:6px;">Options for ${code}</h4>`;
+            div.innerHTML = `<h4 style="font-size:0.95rem;margin-bottom:6px;">Options for ${escapeHtml(code)}</h4>`;
 
             if (res.sections.length > 0) {
                 const secGroup = document.createElement('div');
@@ -545,8 +588,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     row.style.marginBottom = '6px';
                     row.innerHTML = `
                         <div>
-                            <strong>${s.code}</strong> (${s.name})
-                            <div style="font-size:0.74rem;color:var(--text-muted);">${s.slots.map(sl => sl.day + ' ' + sl.start).join(', ')}</div>
+                            <strong>${escapeHtml(s.code)}</strong> (${escapeHtml(s.name)})
+                            <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(s.slots.map(sl => sl.day + ' ' + sl.start).join(', '))}</div>
                         </div>
                         <button class="glass-button primary" style="padding:4px 10px;font-size:0.75rem;">Swap Section</button>
                     `;
@@ -566,15 +609,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (res.alternatives.length > 0) {
                 const altGroup = document.createElement('div');
-                altGroup.innerHTML = `<p style="font-size:0.78rem;color:var(--text-secondary);margin:6px 0;">Clash-Free Electives in ${selectedCourses.get(code)?.dept || 'Department'}:</p>`;
+                altGroup.innerHTML = `<p style="font-size:0.78rem;color:var(--text-secondary);margin:6px 0;">Clash-Free Electives in ${escapeHtml(selectedCourses.get(code)?.dept || 'Department')}:</p>`;
                 res.alternatives.forEach(alt => {
                     const row = document.createElement('div');
                     row.className = 'slot-course-item';
                     row.style.marginBottom = '6px';
                     row.innerHTML = `
                         <div>
-                            <strong>${alt.code}</strong>: ${alt.name} (${alt.credits} Cr)
-                            <div style="font-size:0.74rem;color:var(--text-muted);">${alt.slots.map(sl => sl.day + ' ' + sl.start).join(', ')}</div>
+                            <strong>${escapeHtml(alt.code)}</strong>: ${escapeHtml(alt.name)} (${escapeHtml(alt.credits)} Cr)
+                            <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(alt.slots.map(sl => sl.day + ' ' + sl.start).join(', '))}</div>
                         </div>
                         <button class="glass-button secondary" style="padding:4px 10px;font-size:0.75rem;">Swap Course</button>
                     `;
@@ -785,12 +828,12 @@ document.addEventListener('DOMContentLoaded', () => {
         card.className = `course-card ${isCustom ? 'custom-event' : ''} ${hasClash ? 'has-clash' : ''}`;
 
         if (isCustom) {
-            const baseColor = item.color || 'rgba(99, 102, 241, 0.85)';
+            const baseColor = sanitizeColor(item.color);
             const bgGrad = baseColor.includes('rgba') 
                 ? `linear-gradient(135deg, ${baseColor.replace('0.85', '0.24')}, ${baseColor.replace('0.85', '0.34')})`
                 : 'linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(67, 56, 202, 0.28))';
             card.style.background = bgGrad;
-            card.style.borderColor = baseColor.replace('0.85', '0.55');
+            card.style.borderColor = baseColor.includes('rgba') ? baseColor.replace('0.85', '0.55') : baseColor;
             card.style.color = '#ffffff';
         } else {
             const p = item.palette || getNextPalette();
@@ -820,13 +863,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         card.innerHTML = `
             <div class="card-top">
-                <span class="card-code">${item.code || item.title}</span>
+                <span class="card-code">${escapeHtml(item.code || item.title)}</span>
                 ${typeBadge}
             </div>
-            <div class="card-title">${item.name || ''}</div>
+            <div class="card-title">${escapeHtml(item.name || '')}</div>
             <div class="card-bottom">
-                <span class="card-venue" title="${slot.venue || 'TBA'}">📍 ${slot.venue || 'TBA'}</span>
-                <span>${slot.start}</span>
+                <span class="card-venue" title="${escapeHtml(slot.venue || 'TBA')}">📍 ${escapeHtml(slot.venue || 'TBA')}</span>
+                <span>${escapeHtml(slot.start)}</span>
             </div>
         `;
 
@@ -904,9 +947,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             row.innerHTML = `
                 <div>
-                    <strong>${c.code}</strong> (${c.credits} Cr)
-                    <div style="font-size:0.8rem;color:var(--text-secondary);">${c.name}</div>
-                    <div style="font-size:0.72rem;color:var(--text-muted);">👨‍🏫 ${c.instructor || 'TBA'} • 📍 ${c.slots.find(s => s.day === day)?.venue || 'TBA'}</div>
+                    <strong>${escapeHtml(c.code)}</strong> (${escapeHtml(c.credits)} Cr)
+                    <div style="font-size:0.8rem;color:var(--text-secondary);">${escapeHtml(c.name)}</div>
+                    <div style="font-size:0.72rem;color:var(--text-muted);">👨‍🏫 ${escapeHtml(c.instructor || 'TBA')} • 📍 ${escapeHtml(c.slots.find(s => s.day === day)?.venue || 'TBA')}</div>
                 </div>
                 <button class="glass-button primary" style="padding:5px 11px;font-size:0.75rem;">+ Add</button>
             `;
@@ -936,22 +979,29 @@ document.addEventListener('DOMContentLoaded', () => {
         const body = document.getElementById('modal-course-body');
         const slotsTable = c.slots.map(s => `
             <tr>
-                <td style="padding:5px 8px;font-weight:600;">${s.day}</td>
-                <td style="padding:5px 8px;font-family:'JetBrains Mono',monospace;">${s.start} – ${s.end}</td>
-                <td style="padding:5px 8px;"><span class="card-badge">${(s.type || 'Lecture').toUpperCase()}</span></td>
-                <td style="padding:5px 8px;">${s.venue || 'TBA'}</td>
+                <td style="padding:5px 8px;font-weight:600;">${escapeHtml(s.day)}</td>
+                <td style="padding:5px 8px;font-family:'JetBrains Mono',monospace;">${escapeHtml(s.start)} – ${escapeHtml(s.end)}</td>
+                <td style="padding:5px 8px;"><span class="card-badge">${escapeHtml((s.type || 'Lecture').toUpperCase())}</span></td>
+                <td style="padding:5px 8px;">${escapeHtml(s.venue || 'TBA')}</td>
             </tr>
         `).join('');
 
+        const safeCoursePlanUrl = getSafeHttpUrl(c.course_plan);
+        const coursePlanHtml = c.course_plan
+            ? (safeCoursePlanUrl
+                ? `<div class="meta-row"><span class="label">Course Plan</span><span class="val"><a href="${escapeHtml(safeCoursePlanUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">View Syllabus ↗</a></span></div>`
+                : `<div class="meta-row"><span class="label">Course Plan</span><span class="val">${escapeHtml(c.course_plan)}</span></div>`)
+            : '';
+
         body.innerHTML = `
-            <div class="meta-row"><span class="label">Structure (L-T-P-C)</span><span class="val">${c.ltpc || '-'} (${c.credits} Credits)</span></div>
-            <div class="meta-row"><span class="label">Instructor & Tutors</span><span class="val">${c.instructor || 'TBA'}</span></div>
-            <div class="meta-row"><span class="label">Level</span><span class="val">${c.level}</span></div>
-            ${c.prereq ? `<div class="meta-row"><span class="label">Prerequisites</span><span class="val">${c.prereq}</span></div>` : ''}
-            ${c.minor ? `<div class="meta-row"><span class="label">Minor Eligibility</span><span class="val">${c.minor}</span></div>` : ''}
-            ${c.hss_bs ? `<div class="meta-row"><span class="label">Elective Classification</span><span class="val">${c.hss_bs}</span></div>` : ''}
-            ${c.remarks ? `<div class="meta-row"><span class="label">Remarks</span><span class="val">${c.remarks}</span></div>` : ''}
-            ${c.course_plan ? `<div class="meta-row"><span class="label">Course Plan</span><span class="val"><a href="${c.course_plan}" target="_blank" style="color:var(--accent);">View Syllabus ↗</a></span></div>` : ''}
+            <div class="meta-row"><span class="label">Structure (L-T-P-C)</span><span class="val">${escapeHtml(c.ltpc || '-')} (${escapeHtml(c.credits)} Credits)</span></div>
+            <div class="meta-row"><span class="label">Instructor & Tutors</span><span class="val">${escapeHtml(c.instructor || 'TBA')}</span></div>
+            <div class="meta-row"><span class="label">Level</span><span class="val">${escapeHtml(c.level)}</span></div>
+            ${c.prereq ? `<div class="meta-row"><span class="label">Prerequisites</span><span class="val">${escapeHtml(c.prereq)}</span></div>` : ''}
+            ${c.minor ? `<div class="meta-row"><span class="label">Minor Eligibility</span><span class="val">${escapeHtml(c.minor)}</span></div>` : ''}
+            ${c.hss_bs ? `<div class="meta-row"><span class="label">Elective Classification</span><span class="val">${escapeHtml(c.hss_bs)}</span></div>` : ''}
+            ${c.remarks ? `<div class="meta-row"><span class="label">Remarks</span><span class="val">${escapeHtml(c.remarks)}</span></div>` : ''}
+            ${coursePlanHtml}
 
             <div style="margin-top:10px;">
                 <span class="label" style="display:block;margin-bottom:6px;">Scheduled Sessions:</span>
@@ -1043,7 +1093,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderAcademicInsights() {
         const analysis = StudyOptimizer.analyze(selectedCourses, customEvents);
         if (!analysis.hasSchedule) {
-            insightsContent.innerHTML = `<p class="empty-state">${analysis.message}</p>`;
+            insightsContent.innerHTML = `<p class="empty-state">${escapeHtml(analysis.message)}</p>`;
             return;
         }
 
@@ -1056,9 +1106,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const barColor = data.hours === 0 ? 'rgba(255,255,255,0.1)' : data.hours <= 3 ? '#10b981' : data.hours <= 5 ? '#3b82f6' : '#ef4444';
             return `
                 <div class="day-bar-col">
-                    <span class="day-bar-val">${data.hours}h</span>
-                    <div class="day-bar" style="height:${Math.max(pct, 4)}%;background:${barColor};" title="${day}: ${data.hours}h across ${data.classes} classes"></div>
-                    <span class="day-bar-label">${day.slice(0, 3)}</span>
+                    <span class="day-bar-val">${escapeHtml(data.hours)}h</span>
+                    <div class="day-bar" style="height:${Math.max(pct, 4)}%;background:${barColor};" title="${escapeHtml(day)}: ${escapeHtml(data.hours)}h across ${escapeHtml(data.classes)} classes"></div>
+                    <span class="day-bar-label">${escapeHtml(day.slice(0, 3))}</span>
                 </div>
             `;
         }).join('');
@@ -1068,19 +1118,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="insight-metric-card">
                     <h4>Credit Registration</h4>
                     <div class="insight-big-val">${metrics.totalCredits.toFixed(1)} <span style="font-size:0.9rem;color:var(--text-muted);">Credits</span></div>
-                    <div class="insight-sub-val">${metrics.loadAdvice}</div>
+                    <div class="insight-sub-val">${escapeHtml(metrics.loadAdvice)}</div>
                 </div>
 
                 <div class="insight-metric-card">
                     <h4>Weekly Contact Hours</h4>
-                    <div class="insight-big-val">${metrics.weeklyContactHours} <span style="font-size:0.9rem;color:var(--text-muted);">Hrs/Week</span></div>
-                    <div class="insight-sub-val">Lectures: ${metrics.totalLectureHrs}h • Tutorials: ${metrics.totalTutorialHrs}h • Labs: ${metrics.totalLabHrs}h</div>
+                    <div class="insight-big-val">${escapeHtml(metrics.weeklyContactHours)} <span style="font-size:0.9rem;color:var(--text-muted);">Hrs/Week</span></div>
+                    <div class="insight-sub-val">Lectures: ${escapeHtml(metrics.totalLectureHrs)}h • Tutorials: ${escapeHtml(metrics.totalTutorialHrs)}h • Labs: ${escapeHtml(metrics.totalLabHrs)}h</div>
                 </div>
 
                 <div class="insight-metric-card">
                     <h4>Free Windows</h4>
                     <div class="insight-big-val">${freeWindows.length} <span style="font-size:0.9rem;color:var(--text-muted);">Half-Days</span></div>
-                    <div class="insight-sub-val">${freeWindows.map(f => f.day + ' (' + f.period + ')').join(', ') || 'No completely free half-days'}</div>
+                    <div class="insight-sub-val">${escapeHtml(freeWindows.map(f => f.day + ' (' + f.period + ')').join(', ')) || 'No completely free half-days'}</div>
                 </div>
 
                 <div class="insight-metric-card" style="grid-column: 1 / -1;">
@@ -1094,8 +1144,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
                         ${studyBlocks.slice(0, 5).map(b => `
                             <div style="background:rgba(0,0,0,0.25);padding:9px 12px;border-radius:8px;font-size:0.82rem;">
-                                <strong>${b.day} @ ${b.start} – ${b.end} (${b.durationStr})</strong>
-                                <span style="display:block;color:var(--text-secondary);margin-top:2px;">${b.note} (Between ${b.afterCourse} and ${b.beforeCourse})</span>
+                                <strong>${escapeHtml(b.day)} @ ${escapeHtml(b.start)} – ${escapeHtml(b.end)} (${escapeHtml(b.durationStr)})</strong>
+                                <span style="display:block;color:var(--text-secondary);margin-top:2px;">${escapeHtml(b.note)} (Between ${escapeHtml(b.afterCourse)} and ${escapeHtml(b.beforeCourse)})</span>
                             </div>
                         `).join('')}
                     </div>
@@ -1106,7 +1156,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="insight-metric-card" style="grid-column: 1 / -1;border-color:rgba(239,68,68,0.35);">
                     <h4 style="color:#f87171;">⚠️ Back-to-Back Class Fatigue</h4>
                     <ul style="padding-left:18px;font-size:0.82rem;color:var(--text-secondary);margin-top:6px;">
-                        ${fatigueAlerts.map(a => `<li>${a.message}</li>`).join('')}
+                        ${fatigueAlerts.map(a => `<li>${escapeHtml(a.message)}</li>`).join('')}
                     </ul>
                 </div>
                 ` : ''}
@@ -1359,15 +1409,6 @@ document.addEventListener('DOMContentLoaded', () => {
         modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
     }
 
-    function escapeHtml(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
     // --- Drafts Manager ---
     function openDraftsModal() {
         if (!draftsModal) return;
@@ -1382,7 +1423,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderDraftsList() {
         if (!draftsList) return;
-        const drafts = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
+        const drafts = readSavedDrafts();
         draftsList.innerHTML = '';
 
         if (drafts.length === 0) {
@@ -1395,21 +1436,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.className = 'draft-card';
 
-            const courseCount = d.courses ? d.courses.length : 0;
-            const eventCount = d.events ? d.events.length : 0;
+            const courseCount = Array.isArray(d.courses) ? d.courses.length : 0;
+            const eventCount = Array.isArray(d.events) ? d.events.length : 0;
             const dateStr = d.date ? new Date(d.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Saved';
-            const semLabel = d.sem === 'sem2' ? 'Semester 2' : 'Semester 1';
+            const semClass = d.sem === 'sem2' ? 'sem2' : 'sem1';
+            const semLabel = semClass === 'sem2' ? 'Semester 2' : 'Semester 1';
 
             card.innerHTML = `
                 <div class="draft-info">
                     <div class="draft-title-row">
                         <span class="draft-name">${escapeHtml(d.name || 'Untitled Draft')}</span>
-                        <span class="draft-sem-badge ${d.sem}">${semLabel}</span>
+                        <span class="draft-sem-badge ${semClass}">${semLabel}</span>
                     </div>
                     <div class="draft-meta">
                         <span>📚 ${courseCount} courses</span>
                         <span>⚡ ${eventCount} activities</span>
-                        <span>📅 ${dateStr}</span>
+                        <span>📅 ${escapeHtml(dateStr)}</span>
                     </div>
                 </div>
                 <div class="draft-actions">
@@ -1450,9 +1492,15 @@ document.addEventListener('DOMContentLoaded', () => {
             events: customEvents
         };
 
-        const existingDrafts = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
+        const existingDrafts = readSavedDrafts();
         existingDrafts.push(draftData);
-        localStorage.setItem('saved_drafts', JSON.stringify(existingDrafts));
+        try {
+            localStorage.setItem('saved_drafts', JSON.stringify(existingDrafts));
+        } catch (e) {
+            console.error('Could not save draft', e);
+            showToast('Failed to save draft to browser storage.', 'error');
+            return;
+        }
 
         if (draftNameInput) draftNameInput.value = '';
         renderDraftsList();
@@ -1460,19 +1508,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadDraftByIndex(idx) {
-        const drafts = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
+        const drafts = readSavedDrafts();
         const d = drafts[idx];
         if (!d) return;
 
-        if (d.sem && d.sem !== currentSemId) {
+        if (d.sem && (d.sem === 'sem1' || d.sem === 'sem2') && d.sem !== currentSemId) {
             switchSemester(d.sem);
         }
 
         selectedCourses.clear();
         if (Array.isArray(d.courses)) {
             d.courses.forEach(c => {
+                if (!c || !c.code) return;
                 const fullCourse = availableCourses.find(ac => ac.code.toLowerCase() === c.code.toLowerCase()) || c;
-                selectedCourses.set(c.code, { ...fullCourse, palette: c.palette || getNextPalette() });
+                selectedCourses.set(fullCourse.code, { ...fullCourse, palette: c.palette || getNextPalette() });
             });
         }
 
@@ -1481,14 +1530,18 @@ document.addEventListener('DOMContentLoaded', () => {
         renderSelectedCourses();
         renderTimetable();
         closeDraftsModal();
-        showToast(`Loaded draft "${d.name}"!`, 'success');
+        showToast(`Loaded draft "${d.name || 'Untitled Draft'}"!`, 'success');
     }
 
     function deleteDraftByIndex(idx) {
-        const drafts = JSON.parse(localStorage.getItem('saved_drafts') || '[]');
+        const drafts = readSavedDrafts();
         if (idx >= 0 && idx < drafts.length) {
             const removed = drafts.splice(idx, 1);
-            localStorage.setItem('saved_drafts', JSON.stringify(drafts));
+            try {
+                localStorage.setItem('saved_drafts', JSON.stringify(drafts));
+            } catch (e) {
+                console.error('Could not update drafts', e);
+            }
             renderDraftsList();
             showToast(`Deleted draft "${removed[0]?.name || ''}"`, 'info');
         }
@@ -1498,14 +1551,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const params = new URLSearchParams(window.location.search);
         const semParam = params.get('sem');
         const coursesParam = params.get('courses');
+        const hasCoursesParam = Boolean(coursesParam && coursesParam.trim());
 
         if (semParam && (semParam === 'sem1' || semParam === 'sem2')) {
-            initSemester(semParam, true);
+            initSemester(semParam, hasCoursesParam);
         } else {
-            initSemester(currentSemId);
+            initSemester(currentSemId, hasCoursesParam);
         }
 
-        if (coursesParam) {
+        if (hasCoursesParam) {
             const codes = coursesParam.split(',');
             codes.forEach(code => {
                 const c = availableCourses.find(ac => ac.code.toLowerCase() === code.trim().toLowerCase());
@@ -1582,6 +1636,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const allSubChip = document.querySelector('.sub-chip[data-filter="all"]');
     subChips.forEach(chip => {
         chip.addEventListener('click', () => {
             if (chip.dataset.filter === 'all') {
@@ -1590,15 +1645,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 activeLevel = 'all';
                 activeTime = 'all';
                 activeSpecial = 'all';
-            } else if (chip.dataset.level) {
-                activeLevel = chip.dataset.level;
-                chip.classList.toggle('active');
-            } else if (chip.dataset.time) {
-                activeTime = chip.dataset.time;
-                chip.classList.toggle('active');
-            } else if (chip.dataset.special) {
-                activeSpecial = chip.dataset.special;
-                chip.classList.toggle('active');
+            } else {
+                if (allSubChip) allSubChip.classList.remove('active');
+                if (chip.dataset.level) {
+                    const nextVal = activeLevel === chip.dataset.level ? 'all' : chip.dataset.level;
+                    document.querySelectorAll('.sub-chip[data-level]').forEach(c => c.classList.remove('active'));
+                    if (nextVal !== 'all') chip.classList.add('active');
+                    activeLevel = nextVal;
+                } else if (chip.dataset.time) {
+                    const nextVal = activeTime === chip.dataset.time ? 'all' : chip.dataset.time;
+                    document.querySelectorAll('.sub-chip[data-time]').forEach(c => c.classList.remove('active'));
+                    if (nextVal !== 'all') chip.classList.add('active');
+                    activeTime = nextVal;
+                } else if (chip.dataset.special) {
+                    const nextVal = activeSpecial === chip.dataset.special ? 'all' : chip.dataset.special;
+                    document.querySelectorAll('.sub-chip[data-special]').forEach(c => c.classList.remove('active'));
+                    if (nextVal !== 'all') chip.classList.add('active');
+                    activeSpecial = nextVal;
+                }
+                if (activeLevel === 'all' && activeTime === 'all' && activeSpecial === 'all' && allSubChip) {
+                    allSubChip.classList.add('active');
+                }
             }
             performSearch();
         });

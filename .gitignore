@@ -4,5 +4,10 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+*.tmp
 
 .vercel
