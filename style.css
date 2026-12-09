@@ -1629,6 +1629,59 @@ body[data-theme="light"] .course-card.ghost-preview.ghost-clash {
     transform: translateY(0);
 }
 
+.seo-guide {
+    margin-top: 18px;
+    padding: 18px 20px;
+}
+
+.seo-guide-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+}
+
+.seo-guide h2 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.seo-guide h3 {
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+}
+
+.seo-guide p,
+.seo-guide li {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+.seo-guide ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.seo-guide code {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    background: var(--surface-elevated);
+    padding: 1px 5px;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+    .seo-guide-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
 .app-footer {
     margin-top: 24px;
     padding-top: 14px;
@@ -1767,6 +1820,7 @@ body[data-theme="light"] .course-card.ghost-preview.ghost-clash {
     .ai-insights-panel,
     .timetable-header,
     .toast-container,
+    .seo-guide,
     .app-footer,
     .drawer,
     .modal-backdrop {

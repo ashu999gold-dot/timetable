@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /scripts/
+
+Sitemap: https://timetable-sable-nine.vercel.app/sitemap.xml
