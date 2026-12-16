@@ -9706,7 +9706,7 @@ const SEMESTER_DATA = {
         "remarks": "",
         "minor": "",
         "hss_bs": "",
-        "course_plan": ""
+        "course_plan": "Course Plan"
       },
       {
         "code": "CG 605",
@@ -19460,6 +19460,6 @@ const SEMESTER_DATA = {
 };
 
 const DEFAULT_SEMESTER_ID = 'sem2';
-const SEMESTER_UPDATED_AT = '2026-12-16T03:14:06Z';
+const SEMESTER_UPDATED_AT = '2026-12-16T07:14:04Z';
 const SEMESTER_VERSION = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.version || '2026-27';
 let SEMESTER_COURSES = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.courses || [];
