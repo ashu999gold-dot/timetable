@@ -1386,14 +1386,49 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    function exportImage(format) {
+    const externalScriptPromises = new Map();
+
+    function loadExternalScript(url, integrity) {
+        if (externalScriptPromises.has(url)) {
+            return externalScriptPromises.get(url);
+        }
+        const promise = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = url;
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            if (integrity) script.integrity = integrity;
+            script.onload = () => resolve();
+            script.onerror = () => {
+                externalScriptPromises.delete(url);
+                script.remove();
+                reject(new Error(`Failed to load ${url}`));
+            };
+            document.head.appendChild(script);
+        });
+        externalScriptPromises.set(url, promise);
+        return promise;
+    }
+
+    const HTML2CANVAS_URL = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+    const HTML2CANVAS_SRI = 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H';
+    const QRCODE_URL = 'https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+    const QRCODE_SRI = 'sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU';
+
+    async function exportImage(format) {
         if (selectedCourses.size === 0 && customEvents.length === 0) {
             showToast('Add courses before exporting.', 'warning');
             return;
         }
         if (typeof html2canvas === 'undefined') {
-            showToast('Export library still loading; try again in a moment.', 'warning');
-            return;
+            showToast('Loading image exporter...', 'info', 2500);
+            try {
+                await loadExternalScript(HTML2CANVAS_URL, HTML2CANVAS_SRI);
+            } catch (err) {
+                console.error('Failed to lazy-load html2canvas', err);
+                showToast('Could not load export library. Try Ctrl+P print.', 'error');
+                return;
+            }
         }
 
         const brandingBar = document.getElementById('export-branding-bar');
@@ -1572,7 +1607,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function handleQRCode() {
+    async function handleQRCode() {
         const codes = Array.from(selectedCourses.keys());
         const url = new URL(window.location.origin + window.location.pathname);
         url.searchParams.set('sem', currentSemId);
@@ -1584,22 +1619,33 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="modal-card surface-card" style="text-align:center;max-width:360px;">
                 <h3>Scan Schedule QR Code</h3>
                 <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:4px;">Scan with your camera to open this schedule on mobile</p>
-                <div id="qrcode-box" style="margin:16px auto;display:inline-block;background:white;padding:12px;border-radius:10px;"></div>
+                <div id="qrcode-box" style="margin:16px auto;display:inline-block;background:white;padding:12px;border-radius:10px;min-width:214px;min-height:214px;color:#0f172a;font-size:0.8rem;display:inline-flex;align-items:center;justify-content:center;">Loading QR code...</div>
                 <div><button class="ui-button primary" id="close-qr-btn">Done</button></div>
             </div>
         `;
         document.body.appendChild(modal);
 
-        if (typeof QRCode !== 'undefined') {
-            new QRCode(document.getElementById('qrcode-box'), {
+        modal.querySelector('#close-qr-btn').onclick = () => modal.remove();
+        modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
+
+        const qrBox = modal.querySelector('#qrcode-box');
+        try {
+            if (typeof QRCode === 'undefined') {
+                await loadExternalScript(QRCODE_URL, QRCODE_SRI);
+            }
+            if (!modal.isConnected) return;
+            qrBox.textContent = '';
+            new QRCode(qrBox, {
                 text: url.href,
                 width: 190,
                 height: 190
             });
+        } catch (err) {
+            console.error('Failed to lazy-load qrcodejs', err);
+            if (modal.isConnected) {
+                qrBox.textContent = 'Could not load QR generator. Use Copy Share Link instead.';
+            }
         }
-
-        modal.querySelector('#close-qr-btn').onclick = () => modal.remove();
-        modal.onclick = (e) => { if (e.target === modal) modal.remove(); };
     }
 
     // --- Drafts Manager ---

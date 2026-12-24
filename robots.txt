@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /scripts/
+Disallow: /timetable.xlsx
+Disallow: /timetable_sem2.xlsx
+Disallow: /timetable_sem1.xlsx
 
 Sitemap: https://timetable-sable-nine.vercel.app/sitemap.xml

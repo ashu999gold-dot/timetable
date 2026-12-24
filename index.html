@@ -4,38 +4,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IITGN Timetable Generator — SlotSync | IIT Gandhinagar Course Planner</title>
-    <meta name="description" content="IIT Gandhinagar (IITGN) timetable generator for Semester I &amp; II (2026–27). Plan clash-free A1–P2 course slots, calculate L-T-P-C credits, explore empty slots, and export to Google Calendar (.ics) or PNG.">
-    <meta name="keywords" content="IITGN timetable, IIT Gandhinagar timetable generator, IITGN course planner, IITGN slot system, IITGN Sem II 2026-27 timetable, SlotSync IITGN">
-    <meta name="robots" content="index, follow">
+    <title>SlotSync IITGN — IIT Gandhinagar Timetable Generator (2026–27)</title>
+    <meta name="description" content="Build clash-free IIT Gandhinagar (IITGN) timetables for Semester I &amp; II (2026–27). Map A1–P2 slots, track L-T-P-C credits, browse 500+ courses, and export to Google Calendar (.ics) or PNG.">
+    <meta name="author" content="SlotSync IITGN">
+    <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="google-site-verification" content="fjUNtnjaYdoMfZ47q3oMd6g772HVVbKRFhU6xPcamZ0">
     <link rel="canonical" href="https://timetable-sable-nine.vercel.app/">
 
     <!-- Open Graph / Social Share Previews -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SlotSync IITGN">
-    <meta property="og:title" content="IITGN Timetable Generator — SlotSync">
-    <meta property="og:description" content="Build clash-free IIT Gandhinagar schedules for Sem-I &amp; Sem-II (2026–27) with real-time slot mapping, L-T-P-C credit tracking, and .ics / PNG export.">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:title" content="SlotSync IITGN — IIT Gandhinagar Timetable Generator (2026–27)">
+    <meta property="og:description" content="Build clash-free IIT Gandhinagar schedules for Sem-I &amp; Sem-II (2026–27) with A1–P2 slot mapping, L-T-P-C credit tracking, course catalogue search, and .ics / PNG export.">
     <meta property="og:url" content="https://timetable-sable-nine.vercel.app/">
     <meta property="og:image" content="https://timetable-sable-nine.vercel.app/og-image.png">
+    <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SlotSync IITGN weekly timetable planner interface showing course slots and credit summary">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="IITGN Timetable Generator — SlotSync">
-    <meta name="twitter:description" content="Clash-free IIT Gandhinagar course scheduler for Sem-I &amp; Sem-II (2026–27) with A1–P2 slot explorer and Google Calendar export.">
+    <meta name="twitter:url" content="https://timetable-sable-nine.vercel.app/">
+    <meta name="twitter:title" content="SlotSync IITGN — IIT Gandhinagar Timetable Generator">
+    <meta name="twitter:description" content="Clash-free IIT Gandhinagar course scheduler for Sem-I &amp; Sem-II (2026–27) with A1–P2 slot explorer, workload insights, and Google Calendar (.ics) export.">
     <meta name="twitter:image" content="https://timetable-sable-nine.vercel.app/og-image.png">
+    <meta name="twitter:image:alt" content="SlotSync IITGN weekly timetable planner preview">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "SlotSync — IITGN Timetable Generator",
-      "url": "https://timetable-sable-nine.vercel.app/",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web",
-      "description": "Course timetable generator and clash resolver for Indian Institute of Technology Gandhinagar (IITGN) supporting Semester I and II (2026–27), A1–P2 slot mapping, L-T-P-C credit tracking, and iCalendar export."
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://timetable-sable-nine.vercel.app/#website",
+          "name": "SlotSync IITGN",
+          "alternateName": "IITGN Timetable Generator",
+          "url": "https://timetable-sable-nine.vercel.app/",
+          "inLanguage": "en-IN",
+          "description": "Free course timetable planner, slot matrix guide, and course catalogue for IIT Gandhinagar (IITGN)."
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://timetable-sable-nine.vercel.app/#app",
+          "name": "SlotSync — IITGN Timetable Generator",
+          "url": "https://timetable-sable-nine.vercel.app/",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript and a modern web browser.",
+          "isAccessibleForFree": true,
+          "inLanguage": "en-IN",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          },
+          "about": {
+            "@type": "CollegeOrUniversity",
+            "name": "Indian Institute of Technology Gandhinagar",
+            "alternateName": "IITGN",
+            "url": "https://iitgn.ac.in/"
+          },
+          "featureList": [
+            "Interactive Semester I and II (2026–27) IITGN timetable grid",
+            "A1–P2 slot explorer for finding clash-free electives",
+            "Real-time schedule clash detection and resolver",
+            "L-T-P-C credit load and contact-hour workload insights",
+            "Google Calendar, Apple Calendar, and Outlook (.ics) export",
+            "Desktop, mobile, and printable PNG schedule export",
+            "Multiple saved schedule drafts, shareable URLs, and QR codes"
+          ],
+          "description": "Course timetable generator and clash resolver for Indian Institute of Technology Gandhinagar (IITGN) supporting Semester I and II (2026–27), A1–P2 slot mapping, L-T-P-C credit tracking, and iCalendar export.",
+          "isPartOf": {
+            "@id": "https://timetable-sable-nine.vercel.app/#website"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://timetable-sable-nine.vercel.app/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Timetable Planner",
+              "item": "https://timetable-sable-nine.vercel.app/"
+            }
+          ]
+        }
+      ]
     }
     </script>
 
@@ -43,7 +102,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232563eb%22/><path d=%22M8 10h16M8 16h10M8 22h14%22 stroke=%22%23fff%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/></svg>">
-    <link rel="stylesheet" href="style.css?v=3.1">
+    <link rel="stylesheet" href="style.css?v=3.2">
 </head>
 
 <body data-theme="dark">
@@ -332,6 +391,13 @@
                 <div>
                     <h2>IIT Gandhinagar Timetable &amp; Slot Planner</h2>
                     <p>SlotSync maps official IITGN Semester I and Semester II (2026–27) course offerings across the <code>A1–P2</code> time-slot matrix (08:30–18:20 IST plus evening slots), including lecture, tutorial, and multi-hour lab venues.</p>
+                    <p class="seo-guide-links">
+                        <a href="/courses">Browse Full Course Catalogue</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a href="/guide">A1–P2 Slot Matrix &amp; Guide</a>
+                        <span aria-hidden="true">&middot;</span>
+                        <a href="/faq">Frequently Asked Questions</a>
+                    </p>
                 </div>
                 <div>
                     <h3>How to use</h3>
@@ -346,7 +412,13 @@
 
         <!-- Footer -->
         <footer class="app-footer">
-            <p>IIT Gandhinagar Course Timetable Planner &middot; Slot mapping, LTPC credits, and clash detection</p>
+            <nav class="footer-nav" aria-label="Site navigation">
+                <a href="/">Timetable Planner</a>
+                <a href="/courses">Course Catalogue</a>
+                <a href="/guide">Timetable Guide</a>
+                <a href="/faq">FAQ</a>
+            </nav>
+            <p>SlotSync IITGN &middot; IIT Gandhinagar Course Timetable Planner &middot; Slot mapping, LTPC credits, and clash detection</p>
         </footer>
     </div>
 
@@ -477,16 +549,12 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="toast-container"></div>
 
-    <!-- External Libraries (Deferred & Pinned with SRI) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
-
-    <!-- Application Modules -->
+    <!-- Application Modules (Export libraries lazy-loaded on demand in script.js) -->
     <script defer src="courses.js"></script>
     <script defer src="ai-utils.js"></script>
     <script defer src="ai-optimizer.js"></script>
     <script defer src="analytics.js"></script>
-    <script defer src="script.js?v=3.0"></script>
+    <script defer src="script.js?v=3.1"></script>
 </body>
 
 </html>

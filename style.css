@@ -1675,6 +1675,25 @@ body[data-theme="light"] .course-card.ghost-preview.ghost-clash {
     border-radius: 4px;
 }
 
+.seo-guide-links {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.seo-guide-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.seo-guide-links a:hover,
+.seo-guide-links a:focus-visible {
+    text-decoration: underline;
+}
+
 @media (max-width: 768px) {
     .seo-guide-grid {
         grid-template-columns: 1fr;
@@ -1685,10 +1704,32 @@ body[data-theme="light"] .course-card.ghost-preview.ghost-clash {
 .app-footer {
     margin-top: 24px;
     padding-top: 14px;
+    padding-bottom: 18px;
     border-top: 1px solid var(--border-subtle);
     text-align: center;
     font-size: 0.76rem;
     color: var(--text-muted);
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    margin-bottom: 8px;
+}
+
+.footer-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
 }
 
 /* ==========================================================================
