@@ -10,6 +10,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { MagicCard } from "@/components/ui/magic-card";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { DEPARTMENTS, filterCourses } from "@/lib/schedule-math";
 import { cn } from "@/lib/utils";
@@ -118,8 +119,8 @@ export function CourseSidebar({
     filters.level === "all" && filters.time === "all" && filters.special === "all";
 
   return (
-    <aside className="no-print min-w-0 lg:sticky lg:top-4">
-      <section className="min-w-0 rounded-2xl border border-line bg-surface p-4 shadow-sm">
+    <aside className="no-print relative z-20 min-w-0 lg:sticky lg:top-4">
+      <MagicCard gradientSize={280} className="min-w-0 overflow-visible p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 className="text-[15px] font-bold tracking-tight text-foreground">Courses</h2>
           <Badge variant="default" className="font-mono text-[10px]">
@@ -537,7 +538,7 @@ export function CourseSidebar({
             Clear
           </Button>
         </div>
-      </section>
+      </MagicCard>
     </aside>
   );
 }

@@ -1,12 +1,16 @@
 import { useMemo } from "react";
 import { motion } from "motion/react";
+import { MapPin, Utensils } from "lucide-react";
+import { MagicCard } from "@/components/ui/magic-card";
 import {
   DAYS,
   BREAK_ROW_PX,
   SLOT_ROW_PX,
   assignOverlapColumns,
   computeSlotGeometry,
+  formatCompactVenue,
   getActiveTimeSlots,
+  getCourseQuarterTag,
   getStandardSlotCode,
   timesOverlap,
 } from "@/lib/schedule-math";
@@ -20,10 +24,12 @@ import type {
   GridBlockEntry,
   SelectedCourse,
   ThemeMode,
+  TimeSlotRow,
 } from "@/types/timetable";
 
 interface TimetableGridProps {
   semesterLabel: string;
+  baseSlots: TimeSlotRow[];
   selectedCourses: SelectedCourse[];
   customEvents: CustomEventItem[];
   conflicts: ConflictItem[];
@@ -40,6 +46,7 @@ interface TimetableGridProps {
 
 export function TimetableGrid({
   semesterLabel,
+  baseSlots,
   selectedCourses,
   customEvents,
   conflicts,
@@ -56,8 +63,8 @@ export function TimetableGrid({
   const isLight = theme === "light";
 
   const activeSlots = useMemo(
-    () => getActiveTimeSlots(selectedCourses, customEvents),
-    [selectedCourses, customEvents]
+    () => getActiveTimeSlots(selectedCourses, customEvents, baseSlots),
+    [selectedCourses, customEvents, baseSlots]
   );
 
   const geometry = useMemo(() => computeSlotGeometry(activeSlots), [activeSlots]);
@@ -155,7 +162,7 @@ export function TimetableGrid({
   }, [previewCourse, selectedCourses, customEvents]);
 
   return (
-    <section className="min-w-0 max-w-full rounded-2xl border border-line bg-surface p-4 shadow-sm">
+    <MagicCard gradientSize={380} className="min-w-0 max-w-full p-4">
       <div className="no-print mb-3 flex flex-wrap items-center justify-between gap-2.5">
         <div>
           <h2
@@ -273,13 +280,20 @@ export function TimetableGrid({
                         <div
                           key={`${day}-break`}
                           style={{ height: BREAK_ROW_PX }}
-                          className="lunch-hatch flex items-center justify-center border-b border-line text-[10px] font-semibold tracking-widest text-subtle-foreground"
+                          className="lunch-hatch flex items-center justify-center gap-1.5 border-b border-line text-[10px] font-semibold tracking-widest text-subtle-foreground"
                         >
-                          {day === "Wednesday" ? "LUNCH BREAK" : ""}
+                          {day === "Wednesday" ? (
+                            <>
+                              <Utensils className="h-3 w-3 opacity-70" aria-hidden="true" />
+                              <span className="font-mono">
+                                LUNCH · {slot.start}–{slot.end}
+                              </span>
+                            </>
+                          ) : null}
                         </div>
                       );
                     }
-                    const slotCode = getStandardSlotCode(day, slot.start);
+                    const slotCode = getStandardSlotCode(day, slot.start, slot);
                     return (
                       <button
                         key={`${day}-${slot.start}`}
@@ -313,21 +327,27 @@ export function TimetableGrid({
                       let bg = "";
                       let border = "";
                       let text = "";
+                      let stripe = "#3b82f6";
 
                       if (entry.isCustom) {
                         const base = entry.color || "rgba(99, 102, 241, 0.85)";
                         bg = base.includes("rgba")
-                          ? base.replace("0.85", isLight ? "0.16" : "0.24")
+                          ? base.replace("0.85", isLight ? "0.14" : "0.22")
                           : isLight
-                            ? "rgba(99, 102, 241, 0.14)"
-                            : "rgba(99, 102, 241, 0.24)";
-                        border = base.includes("rgba") ? base.replace("0.85", "0.55") : base;
+                            ? "rgba(99, 102, 241, 0.13)"
+                            : "rgba(99, 102, 241, 0.22)";
+                        border = base.includes("rgba") ? base.replace("0.85", "0.45") : base;
+                        stripe = base.includes("rgba") ? base.replace("0.85", "1") : base;
                         text = isLight ? "#1e1b4b" : "#ffffff";
                       } else if (entry.palette) {
                         bg = isLight ? entry.palette.lightBg : entry.palette.bg;
                         border = isLight ? entry.palette.lightBorder : entry.palette.border;
+                        stripe = entry.palette.accent;
                         text = isLight ? entry.palette.lightText : entry.palette.text;
                       }
+
+                      const quarterTag = entry.course ? getCourseQuarterTag(entry.course) : null;
+                      const compactVenue = formatCompactVenue(entry.venue);
 
                       return (
                         <motion.button
@@ -352,45 +372,74 @@ export function TimetableGrid({
                             left: totalCols > 1 ? `calc(${leftPct}% + 2px)` : "3px",
                             backgroundColor: bg,
                             borderColor: entry.hasClash ? "#ef4444" : border,
+                            borderLeftColor: entry.hasClash ? "#ef4444" : stripe,
                             color: text,
                           }}
                           className={cn(
-                            "schedule-card pointer-events-auto absolute z-[3] flex cursor-pointer flex-col justify-between overflow-hidden rounded-lg border px-2 py-1.5 text-left transition-shadow hover:z-20 hover:shadow-lg focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                            "schedule-card pointer-events-auto absolute z-[3] flex cursor-pointer flex-col justify-between overflow-hidden rounded-lg border border-l-[3px] py-1.5 text-left shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all hover:z-20 hover:shadow-lg focus-visible:z-20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                            totalCols > 1 ? "px-1.5" : "px-2",
                             entry.hasClash && "ring-1 ring-red-500"
                           )}
                         >
                           <div className="flex w-full items-center justify-between gap-1">
-                            <span className="truncate font-mono text-[11px] font-bold">
+                            <span
+                              className={cn(
+                                "truncate font-mono font-bold tracking-tight",
+                                totalCols > 1 ? "text-[10.5px]" : "text-[11.5px]"
+                              )}
+                            >
                               {entry.codeOrTitle}
                             </span>
-                            {entry.hasClash ? (
-                              <span className="shrink-0 rounded bg-red-500 px-1 py-0.5 text-[9px] font-bold text-white">
-                                CLASH
-                              </span>
-                            ) : entry.type === "lab" ? (
-                              <span className="shrink-0 rounded bg-amber-500/25 px-1 py-0.5 text-[9px] font-bold">
-                                LAB
-                              </span>
-                            ) : entry.type === "tutorial" ? (
-                              <span className="shrink-0 rounded bg-emerald-500/25 px-1 py-0.5 text-[9px] font-bold">
-                                TUT
-                              </span>
-                            ) : entry.type === "event" ? (
-                              <span className="shrink-0 rounded bg-indigo-500/25 px-1 py-0.5 text-[9px] font-bold">
-                                EVT
-                              </span>
-                            ) : null}
+                            <span className="flex shrink-0 items-center gap-0.5">
+                              {quarterTag && !entry.hasClash && totalCols === 1 && (
+                                <span className="rounded bg-sky-500/20 px-1 py-[1px] font-mono text-[8.5px] font-bold tracking-tight">
+                                  {quarterTag}
+                                </span>
+                              )}
+                              {entry.hasClash ? (
+                                totalCols > 1 ? (
+                                  <span
+                                    title="Schedule clash"
+                                    className="inline-flex h-3.5 w-3.5 items-center justify-center rounded bg-red-500 text-[9px] font-bold text-white"
+                                  >
+                                    !
+                                  </span>
+                                ) : (
+                                  <span className="rounded bg-red-500 px-1 py-[1px] text-[8.5px] font-bold tracking-wide text-white">
+                                    CLASH
+                                  </span>
+                                )
+                              ) : entry.type === "lab" ? (
+                                <span className="rounded bg-amber-500/25 px-1 py-[1px] text-[8.5px] font-bold tracking-wide">
+                                  LAB
+                                </span>
+                              ) : entry.type === "tutorial" ? (
+                                <span className="rounded bg-emerald-500/25 px-1 py-[1px] text-[8.5px] font-bold tracking-wide">
+                                  TUT
+                                </span>
+                              ) : entry.type === "event" ? (
+                                <span className="rounded bg-indigo-500/25 px-1 py-[1px] text-[8.5px] font-bold tracking-wide">
+                                  EVT
+                                </span>
+                              ) : null}
+                            </span>
                           </div>
 
-                          <p className="my-0.5 line-clamp-2 text-[10px] font-medium leading-tight opacity-90">
+                          <p className="my-0.5 line-clamp-2 text-[10.5px] font-medium leading-[1.25] opacity-90">
                             {entry.subtitle}
                           </p>
 
-                          <div className="flex w-full items-center justify-between gap-1 font-mono text-[10px] opacity-85">
-                            <span className="truncate" title={entry.venue}>
-                              {entry.venue}
+                          <div className="flex w-full items-center justify-between gap-1 font-mono text-[9.5px] opacity-85">
+                            <span
+                              className="inline-flex min-w-0 items-center gap-0.5 truncate"
+                              title={entry.venue}
+                            >
+                              {totalCols === 1 && (
+                                <MapPin className="h-2.5 w-2.5 shrink-0 opacity-75" aria-hidden="true" />
+                              )}
+                              <span className="truncate">{compactVenue}</span>
                             </span>
-                            <span className="shrink-0 tabular-nums">{entry.start}</span>
+                            <span className="shrink-0 tabular-nums opacity-80">{entry.start}</span>
                           </div>
                         </motion.button>
                       );
@@ -447,6 +496,6 @@ export function TimetableGrid({
           })}
         </div>
       </div>
-    </section>
+    </MagicCard>
   );
 }

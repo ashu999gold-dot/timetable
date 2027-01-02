@@ -39,6 +39,8 @@ export interface SemesterInfo {
   id: string;
   label: string;
   version: string;
+  sourceUpdatedAt?: string | null;
+  timeSlots?: TimeSlotRow[];
   courses: Course[];
 }
 
@@ -174,6 +176,7 @@ export interface TimeSlotRow {
   isBreak?: boolean;
   isEarly?: boolean;
   isEvening?: boolean;
+  slots?: Partial<Record<DayName, string>>;
 }
 
 export interface GridBand {

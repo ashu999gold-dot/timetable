@@ -22,6 +22,41 @@ function formatIcsDate(date: Date, timeStr: string): string {
   )}${pad(d.getMinutes())}00`;
 }
 
+/** Official IITGN Sem-II (2026–27) holiday exclusions verified from 02-01-2027 ICS export. */
+export const SEM2_HOLIDAY_DATES: readonly string[] = [
+  "2027-01-14",
+  "2027-01-26",
+  "2027-02-19",
+  "2027-02-22",
+  "2027-02-23",
+  "2027-02-24",
+  "2027-03-10",
+  "2027-03-22",
+  "2027-03-23",
+  "2027-03-24",
+  "2027-03-25",
+  "2027-03-26",
+  "2027-04-19",
+];
+
+function formatExdatesForWeekday(
+  holidayDates: readonly string[],
+  targetDayOffset: number,
+  timeStr: string
+): string | null {
+  const jsWeekday = (targetDayOffset + 1) % 7; // Mon=1 .. Fri=5
+  const [h, m] = timeStr.split(":").map(Number);
+  const hh = String(Number.isFinite(h) ? h : 0).padStart(2, "0");
+  const mm = String(Number.isFinite(m) ? m : 0).padStart(2, "0");
+  const matches = holidayDates
+    .filter((iso) => {
+      const [y, mo, d] = iso.split("-").map(Number);
+      return new Date(y, mo - 1, d).getDay() === jsWeekday;
+    })
+    .map((iso) => `${iso.replace(/-/g, "")}T${hh}${mm}00`);
+  return matches.length > 0 ? matches.join(",") : null;
+}
+
 export function buildIcsContent(
   semId: string,
   courses: SelectedCourse[],
@@ -34,7 +69,8 @@ export function buildIcsContent(
   while (refDate.getDay() !== 1) {
     refDate.setDate(refDate.getDate() + 1);
   }
-  const semEndUntil = isSem2 ? "20270515T235959Z" : "20261215T235959Z";
+  const semEndUntil = isSem2 ? "20270422T182959Z" : "20261215T235959Z";
+  const holidays = isSem2 ? SEM2_HOLIDAY_DATES : [];
 
   const rows: string[] = [
     "BEGIN:VCALENDAR",
@@ -56,9 +92,29 @@ export function buildIcsContent(
   ];
 
   for (const c of courses) {
+    const isSecondHalf = /\bQ\s*3\s*[-–]\s*4\b|\bsecond\s+half\b/i.test(
+      `${c.name || ""} ${c.remarks || ""}`
+    );
     for (const s of c.slots) {
+      const offset = DAY_OFFSETS[s.day] ?? 0;
       const eventDate = new Date(refDate);
-      eventDate.setDate(refDate.getDate() + (DAY_OFFSETS[s.day] ?? 0));
+      eventDate.setDate(refDate.getDate() + offset);
+      if (isSem2 && isSecondHalf) {
+        // Sem-II Q3–4 courses begin in the last week of Feb (Fri Feb 26 / Mon Mar 1, 2027)
+        const q3Start = new Date(2027, 1, 26);
+        while (q3Start.getDay() !== (offset + 1) % 7) {
+          q3Start.setDate(q3Start.getDate() + 1);
+        }
+        eventDate.setTime(q3Start.getTime());
+      }
+      const exdates = formatExdatesForWeekday(
+        holidays.filter((iso) => {
+          if (!isSem2 || !isSecondHalf) return true;
+          return iso >= `${eventDate.getFullYear()}-${String(eventDate.getMonth() + 1).padStart(2, "0")}-${String(eventDate.getDate()).padStart(2, "0")}`;
+        }),
+        offset,
+        s.start
+      );
       rows.push(
         "BEGIN:VEVENT",
         `UID:iitgn-${semId}-${c.code}-${s.day}-${s.start}@slotsync.local`,
@@ -71,6 +127,7 @@ export function buildIcsContent(
         `DTSTART;TZID=Asia/Kolkata:${formatIcsDate(eventDate, s.start)}`,
         `DTEND;TZID=Asia/Kolkata:${formatIcsDate(eventDate, s.end)}`,
         `RRULE:FREQ=WEEKLY;UNTIL=${semEndUntil}`,
+        ...(exdates ? [`EXDATE;TZID=Asia/Kolkata:${exdates}`] : []),
         "BEGIN:VALARM",
         "ACTION:DISPLAY",
         "DESCRIPTION:Class in 10 minutes",

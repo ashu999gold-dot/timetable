@@ -1,11 +1,92 @@
 {
   "defaultSemesterId": "sem2",
-  "updatedAt": "2027-01-02T09:50:10Z",
+  "updatedAt": "2027-01-02T16:18:12Z",
   "semesters": {
     "sem1": {
       "id": "sem1",
       "label": "Semester I (2026\u201327)",
       "version": "2026-27-SEM1",
+      "sourceUpdatedAt": "2026-11-14T02:01:06+05:30",
+      "timeSlots": [
+        {
+          "label": "08:30 \u2013 09:50",
+          "start": "08:30",
+          "end": "09:50",
+          "slots": {
+            "Monday": "A1",
+            "Tuesday": "B1",
+            "Wednesday": "A2",
+            "Thursday": "C2",
+            "Friday": "B2"
+          }
+        },
+        {
+          "label": "10:00 \u2013 11:20",
+          "start": "10:00",
+          "end": "11:20",
+          "slots": {
+            "Monday": "C1",
+            "Tuesday": "D1",
+            "Wednesday": "E1",
+            "Thursday": "D2",
+            "Friday": "E2"
+          }
+        },
+        {
+          "label": "11:30 \u2013 12:50",
+          "start": "11:30",
+          "end": "12:50",
+          "slots": {
+            "Monday": "F1",
+            "Tuesday": "G1",
+            "Wednesday": "H2",
+            "Thursday": "F2",
+            "Friday": "G2"
+          }
+        },
+        {
+          "label": "13:00 \u2013 14:00",
+          "start": "13:00",
+          "end": "14:00",
+          "isBreak": true
+        },
+        {
+          "label": "14:00 \u2013 15:20",
+          "start": "14:00",
+          "end": "15:20",
+          "slots": {
+            "Monday": "I1",
+            "Tuesday": "J1",
+            "Wednesday": "I2",
+            "Thursday": "K2",
+            "Friday": "J2"
+          }
+        },
+        {
+          "label": "15:30 \u2013 16:50",
+          "start": "15:30",
+          "end": "16:50",
+          "slots": {
+            "Monday": "K1",
+            "Tuesday": "L1",
+            "Wednesday": "M1",
+            "Thursday": "L2",
+            "Friday": "M2"
+          }
+        },
+        {
+          "label": "17:00 \u2013 18:20",
+          "start": "17:00",
+          "end": "18:20",
+          "slots": {
+            "Monday": "H1",
+            "Tuesday": "N1",
+            "Wednesday": "P1",
+            "Thursday": "N2",
+            "Friday": "P2"
+          }
+        }
+      ],
       "courses": [
         {
           "code": "",
@@ -8346,6 +8427,87 @@
       "id": "sem2",
       "label": "Semester II (2026\u201327)",
       "version": "2026-27-SEM2",
+      "sourceUpdatedAt": "2026-12-25T08:43:47+05:30",
+      "timeSlots": [
+        {
+          "label": "08:30 \u2013 09:50",
+          "start": "08:30",
+          "end": "09:50",
+          "slots": {
+            "Monday": "A1",
+            "Tuesday": "B1",
+            "Wednesday": "A2",
+            "Thursday": "C2",
+            "Friday": "B2"
+          }
+        },
+        {
+          "label": "10:00 \u2013 11:20",
+          "start": "10:00",
+          "end": "11:20",
+          "slots": {
+            "Monday": "C1",
+            "Tuesday": "D1",
+            "Wednesday": "E1",
+            "Thursday": "D2",
+            "Friday": "E2"
+          }
+        },
+        {
+          "label": "11:30 \u2013 12:50",
+          "start": "11:30",
+          "end": "12:50",
+          "slots": {
+            "Monday": "F1",
+            "Tuesday": "G1",
+            "Wednesday": "H2",
+            "Thursday": "F2",
+            "Friday": "G2"
+          }
+        },
+        {
+          "label": "13:00 \u2013 14:00",
+          "start": "13:00",
+          "end": "14:00",
+          "isBreak": true
+        },
+        {
+          "label": "14:00 \u2013 15:20",
+          "start": "14:00",
+          "end": "15:20",
+          "slots": {
+            "Monday": "I1",
+            "Tuesday": "J1",
+            "Wednesday": "I2",
+            "Thursday": "K2",
+            "Friday": "J2"
+          }
+        },
+        {
+          "label": "15:30 \u2013 16:50",
+          "start": "15:30",
+          "end": "16:50",
+          "slots": {
+            "Monday": "K1",
+            "Tuesday": "L1",
+            "Wednesday": "M1",
+            "Thursday": "L2",
+            "Friday": "M2"
+          }
+        },
+        {
+          "label": "17:00 \u2013 18:20",
+          "start": "17:00",
+          "end": "18:20",
+          "slots": {
+            "Monday": "H1",
+            "Tuesday": "N1",
+            "Wednesday": "P1",
+            "Thursday": "N2",
+            "Friday": "P2"
+          }
+        }
+      ],
       "courses": [
         {
           "code": "",

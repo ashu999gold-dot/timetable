@@ -46,15 +46,107 @@ export const DEPARTMENTS: readonly string[] = [
   "DES",
 ] as const;
 
-export const STANDARD_TIME_SLOTS: readonly TimeSlotRow[] = [
-  { label: "08:30 – 09:50", start: "08:30", end: "09:50" },
-  { label: "10:00 – 11:20", start: "10:00", end: "11:20" },
-  { label: "11:30 – 12:50", start: "11:30", end: "12:50" },
+export const SEM1_TIME_SLOTS: readonly TimeSlotRow[] = [
+  { label: "08:30 – 09:50", start: "08:30", end: "09:50", slots: { Monday: "A1", Tuesday: "B1", Wednesday: "A2", Thursday: "C2", Friday: "B2" } },
+  { label: "10:00 – 11:20", start: "10:00", end: "11:20", slots: { Monday: "C1", Tuesday: "D1", Wednesday: "E1", Thursday: "D2", Friday: "E2" } },
+  { label: "11:30 – 12:50", start: "11:30", end: "12:50", slots: { Monday: "F1", Tuesday: "G1", Wednesday: "H2", Thursday: "F2", Friday: "G2" } },
   { label: "13:00 – 14:00", start: "13:00", end: "14:00", isBreak: true },
-  { label: "14:00 – 15:20", start: "14:00", end: "15:20" },
-  { label: "15:30 – 16:50", start: "15:30", end: "16:50" },
-  { label: "17:00 – 18:20", start: "17:00", end: "18:20" },
+  { label: "14:00 – 15:20", start: "14:00", end: "15:20", slots: { Monday: "I1", Tuesday: "J1", Wednesday: "I2", Thursday: "K2", Friday: "J2" } },
+  { label: "15:30 – 16:50", start: "15:30", end: "16:50", slots: { Monday: "K1", Tuesday: "L1", Wednesday: "M1", Thursday: "L2", Friday: "M2" } },
+  { label: "17:00 – 18:20", start: "17:00", end: "18:20", slots: { Monday: "H1", Tuesday: "N1", Wednesday: "P1", Thursday: "N2", Friday: "P2" } },
 ];
+
+/** Official IITGN Sem-II (2026–27) timings verified from 02-01-2027 PDF & ICS exports. */
+export const SEM2_OFFICIAL_TIME_SLOTS: readonly TimeSlotRow[] = [
+  { label: "08:30 – 09:50", start: "08:30", end: "09:50", slots: { Monday: "A1", Tuesday: "B1", Wednesday: "A2", Thursday: "C2", Friday: "B2" } },
+  { label: "10:00 – 11:20", start: "10:00", end: "11:20", slots: { Monday: "C1", Tuesday: "D1", Wednesday: "E1", Thursday: "D2", Friday: "E2" } },
+  { label: "11:30 – 12:50", start: "11:30", end: "12:50", slots: { Monday: "F1", Tuesday: "G1", Wednesday: "H2", Thursday: "F2", Friday: "G2" } },
+  { label: "13:00 – 14:20", start: "13:00", end: "14:20", isBreak: true },
+  { label: "14:30 – 15:50", start: "14:30", end: "15:50", slots: { Monday: "I1", Tuesday: "J1", Wednesday: "I2", Thursday: "K2", Friday: "J2" } },
+  { label: "16:00 – 17:20", start: "16:00", end: "17:20", slots: { Monday: "K1", Tuesday: "L1", Wednesday: "M1", Thursday: "L2", Friday: "M2" } },
+  { label: "17:30 – 18:50", start: "17:30", end: "18:50", slots: { Monday: "H1", Tuesday: "N1", Wednesday: "P1", Thursday: "N2", Friday: "P2" } },
+];
+
+export const STANDARD_TIME_SLOTS: readonly TimeSlotRow[] = SEM1_TIME_SLOTS;
+
+const ROOM_ALIASES: Record<string, string> = {
+  "Jibaben Patel Memorial Auditorium": "1/103",
+  "Jasubhai Auditorium": "2/101",
+  "Surendra C Sheth Learning Theatre": "1/101",
+  "Jayshree S Sheth Learning Theatre": "1/102",
+  "Jagdish Patel Learning Theatre": "10/201",
+  "Harsha Patel Learning Theatre": "10/202",
+};
+
+export function formatCompactVenue(venue: string): string {
+  const cleaned = (venue || "").trim();
+  if (!cleaned || cleaned.toLowerCase() === "nan") return "TBA";
+  if (cleaned === "Personal") return "Personal";
+
+  const parts = cleaned
+    .split(",")
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (parts.length >= 3) {
+    return `${parts.length} rooms`;
+  }
+  if (parts.length === 2) {
+    return parts.map((p) => ROOM_ALIASES[p] || p).join(", ");
+  }
+  return ROOM_ALIASES[parts[0]] || parts[0];
+}
+
+export function getCourseQuarterTag(course: Pick<Course, "name" | "remarks">): string | null {
+  const text = `${course.name || ""} ${course.remarks || ""}`;
+  if (/\bQ\s*3\s*[-–]\s*4\b|\bsecond\s+half\b/i.test(text)) return "Q3–4";
+  if (/\bQ\s*1\s*[-–]\s*2\b|\bfirst\s+half\b/i.test(text)) return "Q1–2";
+  const single = text.match(/\b(Q[1-4])\b/i);
+  return single ? single[1].toUpperCase() : null;
+}
+
+export function getBaseTimeSlotsForSemester(
+  semId: string,
+  catalogCourses?: Course[],
+  explicitSlots?: TimeSlotRow[]
+): TimeSlotRow[] {
+  if (explicitSlots && explicitSlots.length >= 5) {
+    return explicitSlots;
+  }
+  if (catalogCourses && catalogCourses.length > 0) {
+    const usesShiftedAfternoon = catalogCourses.some((c) =>
+      c.slots.some((s) => s.start === "14:30" || s.start === "16:00" || s.start === "17:30")
+    );
+    const usesLegacyAfternoon = catalogCourses.some((c) =>
+      c.slots.some((s) => s.start === "14:00" || s.start === "15:30" || s.start === "17:00")
+    );
+    if (usesShiftedAfternoon && !usesLegacyAfternoon) {
+      return [...SEM2_OFFICIAL_TIME_SLOTS];
+    }
+    if (usesLegacyAfternoon) {
+      return [...SEM1_TIME_SLOTS];
+    }
+  }
+  return semId === "sem2" ? [...SEM2_OFFICIAL_TIME_SLOTS] : [...SEM1_TIME_SLOTS];
+}
+
+export function isLunchFreeDaily(
+  courses: SelectedCourse[],
+  customEvents: CustomEventItem[],
+  baseSlots: TimeSlotRow[]
+): boolean {
+  const breakSlot = baseSlots.find((s) => s.isBreak);
+  if (!breakSlot) return true;
+  for (const c of courses) {
+    for (const s of c.slots) {
+      if (timesOverlap(s.start, s.end, breakSlot.start, breakSlot.end)) return false;
+    }
+  }
+  for (const e of customEvents) {
+    if (timesOverlap(e.start, e.end, breakSlot.start, breakSlot.end)) return false;
+  }
+  return true;
+}
 
 export const EARLY_SLOT: TimeSlotRow = {
   label: "07:00 – 08:15",
@@ -70,16 +162,25 @@ export const EVENING_SLOT: TimeSlotRow = {
   isEvening: true,
 };
 
-export const SLOT_ROW_PX = 82;
+export const SLOT_ROW_PX = 86;
 export const BREAK_ROW_PX = 42;
 
-const SLOT_MATRIX: Record<string, Partial<Record<DayName, string>>> = {
+const SLOT_MATRIX_LEGACY: Record<string, Partial<Record<DayName, string>>> = {
   "08:30": { Monday: "A1", Tuesday: "B1", Wednesday: "A2", Thursday: "C2", Friday: "B2" },
   "10:00": { Monday: "C1", Tuesday: "D1", Wednesday: "E1", Thursday: "D2", Friday: "E2" },
   "11:30": { Monday: "F1", Tuesday: "G1", Wednesday: "H2", Thursday: "F2", Friday: "G2" },
   "14:00": { Monday: "I1", Tuesday: "J1", Wednesday: "I2", Thursday: "K2", Friday: "J2" },
   "15:30": { Monday: "K1", Tuesday: "L1", Wednesday: "M1", Thursday: "L2", Friday: "M2" },
   "17:00": { Monday: "H1", Tuesday: "N1", Wednesday: "P1", Thursday: "N2", Friday: "P2" },
+};
+
+const SLOT_MATRIX_SEM2_SHIFTED: Record<string, Partial<Record<DayName, string>>> = {
+  "08:30": { Monday: "A1", Tuesday: "B1", Wednesday: "A2", Thursday: "C2", Friday: "B2" },
+  "10:00": { Monday: "C1", Tuesday: "D1", Wednesday: "E1", Thursday: "D2", Friday: "E2" },
+  "11:30": { Monday: "F1", Tuesday: "G1", Wednesday: "H2", Thursday: "F2", Friday: "G2" },
+  "14:30": { Monday: "I1", Tuesday: "J1", Wednesday: "I2", Thursday: "K2", Friday: "J2" },
+  "16:00": { Monday: "K1", Tuesday: "L1", Wednesday: "M1", Thursday: "L2", Friday: "M2" },
+  "17:30": { Monday: "H1", Tuesday: "N1", Wednesday: "P1", Thursday: "N2", Friday: "P2" },
 };
 
 export const EVENT_COLOR_PRESETS = [
@@ -177,8 +278,13 @@ export function pickPalette(existingCount: number): CoursePalette {
   return COURSE_PALETTES[existingCount % COURSE_PALETTES.length];
 }
 
-export function getStandardSlotCode(day: DayName, start: string): string {
-  return SLOT_MATRIX[start]?.[day] ?? "";
+export function getStandardSlotCode(
+  day: DayName,
+  start: string,
+  activeRow?: TimeSlotRow
+): string {
+  if (activeRow?.slots?.[day]) return activeRow.slots[day] ?? "";
+  return SLOT_MATRIX_SEM2_SHIFTED[start]?.[day] ?? SLOT_MATRIX_LEGACY[start]?.[day] ?? "";
 }
 
 export function timeToMinutes(t: string): number {
@@ -601,17 +707,27 @@ export function analyzeSchedule(
 
 export function getActiveTimeSlots(
   courses: SelectedCourse[],
-  customEvents: CustomEventItem[]
+  customEvents: CustomEventItem[],
+  baseSlots: readonly TimeSlotRow[] = STANDARD_TIME_SLOTS
 ): TimeSlotRow[] {
+  const latestEnd = baseSlots.reduce(
+    (max, s) => (s.end > max ? s.end : max),
+    "18:20"
+  );
+  const earliestStart = baseSlots.reduce(
+    (min, s) => (s.start < min ? s.start : min),
+    "08:30"
+  );
+
   const hasEvening =
-    courses.some((c) => c.slots.some((s) => s.start >= "18:00" || s.end > "18:20")) ||
-    customEvents.some((e) => e.start >= "18:00" || e.end > "18:20");
+    courses.some((c) => c.slots.some((s) => s.end > latestEnd)) ||
+    customEvents.some((e) => e.end > latestEnd);
 
   const hasEarly =
-    courses.some((c) => c.slots.some((s) => s.start < "08:30")) ||
-    customEvents.some((e) => e.start < "08:30");
+    courses.some((c) => c.slots.some((s) => s.start < earliestStart)) ||
+    customEvents.some((e) => e.start < earliestStart);
 
-  let slots = [...STANDARD_TIME_SLOTS];
+  let slots = [...baseSlots];
   if (hasEarly) slots = [EARLY_SLOT, ...slots];
   if (hasEvening) slots = [...slots, EVENING_SLOT];
   return slots;

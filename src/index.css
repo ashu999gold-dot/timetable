@@ -24,6 +24,10 @@ body[data-theme="dark"] {
   --warning: #f59e0b;
   --danger: #ef4444;
   --dot-color: rgba(148, 163, 184, 0.18);
+  --grid-line-color: rgba(148, 163, 184, 0.085);
+  --grid-square-color: rgba(59, 130, 246, 0.12);
+  --spotlight-color: rgba(59, 130, 246, 0.08);
+  --spotlight-border: rgba(96, 165, 250, 0.42);
   color-scheme: dark;
 }
 
@@ -47,6 +51,10 @@ body[data-theme="light"] {
   --accent-border: rgba(37, 99, 235, 0.32);
 
   --dot-color: rgba(15, 23, 42, 0.08);
+  --grid-line-color: rgba(15, 23, 42, 0.065);
+  --grid-square-color: rgba(37, 99, 235, 0.07);
+  --spotlight-color: rgba(37, 99, 235, 0.055);
+  --spotlight-border: rgba(37, 99, 235, 0.34);
   color-scheme: light;
 }
 
@@ -65,6 +73,10 @@ body[data-theme="oled"] {
   --border-strong: rgba(255, 255, 255, 0.22);
 
   --dot-color: rgba(255, 255, 255, 0.08);
+  --grid-line-color: rgba(255, 255, 255, 0.065);
+  --grid-square-color: rgba(96, 165, 250, 0.11);
+  --spotlight-color: rgba(96, 165, 250, 0.075);
+  --spotlight-border: rgba(147, 197, 253, 0.38);
   color-scheme: dark;
 }
 
@@ -172,9 +184,28 @@ body {
   box-shadow: none !important;
 }
 
+/* Animated perimeter border beam (SVG stroke-dashoffset) */
+@keyframes border-beam-dash {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.border-beam-stroke {
+  animation: border-beam-dash 9s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .border-beam-stroke {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    opacity: 0.35;
   }
 }
 

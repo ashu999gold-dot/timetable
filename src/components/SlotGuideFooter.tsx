@@ -16,8 +16,9 @@ export function SlotGuideFooter() {
               <code className="rounded bg-elevated px-1 py-0.5 font-mono text-[11px]">
                 A1–P2
               </code>{" "}
-              time-slot matrix (08:30–18:20 IST plus evening slots), including lecture,
-              tutorial, and multi-hour lab venues.
+              time-slot matrix (Sem-II: 08:30–18:50 IST with 13:00–14:20 lunch; Sem-I:
+              08:30–18:20 IST with 13:00–14:00 lunch), including lecture, tutorial, and
+              multi-hour lab venues.
             </p>
             <nav
               aria-label="Resources"

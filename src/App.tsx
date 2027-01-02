@@ -9,17 +9,20 @@ import { CustomEventModal } from "@/components/CustomEventModal";
 import { DraftsModal } from "@/components/DraftsModal";
 import { ExportMenu } from "@/components/ExportMenu";
 import { Header } from "@/components/Header";
+import { HeroStrip } from "@/components/HeroStrip";
 import { QrModal } from "@/components/QrModal";
 import { SlotExplorerSheet, type SlotExplorerTarget } from "@/components/SlotExplorerSheet";
 import { SlotGuideFooter } from "@/components/SlotGuideFooter";
 import { TimetableGrid } from "@/components/TimetableGrid";
 import { WorkloadSheet } from "@/components/WorkloadSheet";
-import { DotPattern } from "@/components/ui/dot-pattern";
+import { AnimatedGridPattern } from "@/components/ui/animated-grid-pattern";
 import { buildShareUrl, downloadIcs, exportSchedulePng } from "@/lib/exports";
 import {
   analyzeSchedule,
   calculateAcademicMetrics,
   detectConflicts,
+  getBaseTimeSlotsForSemester,
+  isLunchFreeDaily,
   pickPalette,
 } from "@/lib/schedule-math";
 import { defaultScheduleStore } from "@/lib/store";
@@ -196,6 +199,21 @@ export function App() {
     [selectedCourses, customEvents]
   );
 
+  const baseSlots = useMemo(
+    () =>
+      getBaseTimeSlotsForSemester(
+        currentSemId,
+        availableCourses,
+        activeSemester?.timeSlots
+      ),
+    [currentSemId, availableCourses, activeSemester?.timeSlots]
+  );
+
+  const lunchFree = useMemo(
+    () => isLunchFreeDaily(selectedCourses, customEvents, baseSlots),
+    [selectedCourses, customEvents, baseSlots]
+  );
+
   const handleSelectSemester = useCallback(
     (nextSemId: string) => {
       if (!dataset || nextSemId === currentSemId || !dataset.semesters[nextSemId]) return;
@@ -366,12 +384,13 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen bg-canvas text-foreground">
-        <DotPattern className="no-print opacity-60" />
+        <AnimatedGridPattern className="no-print opacity-80" />
 
         <div className="relative z-10 mx-auto max-w-[1520px] px-4 pb-12 pt-4 sm:px-6">
           <Header
             semesters={semestersList}
             currentSemId={currentSemId}
+            sourceUpdatedAt={activeSemester?.sourceUpdatedAt}
             updatedAt={dataset?.updatedAt || ""}
             theme={theme}
             onSelectSemester={handleSelectSemester}
@@ -388,63 +407,85 @@ export function App() {
               {loadError}
             </div>
           ) : !dataset ? (
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[372px_minmax(0,1fr)]">
-              <div className="h-[520px] animate-pulse rounded-2xl border border-line bg-surface" />
-              <div className="h-[520px] animate-pulse rounded-2xl border border-line bg-surface" />
+            <div className="space-y-4">
+              <div className="h-[74px] animate-pulse rounded-2xl border border-line bg-surface" />
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-[372px_minmax(0,1fr)]">
+                <div className="h-[520px] animate-pulse rounded-2xl border border-line bg-surface" />
+                <div className="h-[520px] animate-pulse rounded-2xl border border-line bg-surface" />
+              </div>
             </div>
           ) : (
-            <main className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[372px_minmax(0,1fr)]">
-              <CourseSidebar
+            <>
+              <HeroStrip
+                semesterId={currentSemId}
                 semesterLabel={activeSemester?.label || currentSemId}
-                availableCourses={availableCourses}
-                selectedCourses={selectedCourses}
-                customEvents={customEvents}
+                catalogCount={availableCourses.length}
                 metrics={metrics}
-                searchInputRef={searchInputRef}
-                onAddCourse={handleAddCourse}
-                onRemoveCourse={handleRemoveCourse}
-                onInspectCourse={setActiveCourse}
-                onRemoveEvent={handleRemoveEvent}
-                onHoverCourse={setPreviewCourse}
-                onOpenAddEvent={() => setAddEventOpen(true)}
-                onOpenDrafts={() => setDraftsOpen(true)}
-                onOpenWorkload={() => setWorkloadOpen(true)}
-                onClearAll={handleClearAll}
+                conflicts={conflicts}
+                lunchFree={lunchFree}
+                baseSlots={baseSlots}
+                sourceUpdatedAt={activeSemester?.sourceUpdatedAt}
+                onJumpToClashes={() => {
+                  document
+                    .getElementById("clash-banner")
+                    ?.scrollIntoView({ behavior: "smooth", block: "center" });
+                }}
               />
 
-              <div className="min-w-0 space-y-4">
-                <ConflictBanner
-                  conflicts={conflicts}
-                  onResolve={setActiveConflict}
-                />
-
-                <TimetableGrid
+              <main className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[372px_minmax(0,1fr)]">
+                <CourseSidebar
                   semesterLabel={activeSemester?.label || currentSemId}
+                  availableCourses={availableCourses}
                   selectedCourses={selectedCourses}
                   customEvents={customEvents}
-                  conflicts={conflicts}
-                  previewCourse={previewCourse}
-                  theme={theme}
-                  mobileDay={mobileDay}
-                  captureRef={captureRef}
-                  headerRight={
-                    <ExportMenu
-                      onExportPng={handleExportPng}
-                      onExportIcs={handleExportIcs}
-                      onCopyShareLink={handleCopyShareLink}
-                      onOpenQr={handleOpenQr}
-                      onOpenDrafts={() => setDraftsOpen(true)}
-                    />
-                  }
-                  onMobileDayChange={setMobileDay}
-                  onEmptySlotClick={(day, start, end, slotCode) =>
-                    setSlotTarget({ day, start, end, slotCode })
-                  }
-                  onCourseClick={setActiveCourse}
-                  onCustomEventClick={handleCustomEventGridClick}
+                  metrics={metrics}
+                  searchInputRef={searchInputRef}
+                  onAddCourse={handleAddCourse}
+                  onRemoveCourse={handleRemoveCourse}
+                  onInspectCourse={setActiveCourse}
+                  onRemoveEvent={handleRemoveEvent}
+                  onHoverCourse={setPreviewCourse}
+                  onOpenAddEvent={() => setAddEventOpen(true)}
+                  onOpenDrafts={() => setDraftsOpen(true)}
+                  onOpenWorkload={() => setWorkloadOpen(true)}
+                  onClearAll={handleClearAll}
                 />
-              </div>
-            </main>
+
+                <div className="min-w-0 space-y-4">
+                  <ConflictBanner
+                    conflicts={conflicts}
+                    onResolve={setActiveConflict}
+                  />
+
+                  <TimetableGrid
+                    semesterLabel={activeSemester?.label || currentSemId}
+                    baseSlots={baseSlots}
+                    selectedCourses={selectedCourses}
+                    customEvents={customEvents}
+                    conflicts={conflicts}
+                    previewCourse={previewCourse}
+                    theme={theme}
+                    mobileDay={mobileDay}
+                    captureRef={captureRef}
+                    headerRight={
+                      <ExportMenu
+                        onExportPng={handleExportPng}
+                        onExportIcs={handleExportIcs}
+                        onCopyShareLink={handleCopyShareLink}
+                        onOpenQr={handleOpenQr}
+                        onOpenDrafts={() => setDraftsOpen(true)}
+                      />
+                    }
+                    onMobileDayChange={setMobileDay}
+                    onEmptySlotClick={(day, start, end, slotCode) =>
+                      setSlotTarget({ day, start, end, slotCode })
+                    }
+                    onCourseClick={setActiveCourse}
+                    onCustomEventClick={handleCustomEventGridClick}
+                  />
+                </div>
+              </main>
+            </>
           )}
 
           <SlotGuideFooter />

@@ -1,4 +1,5 @@
 import { AlertTriangle, ArrowRightLeft } from "lucide-react";
+import { BorderBeam } from "@/components/ui/border-beam";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -25,9 +26,12 @@ export function ConflictBanner({ conflicts, onResolve }: ConflictBannerProps) {
 
   return (
     <div
+      id="clash-banner"
       role="alert"
-      className="no-print rounded-2xl border border-red-500/35 bg-red-500/[0.07] p-3.5"
+      className="no-print relative overflow-hidden rounded-2xl border border-red-500/35 bg-red-500/[0.07] p-3.5"
     >
+      <BorderBeam colorFrom="rgba(239, 68, 68, 0.85)" durationSec={7} />
+      <div className="relative z-10">
       <div className="mb-2.5 flex items-center gap-2.5">
         <AlertTriangle className="h-4.5 w-4.5 shrink-0 text-red-500" />
         <div>
@@ -57,6 +61,7 @@ export function ConflictBanner({ conflicts, onResolve }: ConflictBannerProps) {
             </Button>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

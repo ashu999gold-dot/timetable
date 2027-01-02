@@ -7,6 +7,7 @@ import type { SemesterInfo, ThemeMode } from "@/types/timetable";
 interface HeaderProps {
   semesters: SemesterInfo[];
   currentSemId: string;
+  sourceUpdatedAt?: string | null;
   updatedAt: string;
   theme: ThemeMode;
   onSelectSemester: (semId: string) => void;
@@ -15,20 +16,24 @@ interface HeaderProps {
   onPrint: () => void;
 }
 
-function formatSyncDate(iso: string): string {
-  if (!iso) return "2026–27 Catalog";
+function formatSyncDate(iso?: string | null): { text: string; isStale: boolean } {
+  if (!iso) return { text: "2026–27 Catalog", isStale: false };
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "2026–27 Catalog";
-  return `Synced ${d.toLocaleDateString(undefined, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  })}`;
+  if (Number.isNaN(d.getTime())) return { text: "2026–27 Catalog", isStale: false };
+  const ageDays = (Date.now() - d.getTime()) / (1000 * 60 * 60 * 24);
+  return {
+    text: `Sheet ${d.toLocaleDateString(undefined, {
+      month: "short",
+      day: "numeric",
+    })}`,
+    isStale: ageDays > 3,
+  };
 }
 
 export function Header({
   semesters,
   currentSemId,
+  sourceUpdatedAt,
   updatedAt,
   theme,
   onSelectSemester,
@@ -39,6 +44,9 @@ export function Header({
   const orderedSemesters = [...semesters].sort((a, b) =>
     a.id === "sem2" ? -1 : b.id === "sem2" ? 1 : a.id.localeCompare(b.id)
   );
+  const effectiveDate = sourceUpdatedAt || updatedAt;
+  const syncStatus = formatSyncDate(effectiveDate);
+  const showAmber = currentSemId === "sem2" && syncStatus.isStale;
 
   const themes: { id: ThemeMode; label: string; Icon: typeof Moon }[] = [
     { id: "dark", label: "Dark Slate theme", Icon: Moon },
@@ -47,7 +55,7 @@ export function Header({
   ];
 
   return (
-    <header className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5">
+    <header className="no-print relative mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3.5 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-[-1px] after:mx-auto after:h-px after:w-2/5 after:bg-gradient-to-r after:from-transparent after:via-accent/55 after:to-transparent">
       <div className="flex flex-wrap items-center gap-3">
         <a
           href="#schedule-heading"
@@ -73,11 +81,26 @@ export function Header({
         </div>
 
         <span
-          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground"
-          title={`Dataset timestamp: ${updatedAt}`}
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium",
+            showAmber
+              ? "border-amber-500/35 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+              : "border-line bg-elevated text-muted-foreground"
+          )}
+          title={
+            showAmber
+              ? `Source Excel last updated: ${effectiveDate}. Last CI rebuild: ${updatedAt}.`
+              : `Source Excel: ${effectiveDate}`
+          }
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-          {formatSyncDate(updatedAt)}
+          <span
+            className={cn(
+              "h-1.5 w-1.5 rounded-full",
+              showAmber ? "bg-amber-500" : "bg-emerald-500"
+            )}
+            aria-hidden="true"
+          />
+          {syncStatus.text}
         </span>
       </div>
 

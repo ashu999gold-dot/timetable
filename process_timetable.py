@@ -4,6 +4,7 @@ import pandas as pd
 import re
 import json
 import os
+import subprocess
 import sys
 import argparse
 
@@ -63,27 +64,67 @@ def parse_time_range(time_str):
 
 def parse_slot_table(df_slots):
     slot_db = {}
+    time_rows = []
     for idx, row in df_slots.iterrows():
         t_raw = clean_str(row.iloc[0]).replace('–', '-').replace('—', '-').strip()
-        if not t_raw or 'Lunch' in t_raw or '-' not in t_raw:
+        if not t_raw or '-' not in t_raw:
             continue
         start, end = parse_time_range(t_raw)
         if not start or not end:
             continue
-        for i, day in enumerate(STANDARD_DAYS):
-            if i + 1 < len(row):
-                val = clean_str(row.iloc[i + 1])
-                if val and val.lower() != 'nan':
-                    for code in re.split(r'[/,\s]+', val):
-                        code = code.strip()
-                        if code:
+        row_text = ' '.join(clean_str(row.iloc[c]) for c in range(1, min(len(row), 6)))
+        is_break = 'lunch' in t_raw.lower() or 'lunch' in row_text.lower()
+        row_slots = {}
+        if not is_break:
+            for i, day in enumerate(STANDARD_DAYS):
+                if i + 1 < len(row):
+                    val = clean_str(row.iloc[i + 1])
+                    if val and val.lower() != 'nan':
+                        codes = [c.strip() for c in re.split(r'[/,\s]+', val) if c.strip()]
+                        if codes:
+                            row_slots[day] = codes[0]
+                        for code in codes:
                             slot_db[code] = {
                                 "day": day,
                                 "start": start,
                                 "end": end,
                                 "slot_code": code
                             }
-    return slot_db
+        row_entry = {
+            "label": f"{start} – {end}",
+            "start": start,
+            "end": end,
+        }
+        if is_break:
+            row_entry["isBreak"] = True
+        else:
+            row_entry["slots"] = row_slots
+        time_rows.append(row_entry)
+    return slot_db, time_rows
+
+
+def get_workbook_updated_at(path):
+    """Return the latest git commit ISO timestamp for the Excel workbook, falling back to mtime."""
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        res = subprocess.run(
+            ["git", "log", "-1", "--format=%cI", "--", path],
+            cwd=BASE_DIR,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        out = res.stdout.strip()
+        if out:
+            return out
+    except Exception:
+        pass
+    try:
+        return datetime.fromtimestamp(os.path.getmtime(path), tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception:
+        return None
 
 def parse_courses_sheet(df_courses, slot_db):
     courses = []
@@ -290,8 +331,8 @@ def main():
             print(f"Error: No Time Slots sheet found in {path}")
             continue
         df_slots = xl.parse(slot_sheets[0])
-        slot_db = parse_slot_table(df_slots)
-        print(f"  Loaded {len(slot_db)} slot codes.")
+        slot_db, time_rows = parse_slot_table(df_slots)
+        print(f"  Loaded {len(slot_db)} slot codes across {len(time_rows)} time rows.")
 
         # 2. Parse courses
         course_sheets = [s for s in xl.sheet_names if any(k in s for k in ['Time table', 'Timetable', 'Courses'])]
@@ -306,6 +347,8 @@ def main():
             "id": cfg['id'],
             "label": cfg['label'],
             "version": cfg['version'],
+            "sourceUpdatedAt": get_workbook_updated_at(path),
+            "timeSlots": time_rows,
             "courses": courses
         }
 
