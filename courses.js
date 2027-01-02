@@ -8,7 +8,7 @@ const SEMESTER_DATA = {
     "id": "sem1",
     "label": "Semester I (2026\u201327)",
     "version": "2026-27-SEM1",
-    "sourceUpdatedAt": "2026-11-14T02:01:06+05:30",
+    "sourceUpdatedAt": "2027-01-02T22:00:40+05:30",
     "timeSlots": [
       {
         "label": "08:30 \u2013 09:50",
@@ -8429,7 +8429,7 @@ const SEMESTER_DATA = {
     "id": "sem2",
     "label": "Semester II (2026\u201327)",
     "version": "2026-27-SEM2",
-    "sourceUpdatedAt": "2026-12-25T08:43:47+05:30",
+    "sourceUpdatedAt": "2027-01-02T22:00:40+05:30",
     "timeSlots": [
       {
         "label": "08:30 \u2013 09:50",
@@ -19622,6 +19622,6 @@ const SEMESTER_DATA = {
 };
 
 const DEFAULT_SEMESTER_ID = 'sem2';
-const SEMESTER_UPDATED_AT = '2027-01-02T16:18:12Z';
+const SEMESTER_UPDATED_AT = '2027-01-02T18:39:21Z';
 const SEMESTER_VERSION = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.version || '2026-27';
 let SEMESTER_COURSES = SEMESTER_DATA[DEFAULT_SEMESTER_ID]?.courses || [];
