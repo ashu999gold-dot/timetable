@@ -56,14 +56,14 @@ jobs:
         run: |
           git config user.name "SlotSync Bot"
           git config user.email "actions@github.com"
-          git add courses.js courses.html sitemap.xml
+          git add courses.js public/data/timetable.json public/courses.html public/sitemap.xml
           if [ -f timetable_sem2.xlsx ]; then git add timetable_sem2.xlsx; fi
           if [ -f timetable_sem1.xlsx ]; then git add timetable_sem1.xlsx; fi
           if git diff --staged --quiet; then
-            echo "Timetable, courses.js, and SEO artifacts are already up to date."
+            echo "Timetable, courses.js, JSON dataset, and SEO artifacts are already up to date."
           else
-            git commit -m "chore(sync): regenerate courses.js, courses.html, and sitemap.xml [skip ci]"
+            git commit -m "chore(sync): regenerate timetable.json, courses.js, courses.html, and sitemap.xml [skip ci]"
             git pull --rebase
             git push
-            echo "Successfully updated and deployed latest courses.js and SEO files!"
+            echo "Successfully updated and deployed latest timetable data and SEO files!"
           fi

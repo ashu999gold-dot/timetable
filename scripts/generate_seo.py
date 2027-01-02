@@ -21,8 +21,9 @@ from urllib.parse import quote
 BASE_URL = "https://timetable-sable-nine.vercel.app"
 ROOT_DIR = Path(__file__).resolve().parent.parent
 COURSES_JS = ROOT_DIR / "courses.js"
-COURSES_HTML = ROOT_DIR / "courses.html"
-SITEMAP_XML = ROOT_DIR / "sitemap.xml"
+PUBLIC_DIR = ROOT_DIR / "public"
+COURSES_HTML = PUBLIC_DIR / "courses.html"
+SITEMAP_XML = PUBLIC_DIR / "sitemap.xml"
 
 
 def parse_courses_js() -> tuple[dict, str]:
@@ -303,7 +304,7 @@ def generate_courses_html(semester_data: dict, updated_at: str) -> str:
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%232563eb%22/><path d=%22M8 10h16M8 16h10M8 22h14%22 stroke=%22%23fff%22 stroke-width=%222.5%22 stroke-linecap=%22round%22/></svg>">
-    <link rel="stylesheet" href="style.css?v=3.2">
+    <link rel="stylesheet" href="legacy-style.css?v=3.2">
     <link rel="stylesheet" href="seo-pages.css?v=1.0">
 </head>
 
@@ -425,10 +426,10 @@ def generate_sitemap_xml(updated_at: str) -> str:
     dataset_date = iso_date_from_timestamp(updated_at)
 
     entries = [
-        ("/", file_lastmod(["index.html", "courses.js", "script.js", "style.css"], dataset_date), "daily", "1.0"),
-        ("/courses", max(dataset_date, file_lastmod(["courses.html", "courses.js", "seo-pages.css"], dataset_date)), "daily", "0.9"),
-        ("/guide", file_lastmod(["guide.html", "seo-pages.css"], dataset_date), "monthly", "0.8"),
-        ("/faq", file_lastmod(["faq.html", "seo-pages.css"], dataset_date), "monthly", "0.7"),
+        ("/", file_lastmod(["index.html", "public/data/timetable.json", "src/App.tsx", "src/index.css"], dataset_date), "daily", "1.0"),
+        ("/courses", max(dataset_date, file_lastmod(["public/courses.html", "courses.js", "public/seo-pages.css"], dataset_date)), "daily", "0.9"),
+        ("/guide", file_lastmod(["public/guide.html", "public/seo-pages.css"], dataset_date), "monthly", "0.8"),
+        ("/faq", file_lastmod(["public/faq.html", "public/seo-pages.css"], dataset_date), "monthly", "0.7"),
     ]
 
     urls_xml = "\n".join(
@@ -450,9 +451,10 @@ def generate_sitemap_xml(updated_at: str) -> str:
 
 def main() -> None:
     semester_data, updated_at = parse_courses_js()
+    PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
     COURSES_HTML.write_text(generate_courses_html(semester_data, updated_at), encoding="utf-8")
     SITEMAP_XML.write_text(generate_sitemap_xml(updated_at), encoding="utf-8")
-    print(f"Generated {COURSES_HTML.name} and {SITEMAP_XML.name} (dataset timestamp: {updated_at})")
+    print(f"Generated {COURSES_HTML} and {SITEMAP_XML} (dataset timestamp: {updated_at})")
 
 
 if __name__ == "__main__":

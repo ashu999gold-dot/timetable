@@ -9,6 +9,7 @@ import argparse
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_JS = os.path.join(BASE_DIR, "courses.js")
+OUTPUT_JSON = os.path.join(BASE_DIR, "public", "data", "timetable.json")
 
 SEMESTER_CONFIG = [
     {
@@ -254,6 +255,7 @@ def main():
     parser.add_argument("--sem1", help="Path to Semester 1 Excel file", default=None)
     parser.add_argument("--sem2", help="Path to Semester 2 Excel file", default=None)
     parser.add_argument("--output", help="Path to output courses.js", default=OUTPUT_JS)
+    parser.add_argument("--json-output", help="Path to output strict JSON dataset for Vite app", default=OUTPUT_JSON)
     args = parser.parse_args()
 
     existing_data = load_existing_semester_data(args.output)
@@ -325,6 +327,17 @@ def main():
         f.write(js_content)
 
     print(f"\nSuccessfully generated {args.output} ({len(js_content)} characters)!")
+
+    if args.json_output:
+        os.makedirs(os.path.dirname(os.path.abspath(args.json_output)), exist_ok=True)
+        payload = {
+            "defaultSemesterId": default_sem,
+            "updatedAt": updated_at,
+            "semesters": semester_data,
+        }
+        with open(args.json_output, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, allow_nan=False)
+        print(f"Successfully generated {args.json_output} ({os.path.getsize(args.json_output)} bytes)!")
 
 if __name__ == "__main__":
     main()
